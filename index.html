@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panorama: the marketing team you haven't hired yet, living inside Claude Code</title>
+<meta name="description" content="Panorama is a marketing team made of AI agents, built for founders and engineers who own their website. It lives inside Claude Code, plugs into your repo, site, and analytics, and does the marketing jobs you haven't hired for. No new platform, no new login.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='5 40 230 160'%3E%3Cpath d='M43.5 62C43.5 62 65 75 120 75C175 75 220 55 220 55L197 173C197 173 175 165 120 165C65 165 20 185 20 185L43.5 62Z' fill='%23803A40' stroke='%23803A40' stroke-width='20' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap">
+<style>
+  * { box-sizing: border-box; }
+
+  :root {
+    --bg: #f1eee6;
+    --ink: #21201c;
+    --muted: #a3a199;
+    --muted-dark: #8b8980;
+    --line: #ddd8cb;
+    --hover-ring: #d2cdbf;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Inter", -apple-system, "Segoe UI", system-ui, sans-serif;
+    font-size: 0.9375rem;
+    line-height: 1.65;
+    letter-spacing: -0.011em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  main {
+    max-width: 41.5rem;
+    margin: 0 auto;
+    padding: 7rem 1.5rem 9rem;
+  }
+
+  /* Logo */
+  .mark { display: block; }
+
+  header h1 { margin: 0 0 0.45rem; }
+
+  header p {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  /* Prose */
+  section.intro { margin-top: 3rem; }
+
+  section.intro p { margin: 0 0 1.6rem; }
+
+  .intro em {
+    font-style: normal;
+    border-bottom: 1px solid var(--ink);
+    padding-bottom: 0.05em;
+  }
+
+  .quiet { color: var(--muted-dark); }
+
+  /* Agents */
+  #agents { margin-top: 4.5rem; }
+
+  #agents h2 {
+    font-size: 0.9375rem;
+    font-weight: 400;
+    margin: 0 0 1.1rem;
+  }
+
+  #agents hr {
+    border: 0;
+    border-top: 1px solid var(--line);
+    width: 2.5rem;
+    margin: 0 0 1.6rem;
+  }
+
+  .group { margin-top: 2rem; }
+  .group:first-of-type { margin-top: 0; }
+
+  .group h3 {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--muted-dark);
+    margin: 0 0 0.35rem;
+  }
+
+  ul.roster { list-style: none; margin: 0; padding: 0; }
+
+  .roster li {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.05rem 1.1rem;
+    margin: 0 -1.1rem;
+    border: 1px solid transparent;
+    border-radius: 0.9rem;
+    transition: border-color 0.15s;
+  }
+
+  .roster li:hover { border-color: var(--hover-ring); }
+
+  .roster .agent {
+    font-weight: 500;
+    white-space: nowrap;
+    display: flex;
+    align-items: baseline;
+    gap: 0.55rem;
+  }
+
+  .roster .domain {
+    color: var(--muted);
+    text-align: right;
+  }
+
+  .roster li.planned .agent { color: var(--muted-dark); }
+
+  .tag {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: var(--muted-dark);
+    border: 1px solid var(--line);
+    border-radius: 99px;
+    padding: 0.1rem 0.55rem;
+    position: relative;
+    top: -0.1em;
+  }
+
+  .footnote {
+    margin: 1.9rem 0 0;
+    color: var(--muted-dark);
+    font-size: 0.85rem;
+  }
+
+  /* Bottom toggle */
+  nav.toggle {
+    position: fixed;
+    bottom: 1.75rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    padding: 0.3rem;
+    border-radius: 99px;
+    background: rgba(223, 218, 206, 0.85);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  nav.toggle a {
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--muted-dark);
+    padding: 0.45rem 1.15rem;
+    border-radius: 99px;
+    transition: color 0.15s;
+  }
+
+  nav.toggle a.active {
+    background: #44423c;
+    color: #fcfcfa;
+  }
+
+  @media (max-width: 540px) {
+    main { padding-top: 4.5rem; }
+    .roster li { flex-direction: column; gap: 0.15rem; }
+    .roster .domain { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<main>
+  <header id="overview">
+    <h1>
+      <svg class="mark" width="276" height="39" viewBox="5 45 1053 150" fill="none" role="img" aria-label="Panorama">
+        <path d="M259.472 163L274.44 77.9844H329.161C344.608 77.9844 367.119 82.2951 367.119 105.764C367.119 120.851 358.019 138.214 329.281 138.214H294.437L290.126 163H259.472ZM334.43 107.081C334.43 99.4179 328.802 97.5021 321.977 97.5021H301.621L297.909 118.696H319.462C332.035 118.696 334.43 112.11 334.43 107.081ZM389.88 165.275C374.553 165.275 360.663 160.964 360.663 146.955C360.663 140.968 363.537 135.46 369.644 131.868C375.391 128.395 383.414 126.719 395.388 126.359L423.407 125.521L423.647 123.965C424.485 119.175 419.815 116.78 411.673 116.78C404.129 116.78 398.741 118.816 397.543 123.965H366.291C370.123 108.398 384.372 100.855 410.834 100.855C439.692 100.855 456.216 109.716 452.145 132.227L449.75 145.997C448.672 151.984 447.714 159.168 447.475 163H418.258C418.378 160.605 418.857 155.816 419.456 152.702C414.906 160.485 403.291 165.275 389.88 165.275ZM402.932 149.948C413.229 149.948 420.174 145.278 421.491 138.214L421.851 136.657L403.65 137.376C395.029 137.735 391.676 140.249 391.676 143.961C391.676 148.032 395.508 149.948 402.932 149.948ZM454.273 163L464.81 103.13H493.787L491.392 116.541C497.739 107.56 505.881 100.855 522.166 100.855C534.619 100.855 551.622 104.806 551.622 129.832C551.622 134.502 551.023 139.052 549.945 144.56L546.593 163H516.897L520.13 146.955C521.567 139.89 521.687 136.537 521.687 135.101C521.687 123.725 514.383 120.612 507.078 120.612C493.668 120.612 489.357 131.149 487.441 142.045L483.729 163H454.273ZM603.179 165.275C581.985 165.275 556.361 159.408 556.361 135.579C556.361 117.618 570.849 100.855 607.011 100.855C628.205 100.855 653.829 106.722 653.829 130.55C653.829 148.392 639.461 165.275 603.179 165.275ZM604.137 147.673C617.668 147.673 623.176 138.693 623.176 131.389C623.176 122.887 615.872 118.457 606.053 118.457C592.522 118.457 587.014 127.437 587.014 134.741C587.014 143.243 594.319 147.673 604.137 147.673ZM653.776 163L664.313 103.13H689.938L686.705 121.211C691.375 110.913 699.277 101.334 715.083 101.334C719.035 101.334 722.627 102.052 725.62 103.489L721.31 127.916C718.077 126.479 712.808 125.282 708.976 125.282C704.905 125.282 698.918 126.359 694.727 129.592C690.177 132.825 687.423 138.812 686.346 145.159L683.232 163H653.776ZM747.141 165.275C731.814 165.275 717.924 160.964 717.924 146.955C717.924 140.968 720.798 135.46 726.905 131.868C732.652 128.395 740.675 126.719 752.649 126.359L780.668 125.521L780.908 123.965C781.746 119.175 777.076 116.78 768.934 116.78C761.39 116.78 756.002 118.816 754.804 123.965H723.552C727.384 108.398 741.633 100.855 768.095 100.855C796.953 100.855 813.477 109.716 809.406 132.227L807.011 145.997C805.933 151.984 804.975 159.168 804.736 163H775.519C775.639 160.605 776.118 155.816 776.717 152.702C772.167 160.485 760.552 165.275 747.141 165.275ZM760.192 149.948C770.49 149.948 777.435 145.278 778.752 138.214L779.111 136.657L760.911 137.376C752.29 137.735 748.937 140.249 748.937 143.961C748.937 148.032 752.769 149.948 760.192 149.948ZM811.534 163L822.071 103.13H851.048L848.773 116.062C852.964 107.919 861.226 100.855 875.595 100.855C886.731 100.855 897.507 105.165 900.98 115.822C905.769 107.68 914.75 100.855 929.239 100.855C942.53 100.855 957.018 106.722 957.018 127.078C957.018 130.071 956.659 133.185 956.06 136.657L951.51 163H922.054L926.365 138.214C926.724 136.298 926.844 134.622 926.844 133.185C926.844 124.444 921.695 121.45 915.588 121.45C905.65 121.45 902.058 130.071 899.902 142.045L896.19 163H866.854L871.165 138.214C871.524 136.298 871.644 134.622 871.644 133.185C871.644 124.444 866.495 121.45 860.388 121.45C850.809 121.45 846.738 129.712 844.582 142.045L840.99 163H811.534ZM987.922 165.275C972.595 165.275 958.705 160.964 958.705 146.955C958.705 140.968 961.579 135.46 967.685 131.868C973.433 128.395 981.456 126.719 993.43 126.359L1021.45 125.521L1021.69 123.965C1022.53 119.175 1017.86 116.78 1009.71 116.78C1002.17 116.78 996.782 118.816 995.585 123.965H964.333C968.164 108.398 982.414 100.855 1008.88 100.855C1037.73 100.855 1054.26 109.716 1050.19 132.227L1047.79 145.997C1046.71 151.984 1045.76 159.168 1045.52 163H1016.3C1016.42 160.605 1016.9 155.816 1017.5 152.702C1012.95 160.485 1001.33 165.275 987.922 165.275ZM1000.97 149.948C1011.27 149.948 1018.22 145.278 1019.53 138.214L1019.89 136.657L1001.69 137.376C993.07 137.735 989.718 140.249 989.718 143.961C989.718 148.032 993.549 149.948 1000.97 149.948Z" fill="#1F2022"/>
+        <path d="M43.5 62C43.5 62 65 75 120 75C175 75 220 55 220 55L197 173C197 173 175 165 120 165C65 165 20 185 20 185L43.5 62Z" fill="url(#flagFill)" stroke="url(#flagFill)" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+        <defs>
+          <linearGradient id="flagFill" x1="120" y1="55" x2="120" y2="185" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#853E45"/>
+            <stop offset="1" stop-color="#76353B"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </h1>
+    <p>The marketing team you haven't hired yet, living inside Claude Code.</p>
+  </header>
+
+  <section class="intro">
+    <p>Panorama is a marketing team made of AI agents. It lives inside Claude Code, not on another platform, and it plugs into what you already have: the repo on GitHub, the live site, your analytics, and the tools your site runs on. No new sign-up, no new login. Your Claude subscription is enough.</p>
+
+    <p>It's built for the founder or engineer who owns the website. You can fix anything in the codebase, but nobody on the team is watching conversion, rankings, or page speed. Panorama is the marketing team you haven't hired yet.</p>
+
+    <p>So it does the jobs you'd hire one for. It writes and refreshes your content, runs your email and ad campaigns, and builds conversion-led versions of your pages based on where each visitor came from. It keeps the site fast, checks your analytics and keywords, improves your Google ranking, catches errors before your visitors do, watches what competitors are doing, and makes sure AI assistants describe your site correctly. Then it ships the fixes as pull requests you approve.</p>
+
+    <p>Each of these jobs runs as a workflow inside Claude Code: one agent does the work, others check it before it reaches you. Nothing ships on a guess. You can also set the whole team loose on a schedule. It watches your site, runs the agents that are needed, and stops on its own when the work is done, so it never runs up your bill.</p>
+
+    <p>The idea is simple: advice only helps if it fits your business. <span class="quiet">"Make your site faster"</span> helps no one. <span class="quiet">"Your pricing page loads slowly, and that's the page your ads send people to. You're losing sales there"</span> is something you can act on today.</p>
+
+    <p>Every agent works this way. Not <span class="quiet">"add more keywords"</span>, but <span class="quiet">"your competitor ranks for 'invoicing for freelancers' and you don't have a page for it yet"</span>. Not <span class="quiet">"fix your tracking"</span>, but <span class="quiet">"your signup button isn't being counted, so your ads look worse than they really are"</span>. Not <span class="quiet">"write for AI"</span>, but <span class="quiet">"ChatGPT gets your pricing wrong when people ask about you. Here's the file to fix"</span>.</p>
+
+    <p>Holding it all together is the <em>Context Graph</em>: a single source of truth about your business. What you sell, who your customers are, how you talk, who you compete with, and everything the agents learn along the way, all in one place. Every workflow reads from it, so everything Panorama does fits <em>your</em> business, not a generic checklist.</p>
+  </section>
+
+  <section id="agents">
+    <h2>Agents</h2>
+    <hr>
+
+    <div class="group">
+      <h3>Get found</h3>
+      <ul class="roster">
+        <li>
+          <span class="agent">SEO</span>
+          <span class="domain">Helps you rank higher on Google</span>
+        </li>
+        <li>
+          <span class="agent">LLM Text</span>
+          <span class="domain">Makes sure AI assistants get your site right</span>
+        </li>
+        <li>
+          <span class="agent">Content</span>
+          <span class="domain">Writes &amp; refreshes posts that bring in traffic</span>
+        </li>
+        <li>
+          <span class="agent">Paid &amp; Ads</span>
+          <span class="domain">Audits ad spend &amp; ad-to-page match</span>
+        </li>
+        <li>
+          <span class="agent">Social</span>
+          <span class="domain">Turns updates into scheduled posts</span>
+        </li>
+        <li>
+          <span class="agent">Answer-Engine</span>
+          <span class="domain">Gets you cited by ChatGPT, Perplexity &amp; Gemini</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="group">
+      <h3>Convert &amp; keep customers</h3>
+      <ul class="roster">
+        <li>
+          <span class="agent">Conversion</span>
+          <span class="domain">Improves copy &amp; builds pages that convert better</span>
+        </li>
+        <li>
+          <span class="agent">Personalization</span>
+          <span class="domain">Page versions based on where visitors come from</span>
+        </li>
+        <li>
+          <span class="agent">Localization</span>
+          <span class="domain">Adapts pages for languages &amp; regions</span>
+        </li>
+        <li>
+          <span class="agent">Experiments</span>
+          <span class="domain">Runs A/B tests &amp; calls the winners</span>
+        </li>
+        <li>
+          <span class="agent">Email &amp; Lifecycle</span>
+          <span class="domain">Onboarding, newsletters &amp; win-back</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="group">
+      <h3>Fast, reliable &amp; trusted</h3>
+      <ul class="roster">
+        <li>
+          <span class="agent">Performance</span>
+          <span class="domain">Keeps your site fast</span>
+        </li>
+        <li>
+          <span class="agent">Reliability</span>
+          <span class="domain">Catches errors before your visitors do</span>
+        </li>
+        <li>
+          <span class="agent">Tracking QA</span>
+          <span class="domain">Checks your analytics &amp; keyword data</span>
+        </li>
+        <li>
+          <span class="agent">Accessibility</span>
+          <span class="domain">Fixes accessibility issues in your components</span>
+        </li>
+        <li>
+          <span class="agent">Privacy &amp; Compliance</span>
+          <span class="domain">Consent banners, GDPR &amp; stray trackers</span>
+        </li>
+        <li>
+          <span class="agent">Brand consistency</span>
+          <span class="domain">Keeps voice &amp; design consistent across pages</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="group">
+      <h3>Stay ahead</h3>
+      <ul class="roster">
+        <li>
+          <span class="agent">Competitor Watch</span>
+          <span class="domain">Tracks rival pricing, messaging &amp; new pages</span>
+        </li>
+        <li>
+          <span class="agent">Positioning</span>
+          <span class="domain">Flags when your message drifts from your buyers</span>
+        </li>
+        <li>
+          <span class="agent">Insights digest</span>
+          <span class="domain">A weekly read on what moved &amp; what to do</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="group">
+      <h3>Do the work</h3>
+      <ul class="roster">
+        <li>
+          <span class="agent">Ships changes</span>
+          <span class="domain">Turns findings into pull requests you approve</span>
+        </li>
+        <li>
+          <span class="agent">Operator</span>
+          <span class="domain">Runs the whole team on a loop &amp; stops when it's done</span>
+        </li>
+      </ul>
+    </div>
+
+    <p class="footnote">The SEO agent has ten helpers of its own, covering keywords, technical fixes, missing content, backlinks, rankings and more. It picks the right ones for each job.</p>
+  </section>
+</main>
+
+<nav class="toggle" aria-label="Page sections">
+  <a href="#overview" class="active">Overview</a>
+  <a href="#agents">Agents</a>
+</nav>
+
+<script>
+  const links = [...document.querySelectorAll("nav.toggle a")];
+  const agents = document.querySelector("#agents");
+
+  const setActive = () => {
+    const past = agents.getBoundingClientRect().top < innerHeight * 0.5;
+    links.forEach(a =>
+      a.classList.toggle("active", (a.hash === "#agents") === past)
+    );
+  };
+
+  addEventListener("scroll", setActive, { passive: true });
+  setActive();
+</script>
+
+</body>
+</html>
