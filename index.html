@@ -3,359 +3,910 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Panorama: the marketing team you haven't hired yet, living inside Claude Code</title>
-<meta name="description" content="Panorama is a marketing team made of AI agents, built for founders and engineers who own their website. It lives inside Claude Code, plugs into your repo, site, and analytics, and does the marketing jobs you haven't hired for. No new platform, no new login.">
+<title>Panorama: a marketing team that brings you finished work</title>
+<meta name="description" content="Panorama studies your site, your code and your analytics, then drafts the pages, articles, emails and campaigns your business needs next. Everything waits in one gallery for your review. Approve a piece and it ships.">
+<meta property="og:title" content="Panorama: a marketing team that brings you finished work">
+<meta property="og:description" content="Pages, articles, emails and campaigns, drafted from what your business actually needs. You review. Approve a piece and it ships.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#f7f6f4">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='5 40 230 160'%3E%3Cpath d='M43.5 62C43.5 62 65 75 120 75C175 75 220 55 220 55L197 173C197 173 175 165 120 165C65 165 20 185 20 185L43.5 62Z' fill='%23803A40' stroke='%23803A40' stroke-width='20' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
 <style>
+  /* Tokens: the new renderer's maintained layer (--pn-*), so the site and the app read as one product. */
+  :root {
+    color-scheme: light;
+    --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Geist", "Helvetica Neue", sans-serif;
+    --serif: "New York", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+
+    --bg: #f7f6f4;
+    --surface: #ffffff;
+    --surface-quiet: #fbfaf8;
+    --stage: #efede8;
+    --text: #191a1c;
+    --text-2: #65625c;
+    --text-body: #3a3c40;
+    --border: rgba(0, 0, 0, 0.08);
+    --border-strong: rgba(0, 0, 0, 0.14);
+    --hover: rgba(0, 0, 0, 0.045);
+    --link: #2f5d43;
+    --focus: #2f6e4e;
+    --success: #4e8a5a;
+    --success-bg: #e6efe2;
+    --attention: #8a6420;
+    --attention-bg: #f4ead3;
+    --track: #e6e4df;
+    --ink: #141518;
+    --orbit: #1f4d36;
+
+    --r-thumb: 6px;
+    --r-control: 8px;
+    --r-card: 12px;
+
+    --shadow-raised: 0 0 0 1px rgba(0, 0, 0, 0.07), 0 1px 2px rgba(20, 22, 28, 0.04), 0 14px 34px -18px rgba(20, 22, 28, 0.22);
+    --shadow-window: 0 0 0 1px rgba(0, 0, 0, 0.08), 0 2px 4px rgba(20, 22, 28, 0.04), 0 40px 80px -36px rgba(20, 22, 28, 0.32);
+    --shadow-thumb: 0 0 0 1px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(20, 22, 28, 0.05);
+
+    --gutter: 32px;
+    --page: 1200px;
+    --fast: 0.12s;
+  }
+
+  @media (max-width: 720px) {
+    :root { --gutter: 16px; }
+  }
+
   * { box-sizing: border-box; }
 
-  :root {
-    --bg: #f1eee6;
-    --ink: #21201c;
-    --muted: #a3a199;
-    --muted-dark: #8b8980;
-    --line: #ddd8cb;
-    --hover-ring: #d2cdbf;
-  }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
   body {
     margin: 0;
     background: var(--bg);
-    color: var(--ink);
-    font-family: "Inter", -apple-system, "Segoe UI", system-ui, sans-serif;
-    font-size: 0.9375rem;
-    line-height: 1.65;
-    letter-spacing: -0.011em;
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 15px;
+    line-height: 1.5;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+    overflow-x: hidden;
   }
 
-  main {
-    max-width: 41.5rem;
+  a { color: inherit; }
+  img { display: block; }
+
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+
+  .wrap {
+    width: 100%;
+    max-width: calc(var(--page) + var(--gutter) * 2);
     margin: 0 auto;
-    padding: 7rem 1.5rem 9rem;
+    padding: 0 var(--gutter);
   }
 
-  /* Logo */
-  .mark { display: block; }
-
-  header h1 { margin: 0 0 0.45rem; }
-
-  header p {
+  .eyebrow {
     margin: 0;
-    color: var(--muted);
-  }
-
-  /* Prose */
-  section.intro { margin-top: 3rem; }
-
-  section.intro p { margin: 0 0 1.6rem; }
-
-  .intro em {
-    font-style: normal;
-    border-bottom: 1px solid var(--ink);
-    padding-bottom: 0.05em;
-  }
-
-  .quiet { color: var(--muted-dark); }
-
-  /* Agents */
-  #agents { margin-top: 4.5rem; }
-
-  #agents h2 {
-    font-size: 0.9375rem;
-    font-weight: 400;
-    margin: 0 0 1.1rem;
-  }
-
-  #agents hr {
-    border: 0;
-    border-top: 1px solid var(--line);
-    width: 2.5rem;
-    margin: 0 0 1.6rem;
-  }
-
-  .group { margin-top: 2rem; }
-  .group:first-of-type { margin-top: 0; }
-
-  .group h3 {
-    font-size: 0.75rem;
+    font-size: 11.5px;
     font-weight: 500;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--muted-dark);
-    margin: 0 0 0.35rem;
+    color: var(--text-2);
   }
 
-  ul.roster { list-style: none; margin: 0; padding: 0; }
+  /* ---------- buttons + links (the app's .pn-primary / .pn-text-link) ---------- */
 
-  .roster li {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 1.05rem 1.1rem;
-    margin: 0 -1.1rem;
-    border: 1px solid transparent;
-    border-radius: 0.9rem;
-    transition: border-color 0.15s;
-  }
-
-  .roster li:hover { border-color: var(--hover-ring); }
-
-  .roster .agent {
+  .primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    height: 44px;
+    padding: 0 20px;
+    border-radius: var(--r-control);
+    background: var(--ink);
+    color: #fff;
+    font-size: 15px;
     font-weight: 500;
-    white-space: nowrap;
-    display: flex;
-    align-items: baseline;
-    gap: 0.55rem;
-  }
-
-  .roster .domain {
-    color: var(--muted);
-    text-align: right;
-  }
-
-  .roster li.planned .agent { color: var(--muted-dark); }
-
-  .tag {
-    font-size: 0.72rem;
-    font-weight: 500;
-    letter-spacing: 0.02em;
-    color: var(--muted-dark);
-    border: 1px solid var(--line);
-    border-radius: 99px;
-    padding: 0.1rem 0.55rem;
-    position: relative;
-    top: -0.1em;
-  }
-
-  .footnote {
-    margin: 1.9rem 0 0;
-    color: var(--muted-dark);
-    font-size: 0.85rem;
-  }
-
-  /* Bottom toggle */
-  nav.toggle {
-    position: fixed;
-    bottom: 1.75rem;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    padding: 0.3rem;
-    border-radius: 99px;
-    background: rgba(223, 218, 206, 0.85);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-  }
-
-  nav.toggle a {
     text-decoration: none;
-    font-size: 0.875rem;
-    font-weight: 500;
-    color: var(--muted-dark);
-    padding: 0.45rem 1.15rem;
-    border-radius: 99px;
-    transition: color 0.15s;
+    white-space: nowrap;
+    box-shadow: 0 1px 2px rgba(20, 22, 28, 0.2);
+    transition: background var(--fast);
+  }
+  .primary:hover { background: #2a2b30; }
+  .primary:active { background: #000; }
+
+  .text-link {
+    font-size: 15px;
+    color: var(--link);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: rgba(47, 93, 67, 0.4);
+    transition: text-decoration-color var(--fast);
+  }
+  .text-link:hover { text-decoration-color: currentColor; }
+
+  /* ---------- site header ---------- */
+
+  .site-head {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(247, 246, 244, 0.86);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    backdrop-filter: blur(18px) saturate(160%);
+    border-bottom: 1px solid var(--border);
+  }
+  .site-head .wrap {
+    height: 60px;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+  }
+  .logo { flex: none; display: inline-flex; border-radius: 6px; }
+  .logo img { height: 22px; width: auto; }
+  .site-nav { display: flex; gap: 4px; margin-left: 8px; }
+  .site-nav a {
+    padding: 6px 10px;
+    border-radius: var(--r-control);
+    font-size: 14px;
+    color: var(--text-2);
+    text-decoration: none;
+    transition: background var(--fast), color var(--fast);
+  }
+  .site-nav a:hover { background: var(--hover); color: var(--text); }
+  .head-space { flex: 1; }
+  .status-pill {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 30px;
+    padding: 0 12px;
+    border-radius: 999px;
+    background: var(--surface-quiet);
+    box-shadow: 0 0 0 1px var(--border-strong);
+    font-size: 13px;
+    color: var(--text);
+    white-space: nowrap;
+  }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--success); flex: none; }
+
+  @media (max-width: 720px) {
+    .site-nav { display: none; }
   }
 
-  nav.toggle a.active {
-    background: #44423c;
-    color: #fcfcfa;
+  /* ---------- hero ---------- */
+
+  .hero { padding: 88px 0 0; }
+  .hero h1 {
+    margin: 14px 0 0;
+    max-width: 820px;
+    font-size: clamp(40px, 6.2vw, 64px);
+    line-height: 1.03;
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+  .hero .lede {
+    margin: 22px 0 0;
+    max-width: 640px;
+    font-size: clamp(17px, 1.9vw, 19px);
+    line-height: 1.5;
+    color: var(--text-2);
+  }
+  .hero-actions {
+    margin-top: 32px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px 26px;
   }
 
-  @media (max-width: 540px) {
-    main { padding-top: 4.5rem; }
-    .roster li { flex-direction: column; gap: 0.15rem; }
-    .roster .domain { text-align: left; }
+  /* The product shot: the real Gallery layout drawn at 1200px and scaled to fit. */
+  .shot-wrap { margin: 64px 0 0; }
+  .fit { position: relative; overflow: hidden; }
+  .fit > * { transform-origin: 0 0; }
+  .shot { border-radius: 14px; box-shadow: var(--shadow-window); }
+  .shot-caption {
+    margin: 16px 0 0;
+    font-size: 13px;
+    color: var(--text-2);
+    text-align: center;
+  }
+
+  /* ---------- the app window ---------- */
+
+  .app {
+    width: 1200px;
+    background: var(--bg);
+    border-radius: 14px;
+    overflow: hidden;
+    font-family: var(--font);
+    color: var(--text);
+    user-select: none;
+  }
+  .app-head {
+    height: 52px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 0 16px 0 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .lights { display: flex; gap: 8px; margin-right: 18px; }
+  .lights i { width: 12px; height: 12px; border-radius: 50%; display: block; box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.12); }
+  .lights i:nth-child(1) { background: #ff5f57; }
+  .lights i:nth-child(2) { background: #febc2e; }
+  .lights i:nth-child(3) { background: #28c840; }
+  .app-wordmark { font-size: 18px; font-weight: 600; letter-spacing: -0.015em; }
+  .ctl {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 32px;
+    padding: 0 10px 0 12px;
+    border-radius: var(--r-control);
+    border: 1px solid var(--border-strong);
+    background: var(--surface-quiet);
+    font-size: 14px;
+  }
+  .app-search { width: 280px; gap: 9px; color: var(--text-2); }
+  .app-search span { flex: 1; }
+  .app-search .kbd { flex: none; font-size: 12px; letter-spacing: 0.02em; }
+
+  .app-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 372px;
+    gap: 28px;
+    padding: 20px 32px 26px;
+  }
+
+  .sec-bar { display: flex; align-items: center; height: 32px; margin-bottom: 12px; }
+  .sec-head { flex: 1; margin: 0; font-size: 19px; font-weight: 600; letter-spacing: -0.012em; }
+  .sec-head .count { font-weight: 400; color: var(--text-2); }
+  .queue { display: flex; align-items: center; gap: 8px; }
+  .queue-pos { display: inline-flex; align-items: center; gap: 6px; padding: 0 8px 0 10px; font-size: 14px; color: var(--text-2); }
+  .queue-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 40px; height: 30px; border-radius: 7px;
+    border: 1px solid var(--border-strong); background: var(--surface-quiet);
+  }
+  .queue-btn.off { color: rgba(25, 26, 28, 0.3); border-color: var(--border); background: transparent; }
+
+  .stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 980 / 500;
+    border-radius: var(--r-card);
+    background: var(--stage);
+    box-shadow: var(--shadow-raised);
+    overflow: hidden;
+  }
+  .continues {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 64px;
+    background: linear-gradient(180deg, rgba(239, 237, 232, 0), rgba(239, 237, 232, 0.92) 90%);
+  }
+
+  /* the piece under review: a launch page for Orbit, a sample company */
+  .browser { position: absolute; inset: 0; background: #fbfaf7; }
+  .browser-bar {
+    height: 32px; display: flex; align-items: center; gap: 6px; padding: 0 12px;
+    background: #f3f2ee; border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  }
+  .browser-bar i { width: 8px; height: 8px; border-radius: 50%; background: #d9d6cf; }
+  .url {
+    margin-left: 120px; width: 340px; height: 20px; border-radius: 6px;
+    background: #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.07);
+    display: flex; align-items: center; gap: 6px; padding: 0 8px;
+    font-size: 10.5px; color: #55524c;
+  }
+  .o-page { position: relative; height: calc(100% - 32px); overflow: hidden;
+    background: radial-gradient(120% 90% at 85% 100%, #eef2ea 0%, rgba(251, 250, 247, 0) 55%), #fbfaf7; }
+  .o-nav { height: 52px; display: flex; align-items: center; padding: 0 34px; gap: 28px; font-size: 11.5px; color: #3d3f42; }
+  .o-brand { font-size: 19px; font-weight: 600; letter-spacing: -0.025em; color: #121513; margin-right: 46px; }
+  .o-nav .grow { flex: 1; }
+  .o-btn { display: inline-flex; align-items: center; gap: 6px; background: var(--orbit); color: #fff; border-radius: 6px; padding: 7px 13px; font-size: 11.5px; font-weight: 500; }
+  .o-hero { position: absolute; left: 34px; top: 82px; width: 300px; }
+  .o-hero h3 { margin: 0; font-size: 40px; line-height: 1; font-weight: 600; letter-spacing: -0.04em; color: #121513; }
+  .o-hero p { margin: 12px 0 16px; font-size: 14px; line-height: 1.3; color: #5a5852; }
+  .o-hero .o-btn { padding: 9px 15px; font-size: 12px; }
+  .o-trust { margin-top: 30px; font-size: 9.5px; color: #8a877f; }
+  .o-logos { margin-top: 10px; display: flex; gap: 18px; font-size: 11.5px; font-weight: 500; color: #8f8c84; }
+  .o-logos span { display: inline-flex; align-items: center; gap: 5px; }
+  .o-logos span::before { content: ""; width: 10px; height: 10px; border-radius: 3px; background: #c9c6be; }
+  .o-logos span:nth-child(2)::before { border-radius: 50%; }
+  .o-logos span:nth-child(3)::before { transform: rotate(45deg); border-radius: 2px; width: 8px; height: 8px; }
+
+  .o-dash {
+    position: absolute; left: 392px; top: 66px; width: 400px; height: 300px;
+    display: grid; grid-template-columns: 96px 1fr;
+    background: #fff; border-radius: 10px;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 18px 36px -18px rgba(20, 30, 24, 0.25);
+    font-size: 9.5px; color: #3d3f42; overflow: hidden;
+  }
+  .o-side { padding: 14px 8px; border-right: 1px solid #f0eee9; display: flex; flex-direction: column; gap: 3px; }
+  .o-side span { display: flex; align-items: center; gap: 7px; padding: 5px 7px; border-radius: 5px; }
+  .o-side span::before { content: ""; width: 8px; height: 8px; border-radius: 2px; box-shadow: inset 0 0 0 1.2px #9a978f; }
+  .o-side span:first-child { background: #eef2ea; color: #121513; font-weight: 500; }
+  .o-side span:first-child::before { background: var(--orbit); box-shadow: none; }
+  .o-main { padding: 14px 16px; }
+  .o-main h4 { margin: 0; font-size: 12.5px; font-weight: 600; color: #121513; }
+  .o-main .sub { font-size: 8.5px; color: #8a877f; margin-top: 2px; }
+  .o-stats { margin-top: 10px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .o-stats div { border: 1px solid #efede8; border-radius: 6px; padding: 7px 8px; font-size: 8px; color: #8a877f; }
+  .o-stats b { display: block; font-size: 15px; font-weight: 600; color: #121513; }
+  .o-spark { display: block; margin-top: 8px; width: 100%; height: 54px; }
+  .o-recent { margin-top: 8px; font-weight: 600; color: #121513; }
+  .o-row { display: flex; align-items: center; gap: 7px; padding: 6px 0; border-bottom: 1px solid #f3f1ed; }
+  .o-row i { width: 7px; height: 7px; border-radius: 50%; background: #5b8fd9; }
+  .o-row:nth-of-type(2) i { background: var(--success); }
+  .o-row:nth-of-type(3) i { background: #e3a43c; }
+  .o-row span { flex: 1; }
+  .o-row em { font-style: normal; font-size: 8px; color: #8a877f; }
+
+  .fw-title { margin: 20px 0 0; font-size: 22px; line-height: 1.22; font-weight: 600; letter-spacing: -0.015em; }
+  .fw-meta { margin: 4px 0 0; font-size: 14px; color: var(--text-2); }
+  .fw-meta .sep { margin: 0 6px; }
+  .fw-desc { margin: 12px 0 0; font-size: 15px; color: var(--text-body); }
+  .fw-actions { margin-top: 16px; display: flex; align-items: center; gap: 22px; }
+  .fw-actions .primary { height: 40px; font-size: 14px; }
+  .fw-actions .text-link { font-size: 14px; }
+  .fw-supports { margin: 18px 0 0; font-size: 14px; color: var(--text-2); }
+  .fw-supports span { margin-left: 4px; color: var(--text); }
+
+  .col { border-left: 1px solid var(--border); padding-left: 28px; }
+  .col-head { margin: 0; padding-left: 12px; height: 32px; line-height: 32px; font-size: 15px; font-weight: 600; letter-spacing: -0.005em; color: #2e3034; }
+  .col-sub { margin: 0 0 8px; padding-left: 12px; font-size: 13px; color: var(--text-2); }
+  .col-list { list-style: none; margin: 0; padding: 0; }
+  .col-list li { position: relative; }
+  .col-list li + li::before {
+    content: ""; position: absolute; top: 0; left: 12px; right: 16px; height: 1px;
+    background-image: linear-gradient(to right, rgba(0, 0, 0, 0.1) 66.67%, transparent 0);
+    background-size: 6px 1px; background-repeat: repeat-x;
+  }
+  .col-row { display: flex; align-items: center; gap: 16px; padding: 12px 16px 12px 12px; border-radius: var(--r-control); }
+  .col-row.hl { background: var(--hover); }
+  .thumb { flex: none; width: 92px; height: 72px; border-radius: var(--r-thumb); background: var(--surface); box-shadow: var(--shadow-thumb); }
+  .col-text { flex: 1; min-width: 0; }
+  .col-name { display: block; font-size: 16px; line-height: 1.3; font-weight: 600; letter-spacing: -0.012em; }
+  .col-counts { display: grid; grid-template-columns: 74px 1fr; column-gap: 10px; margin-top: 3px; font-size: 14px; line-height: 20px; }
+  .col-counts span:first-child { color: var(--text-2); }
+  .col-counts span:last-child { font-weight: 500; }
+  .chev { flex: none; color: rgba(25, 26, 28, 0.45); }
+
+  .app-goal {
+    height: 56px; display: flex; align-items: center; gap: 24px; padding: 0 32px;
+    background: var(--ink); color: #fff; font-size: 14px;
+  }
+  .app-goal .eyebrow { color: rgba(255, 255, 255, 0.62); }
+  .goal-name { font-size: 15px; font-weight: 500; }
+  .goal-progress { flex: 1; display: flex; align-items: center; justify-content: flex-end; gap: 16px; }
+  .goal-value { color: rgba(255, 255, 255, 0.74); }
+  .goal-track { width: 290px; height: 8px; border-radius: 4px; background: rgba(255, 255, 255, 0.16); overflow: hidden; }
+  .goal-track b { display: block; width: 64%; height: 100%; border-radius: 4px; background: #a3c59f; }
+  .goal-link { display: inline-flex; align-items: center; gap: 8px; color: #c4dcc0; }
+
+  /* ---------- collection art (one 340 x 266 canvas, scaled wherever it appears) ---------- */
+
+  .art { position: relative; width: 340px; height: 266px; overflow: hidden; background: #fff; color: #1c2420; font-family: var(--font); }
+  .art .serif { font-family: var(--serif); font-weight: 400; letter-spacing: -0.01em; }
+  .bar { position: absolute; height: 6px; border-radius: 3px; background: #e4e1da; }
+
+  /* web page */
+  .a-web { background: #fbfaf7; }
+  .a-web .brand { position: absolute; left: 18px; top: 14px; font-size: 14px; font-weight: 600; letter-spacing: -0.02em; }
+  .a-web .pill { position: absolute; right: 18px; top: 13px; width: 52px; height: 16px; border-radius: 4px; background: var(--orbit); }
+  .a-web h5 { position: absolute; left: 18px; top: 52px; width: 170px; margin: 0; font-size: 29px; line-height: 1; font-weight: 600; letter-spacing: -0.04em; }
+  .a-web .cta { position: absolute; left: 18px; top: 178px; width: 74px; height: 22px; border-radius: 5px; background: var(--orbit); }
+  .a-web .card { position: absolute; left: 196px; top: 54px; width: 168px; height: 200px; border-radius: 8px; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.06), 0 10px 24px -12px rgba(0,0,0,.22); }
+  .a-web .card svg { position: absolute; left: 12px; top: 54px; }
+  .a-web .card .bar { left: 12px; }
+
+  /* campaign */
+  .a-campaign { background: linear-gradient(165deg, #dfeaf0 0%, #a7c3d4 100%); }
+  .a-campaign .brand { position: absolute; left: 0; right: 0; top: 12px; text-align: center; font-size: 10px; font-weight: 600; color: #2a3a44; }
+  .a-campaign h5 { position: absolute; left: 20px; top: 40px; width: 200px; margin: 0; font-size: 31px; line-height: 1.02; font-weight: 600; letter-spacing: -0.035em; color: #172630; }
+  .a-campaign .fold1, .a-campaign .fold2 { position: absolute; right: 0; bottom: 0; width: 260px; height: 170px; }
+  .a-campaign .fold1 { background: linear-gradient(130deg, #ffffff 30%, #d7e2e9 100%); clip-path: polygon(8% 100%, 62% 18%, 84% 100%); }
+  .a-campaign .fold2 { background: linear-gradient(200deg, #f6f9fb 0%, #c4d3dc 100%); clip-path: polygon(58% 24%, 100% 6%, 100% 100%, 82% 100%); }
+
+  /* article */
+  .a-article h5 { position: absolute; left: 18px; top: 16px; margin: 0; font-size: 25px; line-height: 1.08; }
+  .a-article .photo { position: absolute; left: 18px; right: 18px; top: 92px; height: 156px; border-radius: 4px; overflow: hidden; background: linear-gradient(180deg, #e7ecef 0%, #eef0ee 100%); }
+  .a-article .wall { position: absolute; right: 0; top: 18px; bottom: 0; width: 58%; background: linear-gradient(100deg, #f3eee6 0%, #e2dbd0 100%); clip-path: polygon(14% 0, 100% 10%, 100% 100%, 0 100%); }
+  .a-article .tree { position: absolute; left: 22px; bottom: -6px; width: 92px; height: 120px; border-radius: 46px 46px 8px 8px; background: radial-gradient(60% 50% at 40% 35%, #6c8a62 0%, #48613f 70%, #3b5234 100%); }
+  .a-article .trunk { position: absolute; left: 64px; bottom: 0; width: 6px; height: 30px; background: #5a4a3a; }
+
+  /* email */
+  .a-email { background: #f2f0ec; }
+  .a-email .mail { position: absolute; left: 30px; right: 30px; top: 18px; bottom: 0; border-radius: 6px 6px 0 0; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.06); overflow: hidden; }
+  .a-email .brand { position: absolute; left: 18px; top: 14px; font-size: 11px; font-weight: 600; }
+  .a-email h5 { position: absolute; left: 18px; top: 38px; margin: 0; width: 200px; font-size: 18px; line-height: 1.12; font-weight: 500; letter-spacing: -0.02em; }
+  .a-email .hill { position: absolute; left: 0; right: 0; bottom: 0; height: 120px; background: linear-gradient(140deg, #d6e4d4 0%, #86a98b 70%, #5f8766 100%); clip-path: polygon(0 62%, 30% 18%, 52% 52%, 78% 6%, 100% 34%, 100% 100%, 0 100%); }
+
+  /* research */
+  .a-research h5 { position: absolute; left: 18px; top: 16px; margin: 0; font-size: 16px; font-weight: 600; letter-spacing: -0.015em; }
+  .a-research .note { position: absolute; left: 18px; top: 38px; font-size: 9.5px; color: #8a877f; }
+  .a-research svg { position: absolute; left: 18px; top: 62px; }
+
+  /* calendar */
+  .a-cal h5 { position: absolute; left: 16px; top: 13px; margin: 0; font-size: 14px; font-weight: 600; letter-spacing: -0.01em; }
+  .a-cal .grid { position: absolute; left: 12px; right: 12px; top: 40px; display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+  .a-cal .grid i { font-style: normal; height: 38px; padding: 3px 4px; border-radius: 3px; background: #f6f5f2; font-size: 8px; color: #8a877f; position: relative; }
+  .a-cal .grid i.h { height: 12px; background: none; padding: 0 4px; font-size: 7.5px; font-weight: 500; }
+  .a-cal .grid i.x { background: none; }
+  .a-cal .grid b { position: absolute; left: 3px; right: 3px; bottom: 4px; height: 9px; border-radius: 2px; background: #dcead7; }
+  .a-cal .grid b.am { background: #f1e2c0; }
+  .a-cal .grid b.bl { background: #dbe6f2; }
+
+  /* ---------- sections ---------- */
+
+  section.block { padding: 128px 0 0; scroll-margin-top: 60px; }
+  .sec-intro { max-width: 680px; }
+  .sec-intro h2 {
+    margin: 12px 0 0;
+    font-size: clamp(30px, 3.8vw, 40px);
+    line-height: 1.08;
+    font-weight: 600;
+    letter-spacing: -0.028em;
+    text-wrap: balance;
+  }
+  .sec-intro p { margin: 14px 0 0; font-size: 17px; line-height: 1.5; color: var(--text-2); }
+
+  /* how it works */
+  .steps { margin-top: 48px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .step-vis {
+    position: relative;
+    height: 260px;
+    border-radius: var(--r-card);
+    background: var(--stage);
+    box-shadow: 0 0 0 1px var(--border);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+  }
+  .step-num { margin: 22px 0 0; font-size: 13px; color: var(--text-2); font-variant-numeric: tabular-nums; }
+  .step h3 { margin: 4px 0 0; font-size: 19px; font-weight: 600; letter-spacing: -0.015em; }
+  .step p { margin: 8px 0 0; color: var(--text-2); }
+
+  .mini {
+    width: 268px;
+    background: var(--surface);
+    border-radius: 10px;
+    box-shadow: var(--shadow-raised);
+    padding: 16px;
+    font-size: 13px;
+  }
+  .mini-label { font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-2); }
+  .mini-q { margin: 6px 0 12px; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+  .opt { display: flex; align-items: center; gap: 9px; padding: 7px 9px; margin: 0 -9px; border-radius: 7px; }
+  .opt.on { background: #f2f1ed; }
+  .radio { width: 14px; height: 14px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px #b7b4ac; flex: none; }
+  .opt.on .radio { box-shadow: inset 0 0 0 4px var(--ink); }
+  .opt span { flex: 1; }
+  .guess { font-size: 11px; color: #3f5738; background: var(--success-bg); padding: 2px 7px; border-radius: 999px; }
+  .areas { margin-top: 12px; padding-top: 11px; border-top: 1px dashed rgba(0, 0, 0, 0.12); display: flex; align-items: center; gap: 4px; font-size: 11.5px; color: var(--text-2); }
+  .areas i { width: 18px; height: 5px; border-radius: 3px; background: var(--track); }
+  .areas i.k { background: var(--success); }
+  .areas span { margin-left: 8px; }
+
+  .stack { position: relative; width: 236px; height: 184px; }
+  .sheet { position: absolute; inset: 0; border-radius: 6px; background: #fff; box-shadow: var(--shadow-thumb); }
+  .sheet.s2 { transform: translate(14px, -14px); opacity: 0.6; }
+  .sheet.s1 { transform: translate(7px, -7px); opacity: 0.85; }
+  .sheet.top { overflow: hidden; box-shadow: var(--shadow-raised); }
+  .stack-label { position: absolute; left: 0; right: 0; bottom: -34px; display: flex; justify-content: space-between; font-size: 12.5px; color: var(--text-2); }
+  .stack-label b { font-weight: 600; color: var(--text); }
+
+  .review-card .mini-q { margin: 0; }
+  .review-meta { margin-top: 2px; font-size: 12px; color: var(--text-2); }
+  .review-actions { margin-top: 14px; display: flex; gap: 8px; }
+  .btn-s { display: inline-flex; align-items: center; height: 30px; padding: 0 13px; border-radius: 7px; font-size: 12.5px; font-weight: 500; }
+  .btn-s.dark { background: var(--ink); color: #fff; }
+  .btn-s.quiet { box-shadow: inset 0 0 0 1px var(--border-strong); background: #fff; font-weight: 400; }
+  .receipt {
+    margin-top: 12px; width: 268px;
+    display: flex; align-items: center; gap: 8px;
+    padding: 9px 12px; border-radius: 9px;
+    background: var(--surface-quiet); box-shadow: 0 0 0 1px var(--border);
+    font-size: 12.5px; color: var(--text-2);
+  }
+  .receipt b { font-weight: 500; color: var(--text); }
+  .receipt .chip { margin-left: auto; font-size: 11px; color: #3f5738; background: var(--success-bg); padding: 2px 8px; border-radius: 999px; }
+
+  /* what it makes */
+  .tiles { margin-top: 48px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 24px; }
+  .tile-art { aspect-ratio: 340 / 266; border-radius: var(--r-card); box-shadow: var(--shadow-raised); background: #fff; }
+  .tile h3 { margin: 18px 0 0; font-size: 17px; font-weight: 600; letter-spacing: -0.012em; }
+  .tile p { margin: 4px 0 0; color: var(--text-2); }
+
+  /* principles */
+  .principles { margin-top: 48px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px; }
+  .principle { padding: 22px 0 30px; border-top: 1px solid var(--border-strong); }
+  .principle h3 { margin: 0; font-size: 16px; font-weight: 600; letter-spacing: -0.01em; }
+  .principle p { margin: 6px 0 0; color: var(--text-2); }
+
+  /* closing band: the goal bar's dark layer */
+  .closing { margin-top: 128px; background: var(--ink); color: #fff; }
+  .closing .wrap { padding-top: 88px; padding-bottom: 88px; }
+  .closing .eyebrow { color: rgba(255, 255, 255, 0.62); display: inline-flex; align-items: center; gap: 8px; }
+  .closing .eyebrow .dot { background: #a3c59f; }
+  .closing h2 { margin: 14px 0 0; max-width: 720px; font-size: clamp(30px, 3.8vw, 40px); line-height: 1.08; font-weight: 600; letter-spacing: -0.028em; }
+  .closing p { margin: 16px 0 0; max-width: 600px; font-size: 17px; color: rgba(255, 255, 255, 0.74); }
+  .closing .text-link { color: #c4dcc0; text-decoration-color: rgba(196, 220, 192, 0.45); }
+  .closing-actions { margin-top: 30px; }
+  .closing :focus-visible { outline-color: #a3c59f; }
+
+  .site-foot { background: var(--ink); color: rgba(255, 255, 255, 0.55); font-size: 13px; }
+  .foot-row { display: flex; align-items: center; gap: 16px; padding: 22px 0 28px; border-top: 1px solid rgba(255, 255, 255, 0.1); }
+  .foot-row svg { flex: none; }
+  .foot-row .grow { flex: 1; }
+
+  @media (max-width: 980px) {
+    .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .principles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 860px) {
+    .steps { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  }
+  @media (max-width: 600px) {
+    .hero { padding-top: 56px; }
+    .shot-wrap { margin-top: 44px; }
+    section.block { padding-top: 96px; }
+    .tiles, .principles { grid-template-columns: minmax(0, 1fr); }
+    .closing { margin-top: 96px; }
+    .closing .wrap { padding-top: 64px; padding-bottom: 64px; }
+    .foot-row { flex-wrap: wrap; }
   }
 </style>
 </head>
 <body>
 
-<main>
-  <header id="overview">
-    <h1>
-      <svg class="mark" width="276" height="39" viewBox="5 45 1053 150" fill="none" role="img" aria-label="Panorama">
-        <path d="M259.472 163L274.44 77.9844H329.161C344.608 77.9844 367.119 82.2951 367.119 105.764C367.119 120.851 358.019 138.214 329.281 138.214H294.437L290.126 163H259.472ZM334.43 107.081C334.43 99.4179 328.802 97.5021 321.977 97.5021H301.621L297.909 118.696H319.462C332.035 118.696 334.43 112.11 334.43 107.081ZM389.88 165.275C374.553 165.275 360.663 160.964 360.663 146.955C360.663 140.968 363.537 135.46 369.644 131.868C375.391 128.395 383.414 126.719 395.388 126.359L423.407 125.521L423.647 123.965C424.485 119.175 419.815 116.78 411.673 116.78C404.129 116.78 398.741 118.816 397.543 123.965H366.291C370.123 108.398 384.372 100.855 410.834 100.855C439.692 100.855 456.216 109.716 452.145 132.227L449.75 145.997C448.672 151.984 447.714 159.168 447.475 163H418.258C418.378 160.605 418.857 155.816 419.456 152.702C414.906 160.485 403.291 165.275 389.88 165.275ZM402.932 149.948C413.229 149.948 420.174 145.278 421.491 138.214L421.851 136.657L403.65 137.376C395.029 137.735 391.676 140.249 391.676 143.961C391.676 148.032 395.508 149.948 402.932 149.948ZM454.273 163L464.81 103.13H493.787L491.392 116.541C497.739 107.56 505.881 100.855 522.166 100.855C534.619 100.855 551.622 104.806 551.622 129.832C551.622 134.502 551.023 139.052 549.945 144.56L546.593 163H516.897L520.13 146.955C521.567 139.89 521.687 136.537 521.687 135.101C521.687 123.725 514.383 120.612 507.078 120.612C493.668 120.612 489.357 131.149 487.441 142.045L483.729 163H454.273ZM603.179 165.275C581.985 165.275 556.361 159.408 556.361 135.579C556.361 117.618 570.849 100.855 607.011 100.855C628.205 100.855 653.829 106.722 653.829 130.55C653.829 148.392 639.461 165.275 603.179 165.275ZM604.137 147.673C617.668 147.673 623.176 138.693 623.176 131.389C623.176 122.887 615.872 118.457 606.053 118.457C592.522 118.457 587.014 127.437 587.014 134.741C587.014 143.243 594.319 147.673 604.137 147.673ZM653.776 163L664.313 103.13H689.938L686.705 121.211C691.375 110.913 699.277 101.334 715.083 101.334C719.035 101.334 722.627 102.052 725.62 103.489L721.31 127.916C718.077 126.479 712.808 125.282 708.976 125.282C704.905 125.282 698.918 126.359 694.727 129.592C690.177 132.825 687.423 138.812 686.346 145.159L683.232 163H653.776ZM747.141 165.275C731.814 165.275 717.924 160.964 717.924 146.955C717.924 140.968 720.798 135.46 726.905 131.868C732.652 128.395 740.675 126.719 752.649 126.359L780.668 125.521L780.908 123.965C781.746 119.175 777.076 116.78 768.934 116.78C761.39 116.78 756.002 118.816 754.804 123.965H723.552C727.384 108.398 741.633 100.855 768.095 100.855C796.953 100.855 813.477 109.716 809.406 132.227L807.011 145.997C805.933 151.984 804.975 159.168 804.736 163H775.519C775.639 160.605 776.118 155.816 776.717 152.702C772.167 160.485 760.552 165.275 747.141 165.275ZM760.192 149.948C770.49 149.948 777.435 145.278 778.752 138.214L779.111 136.657L760.911 137.376C752.29 137.735 748.937 140.249 748.937 143.961C748.937 148.032 752.769 149.948 760.192 149.948ZM811.534 163L822.071 103.13H851.048L848.773 116.062C852.964 107.919 861.226 100.855 875.595 100.855C886.731 100.855 897.507 105.165 900.98 115.822C905.769 107.68 914.75 100.855 929.239 100.855C942.53 100.855 957.018 106.722 957.018 127.078C957.018 130.071 956.659 133.185 956.06 136.657L951.51 163H922.054L926.365 138.214C926.724 136.298 926.844 134.622 926.844 133.185C926.844 124.444 921.695 121.45 915.588 121.45C905.65 121.45 902.058 130.071 899.902 142.045L896.19 163H866.854L871.165 138.214C871.524 136.298 871.644 134.622 871.644 133.185C871.644 124.444 866.495 121.45 860.388 121.45C850.809 121.45 846.738 129.712 844.582 142.045L840.99 163H811.534ZM987.922 165.275C972.595 165.275 958.705 160.964 958.705 146.955C958.705 140.968 961.579 135.46 967.685 131.868C973.433 128.395 981.456 126.719 993.43 126.359L1021.45 125.521L1021.69 123.965C1022.53 119.175 1017.86 116.78 1009.71 116.78C1002.17 116.78 996.782 118.816 995.585 123.965H964.333C968.164 108.398 982.414 100.855 1008.88 100.855C1037.73 100.855 1054.26 109.716 1050.19 132.227L1047.79 145.997C1046.71 151.984 1045.76 159.168 1045.52 163H1016.3C1016.42 160.605 1016.9 155.816 1017.5 152.702C1012.95 160.485 1001.33 165.275 987.922 165.275ZM1000.97 149.948C1011.27 149.948 1018.22 145.278 1019.53 138.214L1019.89 136.657L1001.69 137.376C993.07 137.735 989.718 140.249 989.718 143.961C989.718 148.032 993.549 149.948 1000.97 149.948Z" fill="#1F2022"/>
-        <path d="M43.5 62C43.5 62 65 75 120 75C175 75 220 55 220 55L197 173C197 173 175 165 120 165C65 165 20 185 20 185L43.5 62Z" fill="url(#flagFill)" stroke="url(#flagFill)" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
-        <defs>
-          <linearGradient id="flagFill" x1="120" y1="55" x2="120" y2="185" gradientUnits="userSpaceOnUse">
-            <stop stop-color="#853E45"/>
-            <stop offset="1" stop-color="#76353B"/>
-          </linearGradient>
-        </defs>
-      </svg>
-    </h1>
-    <p>The marketing team you haven't hired yet, living inside Claude Code.</p>
-  </header>
+<!-- One drawing of each collection's artwork; the page clones it into every slot that shows it. -->
+<template id="art-web">
+  <div class="art a-web">
+    <span class="brand">Orbit</span><span class="pill"></span>
+    <i class="bar" style="left:96px;top:19px;width:24px"></i><i class="bar" style="left:128px;top:19px;width:28px"></i><i class="bar" style="left:164px;top:19px;width:22px"></i>
+    <h5>Make room for great work.</h5>
+    <i class="bar" style="left:18px;top:150px;width:150px"></i><i class="bar" style="left:18px;top:161px;width:110px"></i>
+    <span class="cta"></span>
+    <div class="card">
+      <i class="bar" style="top:14px;width:70px;height:8px;background:#d8d5ce"></i>
+      <i class="bar" style="top:30px;width:110px"></i>
+      <svg width="144" height="56" viewBox="0 0 144 56" aria-hidden="true"><path d="M0 44 C18 40 26 26 44 30 S70 46 88 30 S116 14 144 8 V56 H0Z" fill="#e6efe2"/><path d="M0 44 C18 40 26 26 44 30 S70 46 88 30 S116 14 144 8" fill="none" stroke="#4e8a5a" stroke-width="2"/></svg>
+      <i class="bar" style="top:126px;width:120px"></i><i class="bar" style="top:142px;width:96px"></i><i class="bar" style="top:158px;width:110px"></i><i class="bar" style="top:174px;width:84px"></i>
+    </div>
+  </div>
+</template>
+<template id="art-campaign">
+  <div class="art a-campaign">
+    <span class="brand">Orbit</span>
+    <h5>A little less friction.</h5>
+    <span class="fold1"></span><span class="fold2"></span>
+  </div>
+</template>
+<template id="art-article">
+  <div class="art a-article">
+    <h5 class="serif">The art of<br>a quieter launch</h5>
+    <div class="photo"><span class="wall"></span><span class="tree"></span><span class="trunk"></span></div>
+  </div>
+</template>
+<template id="art-email">
+  <div class="art a-email">
+    <div class="mail">
+      <span class="brand">Orbit</span>
+      <h5>Meet your next chapter.</h5>
+      <i class="bar" style="left:18px;top:88px;width:150px"></i><i class="bar" style="left:18px;top:99px;width:120px"></i>
+      <span class="hill"></span>
+    </div>
+  </div>
+</template>
+<template id="art-research">
+  <div class="art a-research">
+    <h5>The launch landscape</h5>
+    <span class="note">Search interest, last 12 months</span>
+    <svg width="304" height="180" viewBox="0 0 304 180" aria-hidden="true">
+      <g stroke="#efede8" stroke-width="1"><path d="M0 20H304M0 60H304M0 100H304M0 140H304"/></g>
+      <path d="M0 132 L28 124 L56 128 L84 110 L112 114 L140 96 L168 100 L196 78 L224 84 L252 60 L280 52 L304 38" fill="none" stroke="#4e8a5a" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M0 116 L28 118 L56 110 L84 114 L112 104 L140 108 L168 98 L196 102 L224 96 L252 98 L280 92 L304 94" fill="none" stroke="#b9b5ab" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round"/>
+      <g fill="#a3a099" font-size="9" font-family="-apple-system, BlinkMacSystemFont, Geist, sans-serif"><text x="0" y="168">Oct</text><text x="96" y="168">Jan</text><text x="196" y="168">Apr</text><text x="282" y="168">Jul</text></g>
+    </svg>
+  </div>
+</template>
+<template id="art-calendar">
+  <div class="art a-cal">
+    <h5>September 2026</h5>
+    <div class="grid">
+      <i class="h">M</i><i class="h">T</i><i class="h">W</i><i class="h">T</i><i class="h">F</i><i class="h">S</i><i class="h">S</i>
+      <i class="x"></i><i>1</i><i>2<b class="bl"></b></i><i>3</i><i>4</i><i>5</i><i>6</i>
+      <i>7</i><i>8<b></b></i><i>9</i><i>10<b class="am"></b></i><i>11</i><i>12</i><i>13</i>
+      <i>14</i><i>15<b></b></i><i>16</i><i>17<b class="bl"></b></i><i>18</i><i>19</i><i>20</i>
+      <i>21<b class="am"></b></i><i>22</i><i>23<b></b></i><i>24</i><i>25</i><i>26</i><i>27</i>
+      <i>28</i><i>29<b></b></i><i>30</i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i>
+    </div>
+  </div>
+</template>
 
-  <section class="intro">
-    <p>Panorama is a marketing team made of AI agents. It lives inside Claude Code, not on another platform, and it plugs into what you already have: the repo on GitHub, the live site, your analytics, and the tools your site runs on. No new sign-up, no new login. Your Claude subscription is enough.</p>
+<header class="site-head">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Panorama, back to top"><img src="assets/panorama-logo.png" alt="Panorama" width="97" height="22"></a>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="#how">How it works</a>
+      <a href="#work">What it makes</a>
+      <a href="#principles">Principles</a>
+    </nav>
+    <div class="head-space"></div>
+    <span class="status-pill"><span class="dot" aria-hidden="true"></span>Private preview</span>
+  </div>
+</header>
 
-    <p>It's built for the founder or engineer who owns the website. You can fix anything in the codebase, but nobody on the team is watching conversion, rankings, or page speed. Panorama is the marketing team you haven't hired yet.</p>
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">For founders who own their website</p>
+      <h1>A marketing team that brings you finished work.</h1>
+      <p class="lede">Panorama studies your site, your code and your analytics, then drafts the pages, articles, emails and campaigns your business needs next. Everything waits in one gallery for your review. Approve a piece and it ships.</p>
+      <div class="hero-actions">
+        <a class="primary" href="#how">See how it works
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 2.5V11.5M7 11.5L3 7.5M7 11.5L11 7.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="text-link" href="#work">See what it makes</a>
+      </div>
 
-    <p>So it does the jobs you'd hire one for. It writes and refreshes your content, runs your email and ad campaigns, and builds conversion-led versions of your pages based on where each visitor came from. It keeps the site fast, checks your analytics and keywords, improves your Google ranking, catches errors before your visitors do, watches what competitors are doing, and makes sure AI assistants describe your site correctly. Then it ships the fixes as pull requests you approve.</p>
+      <figure class="shot-wrap" style="margin-left:0;margin-right:0">
+        <div class="fit shot" data-fit="1200" role="img" aria-label="The Panorama Gallery: a launch page for a sample company called Orbit waits for review, next to six collections of finished work and the current goal, 161 of 250 trials.">
+          <div class="app" aria-hidden="true">
+            <div class="app-head">
+              <span class="lights"><i></i><i></i><i></i></span>
+              <span class="app-wordmark">Panorama</span>
+              <span class="ctl">Gallery
+                <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2.4 3.9L5 6.4L7.6 3.9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span style="flex:1"></span>
+              <span class="ctl app-search">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="6.2" cy="6.2" r="4.3" stroke="currentColor" stroke-width="1.4"/><path d="M9.5 9.5L12.4 12.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+                <span>Search</span><span class="kbd">&#8984;K</span>
+              </span>
+            </div>
 
-    <p>Each of these jobs runs as a workflow inside Claude Code: one agent does the work, others check it before it reaches you. Nothing ships on a guess. You can also set the whole team loose on a schedule. It watches your site, runs the agents that are needed, and stops on its own when the work is done, so it never runs up your bill.</p>
+            <div class="app-body">
+              <div>
+                <div class="sec-bar">
+                  <h4 class="sec-head">Ready for review <span class="count">&middot; 4</span></h4>
+                  <div class="queue">
+                    <span class="queue-pos">1 of 4
+                      <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2.4 3.9L5 6.4L7.6 3.9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </span>
+                    <span class="queue-btn off"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M7.5 2.5L4 6l3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    <span class="queue-btn"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M4.5 2.5L8 6l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                  </div>
+                </div>
 
-    <p>The idea is simple: advice only helps if it fits your business. <span class="quiet">"Make your site faster"</span> helps no one. <span class="quiet">"Your pricing page loads slowly, and that's the page your ads send people to. You're losing sales there"</span> is something you can act on today.</p>
+                <div class="stage">
+                  <div class="browser">
+                    <div class="browser-bar"><i></i><i></i><i></i>
+                      <span class="url"><svg width="9" height="9" viewBox="0 0 14 14" fill="none"><circle cx="6.2" cy="6.2" r="4.3" stroke="currentColor" stroke-width="1.6"/><path d="M9.5 9.5L12.4 12.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>orbit.app/launch</span>
+                    </div>
+                    <div class="o-page">
+                      <div class="o-nav">
+                        <span class="o-brand">Orbit</span>
+                        <span>Product</span><span>Solutions</span><span>Resources</span><span>Pricing</span>
+                        <span class="grow"></span>
+                        <span>Sign in</span><span class="o-btn">Get started</span>
+                      </div>
+                      <div class="o-hero">
+                        <h3>Make room for great work.</h3>
+                        <p>The collaborative workspace for ambitious teams.</p>
+                        <span class="o-btn">Get started
+                          <svg width="11" height="11" viewBox="0 0 14 14" fill="none"><path d="M2.5 7H11.5M11.5 7L7.5 3M11.5 7L7.5 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </span>
+                        <div class="o-trust">Trusted by forward-thinking teams</div>
+                        <div class="o-logos"><span>Northwind</span><span>Halcyon</span><span>Kestrel</span><span>Fieldnote</span></div>
+                      </div>
+                      <div class="o-dash">
+                        <div class="o-side"><span>Home</span><span>Projects</span><span>Tasks</span><span>Analytics</span><span>Team</span><span>Settings</span></div>
+                        <div class="o-main">
+                          <h4>Good morning</h4>
+                          <div class="sub">Here's what's happening with your team.</div>
+                          <div class="o-stats"><div><b>12</b>Active projects</div><div><b>8</b>In progress</div><div><b>3</b>Due this week</div></div>
+                          <svg class="o-spark" viewBox="0 0 270 54" preserveAspectRatio="none"><path d="M0 46 C20 44 30 30 52 34 S86 50 110 36 S150 14 176 26 S220 30 240 14 S262 6 270 4 V54 H0Z" fill="#e9f0e6"/><path d="M0 46 C20 44 30 30 52 34 S86 50 110 36 S150 14 176 26 S220 30 240 14 S262 6 270 4" fill="none" stroke="#4e8a5a" stroke-width="1.6"/></svg>
+                          <div class="o-recent">Recent work</div>
+                          <div class="o-row"><i></i><span>Launch campaign</span><em>2h ago</em></div>
+                          <div class="o-row"><i></i><span>Product narrative</span><em>1 day ago</em></div>
+                          <div class="o-row"><i></i><span>Customer research</span><em>2 days ago</em></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <span class="continues"></span>
+                </div>
 
-    <p>Every agent works this way. Not <span class="quiet">"add more keywords"</span>, but <span class="quiet">"your competitor ranks for 'invoicing for freelancers' and you don't have a page for it yet"</span>. Not <span class="quiet">"fix your tracking"</span>, but <span class="quiet">"your signup button isn't being counted, so your ads look worse than they really are"</span>. Not <span class="quiet">"write for AI"</span>, but <span class="quiet">"ChatGPT gets your pricing wrong when people ask about you. Here's the file to fix"</span>.</p>
+                <h4 class="fw-title">Product launch page</h4>
+                <p class="fw-meta">Web page<span class="sep">&middot;</span>orbit.app/launch<span class="sep">&middot;</span>Updated today</p>
+                <p class="fw-desc">A clearer introduction to Orbit, written for the teams who sign up most. Ready for your review.</p>
+                <div class="fw-actions">
+                  <span class="primary">Review page
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7H11.5M11.5 7L7.5 3M11.5 7L7.5 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                  <span class="text-link">View all 6 web pages</span>
+                </div>
+                <p class="fw-supports">Supports:<span>Land the product launch</span></p>
+              </div>
 
-    <p>Holding it all together is the <em>Context Graph</em>: a single source of truth about your business. What you sell, who your customers are, how you talk, who you compete with, and everything the agents learn along the way, all in one place. Every workflow reads from it, so everything Panorama does fits <em>your</em> business, not a generic checklist.</p>
+              <div class="col">
+                <h4 class="col-head">Collections</h4>
+                <p class="col-sub">35 pieces across 6 collections</p>
+                <ul class="col-list">
+                  <li><div class="col-row"><div class="thumb fit" data-fit="340" data-art="web"></div><div class="col-text"><span class="col-name">Web pages</span><span class="col-counts"><span>6 pieces</span><span>2 to review</span></span></div><svg class="chev" width="14" height="14" viewBox="0 0 12 12" fill="none"><path d="M4.5 2.5L8 6l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></li>
+                  <li><div class="col-row"><div class="thumb fit" data-fit="340" data-art="campaign"></div><div class="col-text"><span class="col-name">Campaigns</span><span class="col-counts"><span>12 pieces</span><span>1 to review</span></span></div><svg class="chev" width="14" height="14" viewBox="0 0 12 12" fill="none"><path d="M4.5 2.5L8 6l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></li>
+                  <li><div class="col-row"><div class="thumb fit" data-fit="340" data-art="article"></div><div class="col-text"><span class="col-name">Articles</span><span class="col-counts"><span>4 pieces</span><span>1 to review</span></span></div><svg class="chev" width="14" height="14" viewBox="0 0 12 12" fill="none"><path d="M4.5 2.5L8 6l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></li>
+                  <li><div class="col-row"><div class="thumb fit" data-fit="340" data-art="email"></div><div class="col-text"><span class="col-name">Emails</span><span class="col-counts"><span>8 pieces</span><span></span></span></div><svg class="chev" width="14" height="14" viewBox="0 0 12 12" fill="none"><path d="M4.5 2.5L8 6l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></li>
+                  <li><div class="col-row"><div class="thumb fit" data-fit="340" data-art="research"></div><div class="col-text"><span class="col-name">Research</span><span class="col-counts"><span>3 pieces</span><span></span></span></div><svg class="chev" width="14" height="14" viewBox="0 0 12 12" fill="none"><path d="M4.5 2.5L8 6l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></li>
+                  <li><div class="col-row"><div class="thumb fit" data-fit="340" data-art="calendar"></div><div class="col-text"><span class="col-name">Calendars</span><span class="col-counts"><span>2 pieces</span><span></span></span></div><svg class="chev" width="14" height="14" viewBox="0 0 12 12" fill="none"><path d="M4.5 2.5L8 6l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="app-goal">
+              <span class="eyebrow">Current goal</span>
+              <span class="goal-name">Land the product launch</span>
+              <span class="goal-progress">
+                <span class="goal-value">161 of 250 trials</span>
+                <span class="goal-track"><b></b></span>
+                <span class="goal-link">View goal
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7H11.5M11.5 7L7.5 3M11.5 7L7.5 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+              </span>
+            </div>
+          </div>
+        </div>
+        <figcaption class="shot-caption">The Gallery, shown with Orbit, a sample company.</figcaption>
+      </figure>
+    </div>
   </section>
 
-  <section id="agents">
-    <h2>Agents</h2>
-    <hr>
+  <section class="block" id="how">
+    <div class="wrap">
+      <div class="sec-intro">
+        <p class="eyebrow">How it works</p>
+        <h2>You make the calls. Panorama does the work.</h2>
+        <p>It learns your business, drafts what moves your goal, and waits for you. Nothing goes out until you say so.</p>
+      </div>
 
-    <div class="group">
-      <h3>Get found</h3>
-      <ul class="roster">
-        <li>
-          <span class="agent">SEO</span>
-          <span class="domain">Helps you rank higher on Google</span>
-        </li>
-        <li>
-          <span class="agent">LLM Text</span>
-          <span class="domain">Makes sure AI assistants get your site right</span>
-        </li>
-        <li>
-          <span class="agent">Content</span>
-          <span class="domain">Writes &amp; refreshes posts that bring in traffic</span>
-        </li>
-        <li>
-          <span class="agent">Paid &amp; Ads</span>
-          <span class="domain">Audits ad spend &amp; ad-to-page match</span>
-        </li>
-        <li>
-          <span class="agent">Social</span>
-          <span class="domain">Turns updates into scheduled posts</span>
-        </li>
-        <li>
-          <span class="agent">Answer-Engine</span>
-          <span class="domain">Gets you cited by ChatGPT, Perplexity &amp; Gemini</span>
-        </li>
-      </ul>
+      <div class="steps">
+        <article class="step">
+          <div class="step-vis" aria-hidden="true">
+            <div class="mini">
+              <div class="mini-label">Quick question</div>
+              <div class="mini-q">Who signs up most often?</div>
+              <div class="opt on"><i class="radio"></i><span>Marketing teams</span><em class="guess" style="font-style:normal">My guess</em></div>
+              <div class="opt"><i class="radio"></i><span>Agencies</span></div>
+              <div class="opt"><i class="radio"></i><span>Solo founders</span></div>
+              <div class="areas"><i class="k"></i><i class="k"></i><i class="k"></i><i></i><i></i><span>3 of 5 areas known</span></div>
+            </div>
+          </div>
+          <p class="step-num">01</p>
+          <h3>It learns your business</h3>
+          <p>Panorama reads your live site, your repo and your analytics. When something is unclear it asks a quick question with its best guess already picked, so you confirm with a tap instead of filling in a form.</p>
+        </article>
+
+        <article class="step">
+          <div class="step-vis" aria-hidden="true">
+            <div class="stack" style="margin-top:-26px">
+              <span class="sheet s2"></span><span class="sheet s1"></span>
+              <div class="sheet top fit" data-fit="340" data-art="article"></div>
+              <div class="stack-label"><b>Articles</b><span>2 ready for review</span></div>
+            </div>
+          </div>
+          <p class="step-num">02</p>
+          <h3>It drafts the work</h3>
+          <p>Pages, articles, emails and campaigns arrive finished, in your brand and your voice, each with one sentence on why it matters now. Drafts collect in the gallery, sorted by kind.</p>
+        </article>
+
+        <article class="step">
+          <div class="step-vis" aria-hidden="true">
+            <div>
+              <div class="mini review-card">
+                <div class="mini-q">Pricing page update</div>
+                <div class="review-meta">Web page &middot; orbit.app/pricing</div>
+                <div class="review-actions"><span class="btn-s dark">Approve</span><span class="btn-s quiet">Not now</span></div>
+              </div>
+              <div class="receipt">
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" fill="#4e8a5a"/><path d="M4.8 8.2L7 10.3L11.2 5.9" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span><b>Live</b> on orbit.app/pricing</span>
+                <span class="chip">Verified</span>
+              </div>
+            </div>
+          </div>
+          <p class="step-num">03</p>
+          <h3>You approve. It ships.</h3>
+          <p>Approve a page and Panorama ships it to your live site, then checks it is really there before calling it done. Skip anything that isn't right, or ask for changes in plain words.</p>
+        </article>
+      </div>
     </div>
+  </section>
 
-    <div class="group">
-      <h3>Convert &amp; keep customers</h3>
-      <ul class="roster">
-        <li>
-          <span class="agent">Conversion</span>
-          <span class="domain">Improves copy &amp; builds pages that convert better</span>
-        </li>
-        <li>
-          <span class="agent">Personalization</span>
-          <span class="domain">Page versions based on where visitors come from</span>
-        </li>
-        <li>
-          <span class="agent">Localization</span>
-          <span class="domain">Adapts pages for languages &amp; regions</span>
-        </li>
-        <li>
-          <span class="agent">Experiments</span>
-          <span class="domain">Runs A/B tests &amp; calls the winners</span>
-        </li>
-        <li>
-          <span class="agent">Email &amp; Lifecycle</span>
-          <span class="domain">Onboarding, newsletters &amp; win-back</span>
-        </li>
-      </ul>
+  <section class="block" id="work">
+    <div class="wrap">
+      <div class="sec-intro">
+        <p class="eyebrow">What it makes</p>
+        <h2>Six kinds of work, one place to review them.</h2>
+        <p>Drafts arrive sorted into collections, so you browse finished work instead of managing a task list.</p>
+      </div>
+
+      <div class="tiles">
+        <article class="tile"><div class="tile-art fit" data-fit="340" data-art="web" aria-hidden="true"></div><h3>Web pages</h3><p>New landing pages and page updates, built in your site's own code and design system.</p></article>
+        <article class="tile"><div class="tile-art fit" data-fit="340" data-art="campaign" aria-hidden="true"></div><h3>Campaigns</h3><p>Ads and social posts that match the page they send people to.</p></article>
+        <article class="tile"><div class="tile-art fit" data-fit="340" data-art="article" aria-hidden="true"></div><h3>Articles</h3><p>Posts that answer what your buyers are searching for, written in your voice.</p></article>
+        <article class="tile"><div class="tile-art fit" data-fit="340" data-art="email" aria-hidden="true"></div><h3>Emails</h3><p>Onboarding, newsletters and win-back emails, sent through the tool you already use.</p></article>
+        <article class="tile"><div class="tile-art fit" data-fit="340" data-art="research" aria-hidden="true"></div><h3>Research</h3><p>Competitor moves and market notes, each one with its sources.</p></article>
+        <article class="tile"><div class="tile-art fit" data-fit="340" data-art="calendar" aria-hidden="true"></div><h3>Calendars</h3><p>A plan for what goes out when, so every piece has a reason and a date.</p></article>
+      </div>
     </div>
+  </section>
 
-    <div class="group">
-      <h3>Fast, reliable &amp; trusted</h3>
-      <ul class="roster">
-        <li>
-          <span class="agent">Performance</span>
-          <span class="domain">Keeps your site fast</span>
-        </li>
-        <li>
-          <span class="agent">Reliability</span>
-          <span class="domain">Catches errors before your visitors do</span>
-        </li>
-        <li>
-          <span class="agent">Tracking QA</span>
-          <span class="domain">Checks your analytics &amp; keyword data</span>
-        </li>
-        <li>
-          <span class="agent">Accessibility</span>
-          <span class="domain">Fixes accessibility issues in your components</span>
-        </li>
-        <li>
-          <span class="agent">Privacy &amp; Compliance</span>
-          <span class="domain">Consent banners, GDPR &amp; stray trackers</span>
-        </li>
-        <li>
-          <span class="agent">Brand consistency</span>
-          <span class="domain">Keeps voice &amp; design consistent across pages</span>
-        </li>
-      </ul>
+  <section class="block" id="principles">
+    <div class="wrap">
+      <div class="sec-intro">
+        <p class="eyebrow">Principles</p>
+        <h2>Built to be trusted with your website.</h2>
+      </div>
+
+      <div class="principles">
+        <div class="principle"><h3>You approve everything</h3><p>Every draft waits for you. Approval is the only way work reaches your site or your audience.</p></div>
+        <div class="principle"><h3>Grounded in your business</h3><p>Each draft starts from your product, customers, voice and competitors. Not a generic checklist.</p></div>
+        <div class="principle"><h3>Done means verified</h3><p>Work is marked live only after Panorama has checked it on your site. If something fails, you see it fail.</p></div>
+        <div class="principle"><h3>Tied to one goal</h3><p>Work is organized around the goal you set, like trials or inquiries, and the gallery shows progress against it.</p></div>
+        <div class="principle"><h3>Honest numbers</h3><p>No promised lifts. When there isn't enough traffic to measure a change, Panorama says so instead of guessing.</p></div>
+        <div class="principle"><h3>Your machine, your Claude plan</h3><p>Panorama runs on your computer with your own Claude plan. Your code and your keys stay with you.</p></div>
+      </div>
     </div>
+  </section>
 
-    <div class="group">
-      <h3>Stay ahead</h3>
-      <ul class="roster">
-        <li>
-          <span class="agent">Competitor Watch</span>
-          <span class="domain">Tracks rival pricing, messaging &amp; new pages</span>
-        </li>
-        <li>
-          <span class="agent">Positioning</span>
-          <span class="domain">Flags when your message drifts from your buyers</span>
-        </li>
-        <li>
-          <span class="agent">Insights digest</span>
-          <span class="domain">A weekly read on what moved &amp; what to do</span>
-        </li>
-      </ul>
+  <section class="closing" aria-labelledby="closing-title">
+    <div class="wrap">
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Private preview</p>
+      <h2 id="closing-title">Marketing done, not described.</h2>
+      <p>Panorama is in private preview with a small group of founders who own their website and would rather approve finished work than read another report.</p>
+      <div class="closing-actions"><a class="text-link" href="#top">Back to top</a></div>
     </div>
-
-    <div class="group">
-      <h3>Do the work</h3>
-      <ul class="roster">
-        <li>
-          <span class="agent">Ships changes</span>
-          <span class="domain">Turns findings into pull requests you approve</span>
-        </li>
-        <li>
-          <span class="agent">Operator</span>
-          <span class="domain">Runs the whole team on a loop &amp; stops when it's done</span>
-        </li>
-      </ul>
-    </div>
-
-    <p class="footnote">The SEO agent has ten helpers of its own, covering keywords, technical fixes, missing content, backlinks, rankings and more. It picks the right ones for each job.</p>
   </section>
 </main>
 
-<nav class="toggle" aria-label="Page sections">
-  <a href="#overview" class="active">Overview</a>
-  <a href="#agents">Agents</a>
-</nav>
+<footer class="site-foot">
+  <div class="wrap"><div class="foot-row">
+    <svg width="18" height="13" viewBox="5 40 230 160" aria-hidden="true"><path d="M43.5 62C43.5 62 65 75 120 75C175 75 220 55 220 55L197 173C197 173 175 165 120 165C65 165 20 185 20 185L43.5 62Z" fill="#803A40" stroke="#803A40" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>Panorama</span>
+    <span class="grow"></span>
+    <span>&copy; 2026 Panorama</span>
+  </div></div>
+</footer>
 
 <script>
-  const links = [...document.querySelectorAll("nav.toggle a")];
-  const agents = document.querySelector("#agents");
+  // Fill every artwork slot from its one template.
+  document.querySelectorAll("[data-art]").forEach((slot) => {
+    const tpl = document.getElementById("art-" + slot.dataset.art);
+    if (tpl) slot.appendChild(tpl.content.cloneNode(true));
+  });
 
-  const setActive = () => {
-    const past = agents.getBoundingClientRect().top < innerHeight * 0.5;
-    links.forEach(a =>
-      a.classList.toggle("active", (a.hash === "#agents") === past)
-    );
+  // Scale fixed-size drawings (the 1200px app window, the 340px artwork) to their box.
+  const boxes = [...document.querySelectorAll("[data-fit]")];
+  const fit = () => {
+    for (const box of boxes) {
+      const inner = box.firstElementChild;
+      if (!inner) continue;
+      const isApp = inner.classList.contains("app");
+      const ratio = box.clientWidth / Number(box.dataset.fit);
+      const scale = isApp ? Math.min(1, ratio) : ratio;
+      inner.style.transform = "scale(" + scale + ")";
+      if (isApp) box.style.height = inner.offsetHeight * scale + "px";
+    }
   };
-
-  addEventListener("scroll", setActive, { passive: true });
-  setActive();
+  fit();
+  new ResizeObserver(fit).observe(document.body);
+  document.fonts && document.fonts.ready.then(fit);
 </script>
-
 </body>
 </html>
