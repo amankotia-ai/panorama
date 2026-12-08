@@ -82,6 +82,9 @@ function options(list, active, key) {
   return list.map(([label], index) => `<button class="choice" data-${key}="${index}" aria-pressed="${index === active}">
     <span class="radio"></span>${label}${index === 0 ? '<small>Suggested</small>' : ''}</button>`).join('');
 }
+function searchDraftButton() {
+  return '<button class="search-draft-link" data-search-draft>View saved search preview '+chevron+'</button>';
+}
 function review() {
   const f = flow();
   const chosen = state().option;
@@ -90,6 +93,7 @@ function review() {
     <details class="sources"><summary><svg viewBox="0 0 20 20"><path d="M3 16V9m6 7V4m6 12v-5" stroke-width="2.5"/></svg>View source data <svg viewBox="0 0 20 20"><path d="m5 8 5 5 5-5"/></svg></summary>
       <div><b>${f.source}</b>${data}<small>${f.evidence}</small></div>
     </details>
+    ${current==='page' && searchDraft ? searchDraftButton() : ''}
     <fieldset><legend>${f.question}</legend>${options(f.options, chosen, 'option')}</fieldset></div>
     <div class="controls"><button data-do="edit">${edit} Edit draft</button>
       <button class="primary" data-do="confirm">Review ${arrow}</button></div>`;
@@ -164,6 +168,7 @@ $('#reset').onclick = () => {
 $('#panel').onclick = event => {
   const button = event.target.closest('button');
   if (!button) return;
+  if (button.hasAttribute('data-search-draft')) return openSkill('seo');
   if (button.hasAttribute('data-option')) {
     state().option = Number(button.dataset.option);
     all('#panel .choice').forEach(b => b.setAttribute('aria-pressed', b === button));
@@ -558,6 +563,7 @@ function launchAgenda() {
 }
 
 const journal = collections.find(group => group.id === 'article').entries;
+let searchDraft = null;
 const journalSlots = [['Mon', 2], ['Wed', 1], ['Fri', 3]];
 function editorialAgenda() {
   return `<div class="agenda-summary"><span>Orbit Journal</span><span>This week · 3 articles</span></div>
@@ -654,11 +660,7 @@ const skills = [
       <b>Who started a trial?</b>
       <span class="sample-ribbon"><i></i><i></i><i></i></span>
       ${flows.page.metrics.map(([label,n])=>`<span class="sample-key">${label}<b>${n}%</b></span>`).join('')}
-    </span>`,
-    title:'Marketing teams lead signups',
-    finding:'Marketing teams started 62 of Orbit’s last 100 trials. Across all audiences, only 38 people created a project on their first day.',
-    next:'Show marketing teams how to plan a launch on the landing page. Then give new users a single first step in the welcome email.',
-    action:'Read the audience research', example:'research'
+    </span>`
   },
   {
     key:'conversion', name:'Improve your website',
@@ -666,11 +668,7 @@ const skills = [
     art:`<span class="sample-sheet copy-sheet"><span class="sample-browser">orbit.app/launch</span>
       <span class="sample-revision"><del>Make room for great work.</del><ins>One home for every launch.</ins></span>
       <span class="sample-button">Start a free trial ${arrow}</span>
-    </span>`,
-    title:'Show teams what they can do with Orbit',
-    finding:'“Make room for great work” could describe almost any tool. The draft names the work Orbit helps marketing teams do, from planning campaigns to reviewing creative.',
-    next:'Compare the current page with the draft. Switch to agencies or solo founders to see how the copy and trial button change.',
-    action:'Open the launch page', review:'page'
+    </span>`
   },
   {
     key:'seo', name:'Get found in search',
@@ -679,41 +677,25 @@ const skills = [
       <span class="sample-query">${previews.icon('search')} product launch planner</span>
       <span class="sample-domain">${orbit} <span>orbit.app › launch</span></span>
       <span class="sample-link">Product launch planner for teams | Orbit</span>
-      <span>Plan campaigns, assign owners, and review creative in one workspace.</span></span>`,
-    title:'Help teams find the launch planner',
-    finding:'A search result titled “Orbit” leaves the product’s purpose unclear. A more specific title pairs the product name with the task people are searching for.',
-    next:'Use “Product launch planner for teams | Orbit” as the page title. Keep the description focused on planning campaigns and reviewing creative.',
-    action:'View the landing page', review:'page'
+      <span>Plan campaigns, assign owners, and review creative in one workspace.</span></span>`
   },
   {
     key:'content', name:'Plan your next articles',
     summary:'Turn customer questions into article briefs and put them on a publishing calendar.',
     art:`<span class="sample-sheet content-sheet"><b>Orbit Journal</b><span class="sheet-week">This week</span>
       ${journalSlots.map(([day,index])=>`<span class="sample-article"><span>${day}</span><b>${journal[index][0]}</b></span>`).join('')}
-    </span>`,
-    title:'Plan a week of practical articles',
-    finding:'Orbit’s launch page explains the product. The journal can answer the questions a team has before it starts a trial.',
-    next:'Start with a brief the team will read, follow up with a planning routine, and close the week with questions for a launch retrospective.',
-    action:'Open the editorial calendar', example:'editorial'
+    </span>`
   },
   {
     key:'creative', name:'Try different ad ideas',
     summary:'Compare headlines and visuals for the same campaign before you spend money on ads.',
-    art:`<span class="sample-poster-set"><span class="sample-poster back"><b>One brief.<br>One team.</b></span><span class="sample-poster front">${orbit}<b>Ready for<br>takeoff?</b><span>Plan your launch →</span></span></span>`,
-    title:'Two ways to introduce Orbit',
-    finding:'One ad invites a team to plan its next launch. The other focuses on keeping everyone on the same brief.',
-    next:'Open the LinkedIn draft to compare a practical tip, a product announcement, and a founder story.',
-    action:'Open the LinkedIn post', review:'post'
+    art:`<span class="sample-poster-set"><span class="sample-poster back"><b>One brief.<br>One team.</b></span><span class="sample-poster front">${orbit}<b>Ready for<br>takeoff?</b><span>Plan your launch →</span></span></span>`
   },
   {
     key:'tracking', name:'Check your analytics',
     summary:'Check that your analytics counts the actions you care about, from inquiries to purchases.',
     art:`<span class="sample-sheet track-sheet"><b>Trial signup events</b>
-      ${[['page_view','Received'],['trial_started','Received'],['project_created','Check setup']].map(([event,status],i)=>`<span class="sample-event"><code>${event}</code><span>${i===2?'<i aria-hidden="true">!</i>':check}${status}</span></span>`).join('')}</span>`,
-    title:'Can Orbit tell when someone creates a project?',
-    finding:'Orbit can count visits and trial signups. It still needs to verify that the first project shows up in analytics.',
-    next:'Start a test project from the welcome email. In a connected workspace, look for a single project_created event tied to that trial.',
-    action:'Explore the welcome email', review:'email'
+      ${[['page_view','Received'],['trial_started','Received'],['project_created','Check setup']].map(([event,status],i)=>`<span class="sample-event"><code>${event}</code><span>${i===2?'<i aria-hidden="true">!</i>':check}${status}</span></span>`).join('')}</span>`
   }
 ];
 
@@ -726,20 +708,6 @@ $('#skill-grid').innerHTML=skills.map(skill=>`
     <span class="skill-heading">${skill.name} ${arrow}</span>
     <span class="skill-description">${skill.summary}</span>
   </button>`).join('');
-$('#skill-grid').onclick = e => {
-  const button=e.target.closest('[data-skill]');
-  if (!button) return;
-  const skill=skills.find(s=>s.key===button.dataset.skill);
-  dialog.dataset.kind='skill';
-  $('#example-title').textContent=skill.name;
-  $('#example-body').innerHTML=`${skillArt(skill)}
-    <h3>${skill.title}</h3><p>${skill.finding}</p><p>${skill.next}</p>
-    <button class="primary skill-action" ${skill.review?`data-open="${skill.review}"`:`data-detail="${skill.example}"`}>${skill.action} ${arrow}</button>`;
-  dialog.showModal();
-  dialog.scrollTop=0;
-  $('#example-title').focus({preventScroll:true});
-};
-
 // Each principle illustrates the same Orbit launch. Only the Gallery can approve drafts.
 const principleStage = $('#principle-stage');
 const principleButtons = all('[data-principle]');

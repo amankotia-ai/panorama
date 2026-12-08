@@ -667,7 +667,7 @@ dialog small+.event { margin-top:20px; }
   .agenda-list { margin-top:14px; }
 }
 
-/* Capability examples use the same artwork at grid and dialog sizes. */
+/* Marketing skill cards. */
 #skill-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:36px 20px; margin-top:36px; }
 .skill-card { display:flex; flex-direction:column; text-align:left; min-width:0; border-radius:16px; }
 .skill-heading { display:flex; justify-content:space-between; align-items:center; gap:6px; width:100%; font-weight:550; font-size:18px; letter-spacing:-.025em; margin:16px 0 5px; }
@@ -735,17 +735,12 @@ dialog small+.event { margin-top:20px; }
 .sample-event svg { width:1.15em; height:1.15em; flex:none; }
 .sample-event i { font-size:.93em; font-style:normal; font-weight:600; display:inline-grid; place-items:center; border:1px solid currentColor; width:1.12em; height:1.12em; border-radius:50%; line-height:1; }
 .sample-event:last-child span { color:#925b10; }
-#example .skill-art { margin-top:20px; height:200px; }
-#example .skill-action { margin-top:16px; font-size:14px; height:40px; }
-#example[data-kind=skill] #example-body>p { font-size:14px; line-height:1.55; }
 @media(max-width:980px) {
   #skill-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
 @media(max-width:640px) {
   #skill-grid { grid-template-columns:minmax(0,1fr); gap:28px; margin-top:26px; }
   .skill-heading { margin-top:12px; }
-  #example .skill-art { height:176px; }
-  #example .skill-action { font-size:13px; padding-inline:14px; }
   .sample-sheet { width:88%; }
   .sample-event { gap:.4em; }
 }
@@ -769,13 +764,6 @@ dialog small+.event { margin-top:20px; }
   #example form { top:12px; right:11px; }
   #example .eyebrow { font-size:10.5px; }
   #example h2 { font-size:24px; margin:14px 0 8px; }
-  #example .skill-art { height:155px; margin-top:12px; }
-  #example[data-kind=skill] #example-body>p { font-size:13px; line-height:1.45; }
-  #example[data-kind=skill] h3 { margin-top:14px; font-size:16px; }
-  #example .skill-action { margin-top:10px; }
-  #example .sample-poster.front { background-position:67% 50%; }
-  #example .sample-poster.front b { font-size:1.44em; }
-  #example .sample-poster.back b { font-size:1.28em; }
 }
 
 /* Principles: one steady demonstration area shared by the six examples. */

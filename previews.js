@@ -72,19 +72,22 @@ const previews = (() => {
       </div>
     </div>`;
   }
+  function poster(option,title) {
+    const labels = [['Launch brief','Creative review','Go live'],['Plan together','Review the work','Ship on time'],['One brief','One owner','One deadline']][option];
+    return `<span class="li-poster" data-angle="${option}">
+          <span class="li-brand">${orbit}</span>
+          <span class="poster-title" data-live="0" data-long="${title.length>31}">${clean(title) || 'Untitled draft'}</span>
+          <span class="poster-board">${labels.map((label,i)=>`<span><i>${i===0?icon('tick'):''}</i>${label}<b class="initials">${['SK','JM','AL'][i]}</b></span>`).join('')}</span>
+        </span>`;
+  }
   function linkedin(el,s) {
     const [title,body] = s.values;
-    const labels = [['Launch brief','Creative review','Go live'],['Plan together','Review the work','Ship on time'],['One brief','One owner','One deadline']][drafts.post.option];
     return `<div class="pv-social">
       <div class="li-author">${mark()}<div><b>Orbit</b><span>2,418 followers</span><span>Just now · ${icon('globe')}</span></div>
         <button class="li-follow" data-pv="follow" aria-pressed="${reader.follow}">${icon(reader.follow?'tick':'plus')}${reader.follow?'Following':'Follow'}</button>${expandButton(el)}</div>
       <p class="li-copy">${clean(body)} <button data-pv="visit">orbit.app/launch</button></p>
       <button class="li-card" data-pv="visit" aria-label="Open Orbit’s launch page preview">
-        <span class="li-poster">
-          <span class="li-brand">${orbit}</span>
-          <span class="poster-title" data-long="${title.length>31}">${headline(s.values)}</span>
-          <span class="poster-board">${labels.map((label,i)=>`<span><i>${i===0?icon('tick'):''}</i>${label}<b class="initials">${['SK','JM','AL'][i]}</b></span>`).join('')}</span>
-        </span>
+        ${poster(drafts.post.option,title)}
         <span class="li-link"><b>${clean(saved('page')[0])}</b><span>orbit.app</span></span>
       </button>
       <div class="li-actions">${[['like',reader.like?'Liked':'Like'],['comment','Comment'],['repost','Repost'],['send','Send']].map(([id,text])=>`<button data-pv="${id}" ${id==='like'?`aria-pressed="${reader.like}"`:''}>${icon(id)}<span>${text}</span></button>`).join('')}</div>
@@ -274,5 +277,5 @@ const previews = (() => {
       if(!$('#viewer').open) large.replaceChildren();
     });
   }
-  return {render,connect,icon};
+  return {render,connect,icon,poster};
 })();

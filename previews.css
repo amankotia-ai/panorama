@@ -348,3 +348,10 @@ button.task-row:hover { background:#f5f8f4; }
   :is(#stage,#canvas) .mail-cta { padding:6px 10px; }
   #canvas .quick-comment { display:none; }
 }
+
+/* Match the selected campaign concept in both the skill and Gallery. */
+.li-poster[data-angle="1"] { background:#f8eedb var(--flight) center 44% / cover; color:#183928; }
+.li-poster[data-angle="1"] :is(.poster-board),.li-poster[data-angle="1"]:before,.li-poster[data-angle="1"]:after { display:none; }
+.li-poster[data-angle="2"] { background:#3e3047; color:#fff5f0; }
+.li-poster[data-angle="2"] .poster-board { transform:translateY(-50%) rotate(5deg); }
+.li-poster[data-angle="2"] .poster-board>span:nth-child(2) { background:#ffe4cd; }
