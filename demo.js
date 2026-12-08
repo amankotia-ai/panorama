@@ -42,19 +42,19 @@ const flows = {
     receipt: 'Your welcome email is now the first step in the sample onboarding sequence. No email was sent.'
   },
   post: {
-    name: 'LinkedIn post', label: 'Angle', field: 'Creative headline', body: 'Post text', question: 'Which angle should we take?',
-    reason: 'Launch tips earned twice as many clicks as product updates. This post opens with a tip teams can use today.',
+    name: 'X post', label: 'Angle', field: 'Image headline', body: 'Post text', question: 'Which angle should we take?',
+    reason: 'Launch tips earned 6 clicks per 100 impressions on X, compared with 4 for product updates. Start with a tip readers can use today.',
     alternatives: ['This version introduces the product and shows what a team can do in Orbit.', 'A lost brief gives readers a familiar reason to try a shared workspace.'],
-    source: 'Clicks per 100 impressions', evidence: 'Orbit LinkedIn analytics · Last 30 days',
+    source: 'Clicks per 100 impressions', evidence: 'Orbit’s X analytics · Last 30 days',
     metrics: [['Practical tips',6],['Product updates',4],['Founder stories',2]],
     options: [
-      ['Practical tip', 'Launch with a clear plan.', 'Who owns the final review? If two people give different answers, put one name and one due date on the task. Try it in Orbit.', ''],
-      ['Product update', 'Meet your launch workspace.', 'Today we’re opening Orbit to everyone. Plan the campaign, review the work, and ship from one shared workspace.', ''],
-      ['Founder story', 'We lost the launch brief.', 'It was buried in a thread, three days before launch. That’s why we built Orbit, a home for the work behind every release.', '']
+      ['Practical tip', 'Launch with a clear plan.', 'Who gets the final say? Give every launch task one owner and one deadline.', ''],
+      ['Product update', 'Meet your launch workspace.', 'Orbit is open to everyone. Plan your launch, share drafts, and get sign-off in one place.', ''],
+      ['Founder story', 'We lost the launch brief.', 'We lost the brief in a thread three days before launch. That’s why we built Orbit.', '']
     ],
-    destination: 'Orbit on LinkedIn', confirm: 'Schedule this post?', action: 'Approve schedule', done: 'Post scheduled',
+    destination: '@orbitapp on X', confirm: 'Schedule this post?', action: 'Approve schedule', done: 'Post scheduled',
     scope: 'Choose when the post should appear on Orbit’s sample calendar. Times use your local time zone.',
-    receipt: 'The post is on Orbit’s demo calendar. Nothing was shared on LinkedIn.'
+    receipt: 'The post is on Orbit’s demo calendar. Nothing was shared on X.'
   }
 };
 
@@ -283,8 +283,8 @@ const collections = [
     ['For agencies', 'Keep client feedback together', 'Give each client a private place to review creative and sign off on the final version.']
   ] },
   { id: 'campaign', name: 'Campaigns', entries: [
-    { key: 'post', title: 'LinkedIn launch post', type: 'Campaign', context: 'LinkedIn', action: 'Review post',
-      description: 'Give readers a launch tip and a link to try Orbit.' },
+    { key: 'post', title: 'Launch post on X', type: 'Campaign', context: '@orbitapp on X', action: 'Review post',
+      description: 'Share a launch tip with a link to try Orbit.' },
     ['Launch thank-you', 'Thank you for launching with us.', 'Every comment this week helped shape our next release. First up, a simpler way to invite a client.'],
     ['Project planning', 'One project. One owner.', 'Open the brief and see who’s moving it forward. Try Orbit with your next launch.'],
     ['Template spotlight', 'A head start on launch day', 'Our launch checklist starts with your release date and works back to the first draft.'],
@@ -320,7 +320,7 @@ const collections = [
     ['First-day activation', 'The first project is the sticking point', 'Of the last 100 trials, 91 opened the app and 38 started a project on day one. Source · Orbit’s sample product analytics.']
   ] },
   { id: 'calendar', name: 'Calendars', entries: [
-    { title: 'Launch calendar', headline:'Page, LinkedIn post, and welcome email', example: 'calendar' },
+    { title: 'Launch calendar', headline:'Page, X post, and welcome email', example: 'calendar' },
     {title:'Editorial calendar', headline:'Orbit Journal this week', text:'Monday — Brief writing. Wednesday — Roadmap rhythm. Friday — Launch retrospectives.', example:'editorial'}
   ] }
 ];
@@ -512,7 +512,7 @@ function showLibrary(group = null) {
   const items = inventory.filter(item => {
     if (group) return item.group === group;
     const copy = item.key ? saved(item.key).join(' ') : item.headline;
-    return [item.title, item.group.name, copy, item.text, item.context].join(' ').toLowerCase().includes(query);
+    return [item.title, item.group.name, item.key && flows[item.key].name, copy, item.text, item.context].join(' ').toLowerCase().includes(query);
   });
   setView('library');
   $('#gallery').scrollTop=0;
@@ -638,20 +638,13 @@ function editorialAgenda() {
 }
 
 const examples = {
-  privacy: {
-    title: 'What can Panorama access?',
-    content: () => `<p class="example-meta">Orbit · Sample workspace</p>
-      <h3>Project access</h3><p>Choose the folder that contains your website. Panorama reads the project to understand what your product does and how your site is built.</p>
-      <h3>Connected services</h3><p>You decide which accounts to connect. Panorama uses your Claude plan and the services you authorize to carry out the work.</p>
-      <h3>In this demo</h3><p>Orbit is fictional. This preview has no access to your files, accounts, or keys.</p>`
-  },
   goal: {
     title: 'Get 250 people to try Orbit',
     content: () => `<p class="example-meta">Orbit · Trial signups</p>
       <div class="goal-metric"><strong>161</strong> of 250 trials <span>64% complete</span></div><progress value="161" max="250" aria-label="Trial signups"></progress>
       <p>Orbit needs 89 more trials in three weeks. Last week, 38 people started a trial.</p>
       <h3>What to measure next</h3>
-      <p>Track how many visitors from LinkedIn start a trial on the launch page. Then check how many create their first project after the welcome email.</p>
+      <p>Track how many visitors from X start a trial on the launch page. Then check how many create their first project after the welcome email.</p>
       <small>These are sample numbers. Approving a draft doesn’t change the trial count.</small>
       <button class="event" data-open="page"><b>Review the launch page ${arrow}</b></button>`
   },
@@ -670,7 +663,7 @@ const examples = {
       <h3>Where do people get stuck?</h3><p>91 people opened Orbit on their first day, but only 38 created a project. Test a welcome email with one action and measure project creation.</p>
       <small>Source · Orbit first-day product analytics</small>
       <h3>What earns a click?</h3><p>Practical tips earned six clicks per 100 impressions, compared with four for product updates and two for founder stories.</p>
-      <small>Source · Orbit LinkedIn analytics, last 30 days</small>`
+      <small>Source · Orbit’s X analytics, last 30 days</small>`
   },
   calendar: { title:'Launch calendar', content:launchAgenda },
   editorial: { title:'Editorial calendar', content:editorialAgenda }
@@ -771,17 +764,13 @@ $('#skill-grid').innerHTML=skills.map(skill=>`
 // Each principle illustrates the same Orbit launch. Only the Gallery can approve drafts.
 const principleStage = $('#principle-stage');
 const principleButtons = all('[data-principle]');
-const principleNotes = all('.principle-description p');
+const playback = $('#principle-playback');
 const principleIcons = {
   context: '<path d="M4 5h16v14H4zM4 9h16M7 7h.1M9 7h.1"/>',
   code: '<path d="m8 7-5 5 5 5m8-10 5 5-5 5M14 4l-4 16"/>',
   data: '<path d="M5 19v-6m7 6V5m7 14v-9"/>',
   check: '<path d="m5 12 4 4L19 6"/>',
-  folder: '<path d="M3 7V5a1 1 0 0 1 1-1h6l2 3h8a1 1 0 0 1 1 1v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Zm0 3h18"/>',
   goal: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
-  device: '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M2 20h20"/>',
-  lock: '<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/>',
-  test: '<path d="M8 3h8m-6 0v7L4 20q-.5 1 1 1h14q1.5 0 1-1l-6-10V3M8 14h8"/>'
 };
 const principleIcon = key => `<svg class="principle-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${principleIcons[key]}</svg>`;
 const proofLabel = (icon,name) => `<div class="proof-label">${principleIcon(icon)}${name}</div>`;
@@ -830,42 +819,69 @@ function goalExample() {
     ${proofLink('goal','View goal details')}
   </div>`;
 }
-function evidenceExample() {
-  const sample = (name, count) => `<span>${name}<b>${count} of 50</b></span>
-    <div aria-hidden="true">${'<i class="signup"></i>'.repeat(count)}${'<i></i>'.repeat(50-count)}</div>`;
-  return `<div class="proof-card">${proofLabel('test','Trial signups · Sample experiment')}
-    <strong>Which headline works better?</strong>
-    <div class="proof-test">
-      ${sample('Original', 4)}
-      ${sample('New headline', 5)}
-    </div>
-    <div class="proof-result"><b>Too early to tell</b><p>One extra trial isn’t enough to say the new headline performs better.</p></div>
-  </div>`;
+const principleViews = {approval:approvalExample, context:contextExample, checks:checkExample, goal:goalExample};
+let autoAdvance = !reducedMotion.matches;
+let principlesVisible = false;
+let progress;
+
+function syncPlayback() {
+  playback.dataset.paused = String(!autoAdvance);
+  playback.setAttribute('aria-label', autoAdvance ? 'Pause automatic switching' : 'Start automatic switching');
+  const busy = principleStage.matches(':focus-within, :has(button:hover)') || dialog.open;
+  if (autoAdvance && principlesVisible && !document.hidden && !busy) progress.play();
+  else progress.pause();
 }
-function localExample() {
-  return `<div class="proof-card">${proofLabel('device','Local workspace')}
-    <strong>Orbit</strong><p>Project settings</p>
-    <div class="proof-settings">
-      ${proofRow('folder','Project folder','~/Sites/orbit')}
-      ${proofRow('code','Claude','Your plan')}
-      ${proofRow('lock','Credentials','On this device')}
-    </div>
-    ${proofLink('privacy','How access works')}
-  </div>`;
-}
-const principleViews = {approval:approvalExample, context:contextExample, checks:checkExample, goal:goalExample, evidence:evidenceExample, local:localExample};
 
 function selectPrinciple(button) {
-  const key=button.dataset.principle;
-  if (principleStage.dataset.active===key) return;
-  principleButtons.forEach((item,i)=>{
-    item.setAttribute('aria-pressed',String(item===button));
-    principleNotes[i].setAttribute('aria-hidden',String(item!==button));
-  });
-  principleStage.dataset.active=key;
-  principleStage.innerHTML=principleViews[key]();
+  const key = button.dataset.principle;
+  if (principleStage.dataset.active !== key) {
+    for (const item of principleButtons) {
+      item.setAttribute('aria-pressed', String(item === button));
+      item.querySelector('.principle-lede').setAttribute('aria-hidden', String(item !== button));
+    }
+    principleStage.dataset.active = key;
+    principleStage.innerHTML = principleViews[key]();
+  }
+  // The rail is also the clock, so pauses and manual selections stay in sync.
+  progress?.cancel();
+  progress = button.querySelector('.principle-rail').animate(
+    [{transform:'scaleY(0)'}, {transform:'scaleY(1)'}], {duration:5500, fill:'both'}
+  );
+  progress.onfinish = event => {
+    if (event.target !== progress) return;
+    selectPrinciple(principleButtons[(principleButtons.indexOf(button) + 1) % principleButtons.length]);
+  };
+  syncPlayback();
 }
-for (const button of principleButtons) button.onclick=()=>selectPrinciple(button);
+for (const button of principleButtons) {
+  button.onclick = () => selectPrinciple(button);
+  button.onkeydown = e => {
+    const i = principleButtons.indexOf(button);
+    const n = principleButtons.length;
+    const next = {ArrowUp:(i+n-1)%n, ArrowDown:(i+1)%n, Home:0, End:n-1}[e.key];
+    if (next === undefined) return;
+    e.preventDefault();
+    principleButtons[next].focus({preventScroll:true});
+    selectPrinciple(principleButtons[next]);
+  };
+}
+playback.onclick = () => {
+  autoAdvance = !autoAdvance;
+  syncPlayback();
+};
+reducedMotion.addEventListener('change', () => {
+  autoAdvance = !reducedMotion.matches;
+  syncPlayback();
+});
+new IntersectionObserver(([entry]) => {
+  principlesVisible = entry.intersectionRatio >= .3;
+  syncPlayback();
+}, {threshold:.3}).observe($('.principle-layout'));
+document.addEventListener('visibilitychange', syncPlayback);
+for (const event of ['focusin','focusout','pointerover','pointerout']) {
+  principleStage.addEventListener(event, () => requestAnimationFrame(syncPlayback));
+}
+dialog.addEventListener('close', syncPlayback);
 principleStage.onclick = e => {
   const button=e.target.closest('[data-proof]');
   if(!button) return;

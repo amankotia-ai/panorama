@@ -9,7 +9,7 @@ const openSkill = (() => {
     conversion:'Choose an audience, compare the two pages, and edit the draft.',
     seo:'Pick a search term. See how Panorama rewrites the result, then try your own copy.',
     content:'Pick a customer question and schedule the article it inspires.',
-    creative:'Pick an angle for Orbit’s LinkedIn ad, then try your own headline.',
+    creative:'Pick an angle for Orbit’s X post, then try your own headline.',
     tracking:'Test a visit, a trial signup, and a first project. See which actions reach Orbit’s analytics.'
   };
   const searches = [
@@ -25,7 +25,7 @@ const openSkill = (() => {
   const reports = [
     ['page','Who starts a trial?', 'Marketing teams lead signups', 'They account for 62 of the last 100 trials. Show how Orbit helps a team plan and review a campaign together.', 'Review launch page'],
     ['email','What happens on day one?', 'Only 38 of 100 people start a project', 'Most people open Orbit, but fewer than half create a project. Give them a direct link to start one in the welcome email.', 'Review welcome email'],
-    ['post','Which posts earn clicks?', 'Practical tips get the most clicks', 'A tip earns 6 clicks per 100 impressions, compared with 4 for an update. Lead with advice readers can use today.', 'Review LinkedIn post']
+    ['post','Which posts earn clicks?', 'Practical tips get the most clicks', 'A tip earns 6 clicks per 100 impressions, compared with 4 for an update. Lead with advice readers can use today.', 'Review X post']
   ];
   const checks = [
     ['Visit the landing page','page_view'],['Start a trial','trial_started'],['Create a project','project_created']
@@ -53,9 +53,9 @@ const openSkill = (() => {
     const seo=key==='seo', post=key==='creative';
     const values=before ? (seo?originalSearch:originalPage) : variants[index];
     return `<div class="lab-fields">
-      <label>${label(seo?'Page title':'Headline',0)}
+      <label>${label(seo?'Page title':post?'Image headline':'Headline',0)}
         <input data-copy="0" required maxlength="${seo?65:52}" value="${escapeHTML(values[0])}" ${before || editing()?'readonly':''}></label>
-      <label>${label(seo?'Search description':post?'Post caption':'Supporting copy',1)}
+      <label>${label(seo?'Search description':post?'Post text':'Supporting copy',1)}
         <textarea data-copy="1" required maxlength="${seo?160:post?220:130}" rows="2" ${before || editing()?'readonly':''}>${escapeHTML(values[1])}</textarea></label>
     </div>`;
   }
@@ -78,7 +78,7 @@ const openSkill = (() => {
   }
   function analyticsView() {
     const [id,question,title,explanation]=reports[index], flow=flows[id];
-    return `${choice('Data source',['Signups','First day','LinkedIn'])}
+    return `${choice('Data source',['Signups','First day','X posts'])}
       <div class="lab-stage lab-chart"><div><h3>${question}</h3>
       ${flow.metrics.map(([name,n])=>`<div class="lab-bar"><span>${name}</span><i><i style="width:${n/(id==='post'?10:100)*100}%"></i></i><b>${n}${id==='post'?'':'%'}</b></div>`).join('')}
       <small>${id==='post'?'Clicks per 100 impressions · Last 30 days':flow.evidence}</small></div></div>
@@ -107,7 +107,7 @@ const openSkill = (() => {
     if(key==='seo') return savedSEO?'View landing page':'Save search draft';
     if(editing()) return 'Resume edit';
     if(drafts[flowKey()].stage==='done') return 'Reopen with draft';
-    return key==='creative'?'Review post':'Review page';
+    return key==='creative'?'Review X post':'Review page';
   }
   function syncFields() {
     const fields=all('#example [data-copy]');

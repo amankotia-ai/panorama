@@ -4,18 +4,19 @@ const previews = (() => {
     expand:'M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5',
     back:'M20 12H4m7-7-7 7 7 7', down:'m6 9 6 6 6-6',
     cross:'m6 6 12 12M6 18 18 6', arrow:'M4 12h16m-7-7 7 7-7 7',
-    globe:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM3 12h18m-9-9a14 14 0 0 0 0 18 14 14 0 0 0 0-18Z',
     star:'m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.2L5.8 21 7 14.2 2 9.3l6.9-1Z',
-    like:'M7 21H3V10h4Zm0-10 5-6 1-3c2 0 3 1.5 2 5L14 9h5c2 0 2.5 1.5 2 3l-2 7q-.5 2-3 2H7',
-    comment:'M21 11a9 8 0 1 0-5.2 7.3L21 21l-1.5-5.6Q21 13.5 21 11ZM8 9h8m-8 4h5',
-    repost:'m2 8 4-4 4 4M6 5v10c0 2 1 3 3 3h3m10-2-4 4-4-4m4 3V9c0-2-1-3-3-3h-3',
-    send:'m2 10 20-8-8 20-3-9-9-3Zm9 3L22 2', plus:'M5 12h14M12 5v14',
+    like:'M12 21C10 19 2 14 2 8.5a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3C22 14 14 19 12 21Z',
+    reply:'M12 3C6 3 2 6.5 2 11.5 2 16 5.5 19 10 19v3c7-3 12-6 12-11C22 6.5 18 3 12 3Z',
+    repost:'m2 8 4-4 4 4M6 5v11a3 3 0 0 0 3 3h4m9-3-4 4-4-4m4 3V8a3 3 0 0 0-3-3h-4',
+    bookmark:'M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-5-7 5Z',
+    stats:'M4 20V9m5 11V3m6 17V7m5 13v-7',
+    share:'M12 16V3m-5 5 5-5 5 5M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5',
     tick:'m5 12 4 4 10-10', lock:'M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3',
     search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6',
     calendar:'M3 5h18v16H3zM3 10h18M8 3v4m8-4v4'
   };
   const icon = name => `<svg class="pv-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[name]}"/></svg>`;
-  const tool = (action,label,symbol) => `<button class="pv-tool" data-pv="${action}" aria-label="${label}" title="${label}">${icon(symbol)}</button>`;
+  const tool = (action,label,symbol) => `<button type="button" class="pv-tool" data-pv="${action}" aria-label="${label}" title="${label}">${icon(symbol)}</button>`;
   const mark = () => `<span class="pv-avatar">${orbit.slice(orbit.indexOf('<svg'), orbit.indexOf('</svg>')+6)}</span>`;
   const clean = text => escapeHTML(String(text));
   const expand = () => tool('expand','Enlarge preview','expand');
@@ -26,7 +27,7 @@ const previews = (() => {
   ];
   const plans = ['Product launch','Client review','Solo launch'];
   const audienceTitles = ['One plan for the whole team.', 'Keep client feedback together.', 'A checklist you can finish alone.'];
-  const reader = {star:false, follow:false, like:false, comments:[], saved:true, name:'', done:[true,false,false], project:0};
+  const reader = {star:false, follow:false, like:false, repost:false, bookmark:false, replies:[], saved:true, name:'', done:[true,false,false], project:0};
   const roots = new WeakMap();
   const scope = el => roots.get(el);
   const expandButton = el => el.id === 'large-preview' ? '' : expand();
@@ -42,7 +43,7 @@ const previews = (() => {
     const v=s.before ? originalPage : s.values;
     const option=s.before ? 0 : (s.audience ?? drafts.page.option);
     const compare = !s.linked && el.id!=='stage' && (s.audience!=null || drafts.page.stage==='review');
-    const back = s.linked ? tool('return','Back to LinkedIn post','back') : '<i class="pv-lights"></i>';
+    const back = s.linked ? tool('return','Back to X post','back') : '<i class="pv-lights"></i>';
     const toolbar = `<div class="pv-chrome">${compare?`<div class="compare" role="group" aria-label="Compare page versions">
         <button aria-pressed="${s.before}" data-version="current" data-pv="version">Current</button>
         <button aria-pressed="${!s.before}" data-version="draft" data-pv="version">Draft</button></div>`:back}
@@ -79,26 +80,56 @@ const previews = (() => {
   }
   function poster(option,title) {
     const labels = [['Launch brief','Creative review','Go live'],['Plan together','Review the work','Ship on time'],['One brief','One owner','One deadline']][option];
-    return `<span class="li-poster" data-angle="${option}">
-          <span class="li-brand">${orbit}</span>
+    return `<span class="campaign-poster" data-angle="${option}">
+          <span class="campaign-brand">${orbit}</span>
           <span class="poster-title" data-live="0" data-long="${title.length>31}">${clean(title) || 'Untitled draft'}</span>
           <span class="poster-board">${labels.map((label,i)=>`<span><i>${i===0?icon('tick'):''}</i>${label}<b class="initials">${['SK','JM','AL'][i]}</b></span>`).join('')}</span>
         </span>`;
   }
-  function linkedin(el,s) {
+  const xActions = [
+    ['reply','Reply'], ['repost','Repost',true], ['like','Like',true],
+    ['stats','View past post performance'], ['bookmark','Bookmark',true], ['share','Copy demo link']
+  ];
+  function xPost(el,s) {
     const [title,body] = s.values;
-    return `<div class="pv-social">
-      <div class="li-author">${mark()}<div><b>Orbit</b><span>2,418 followers</span><span>Just now · ${icon('globe')}</span></div>
-        <button class="li-follow" data-pv="follow" aria-pressed="${reader.follow}">${icon(reader.follow?'tick':'plus')}${reader.follow?'Following':'Follow'}</button>${expandButton(el)}</div>
-      <p class="li-copy">${clean(body)} <button data-pv="visit">orbit.app/launch</button></p>
-      <button class="li-card" data-pv="visit" aria-label="Open Orbit’s launch page preview">
-        ${poster(drafts.post.option,title)}
-        <span class="li-link"><b>${clean(saved('page')[0])}</b><span>orbit.app</span></span>
-      </button>
-      <div class="li-actions">${[['like',reader.like?'Liked':'Like'],['comment','Comment'],['repost','Repost'],['send','Send']].map(([id,text])=>`<button data-pv="${id}" ${id==='like'?`aria-pressed="${reader.like}"`:''}>${icon(id)}<span>${text}</span></button>`).join('')}</div>
-      <button class="quick-comment" data-pv="compose"><span class="initials">SK</span><span>Add a comment…</span></button>
-      <div class="li-thread" hidden></div>
+    const logo = $('.view-switch .x-mark').outerHTML;
+    const actions=xActions.map(([id,label,toggle])=>
+      `<button data-pv="${id}" aria-label="${label}" title="${label}" ${toggle?`aria-pressed="${reader[id]}"`:''}>
+        ${icon(id)}${id==='reply'?`<span>${reader.replies.length||''}</span>`:''}</button>`).join('');
+    return `<div class="pv-social" role="region" aria-label="X post preview">
+      <article class="x-post">
+        <div class="x-author">${mark()}<div><b>Orbit</b><span>@orbitapp</span></div>
+          <button class="x-follow" data-pv="follow" aria-pressed="${reader.follow}">${reader.follow?'Following':'Follow'}</button>
+          ${logo}${expandButton(el)}
+        </div>
+        <p class="x-copy">${clean(body)} <button data-pv="visit">orbit.app/launch</button></p>
+        <button class="x-card" data-pv="visit" aria-label="Open Orbit’s launch page preview">
+          ${poster(drafts.post.option,title)}
+        </button>
+        <div class="x-actions" role="group" aria-label="Try X post actions">${actions}</div>
+        <button class="x-compose" data-pv="reply"><span class="initials">SK</span><span>Post your reply</span><b>Reply</b></button>
+        <div class="x-thread" hidden></div>
+      </article>
+      <div class="x-notice" role="status" hidden></div>
     </div>`;
+  }
+  function feedback(el,message) {
+    const note=el.querySelector('.x-notice');
+    if (!note) return;
+    clearTimeout(note.hideTimer);
+    note.textContent=message;
+    note.hidden=false;
+    note.hideTimer=setTimeout(()=>note.hidden=true,2000);
+  }
+  async function shareDemo(el) {
+    const url=new URL('https://www.trypanorama.xyz/?demo=post#demo');
+    try {
+      await navigator.clipboard.writeText(url.href);
+      feedback(el,'Demo link copied');
+    } catch {
+      subview(el,'Share this demo',`<label>Copy the preview link<input readonly value="${url.href}"></label>`,'Back to X post');
+      el.querySelector('input').select();
+    }
   }
   function mail(el,s) {
     const [,message,cta]=s.values;
@@ -112,7 +143,7 @@ const previews = (() => {
         <div class="mail-subject"><h3>${headline(s.values)}</h3><span>Inbox</span>${expandButton(el)}</div>
         <div class="mail-from">${mark()}<div><strong>Orbit</strong> <span>&lt;hello@orbit.app&gt;</span>
           <button data-pv="address" aria-expanded="false">to me ${icon('down')}</button></div><time>Just now</time>
-          <button class="pv-tool" data-pv="star" title="Star message" aria-label="Star message" aria-pressed="${reader.star}">${icon('star')}</button></div>
+          <button type="button" class="pv-tool" data-pv="star" title="Star message" aria-label="Star message" aria-pressed="${reader.star}">${icon('star')}</button></div>
         <div class="mail-details" hidden>From <b>Orbit &lt;hello@orbit.app&gt;</b><br>To <b>Sam &lt;sam@example.com&gt;</b><br>Subject <b>${headline(s.values)}</b></div>
       </div>
       <div class="message-paper">
@@ -129,7 +160,7 @@ const previews = (() => {
   function draw(el) {
     const s=scope(el);
     el.dataset.flow=s.linked?'page':s.key;
-    el.innerHTML=({page:webpage,email:mail,post:linkedin})[el.dataset.flow](el,s);
+    el.innerHTML=({page:webpage,email:mail,post:xPost})[el.dataset.flow](el,s);
     if(el.id==='large-preview') $('#viewer-title').textContent=flows[el.dataset.flow].name;
   }
   function render(el,key,values,before,audience) {
@@ -137,7 +168,7 @@ const previews = (() => {
     const last=scope(el);
     if(el.id==='canvas' && last?.key===key && values===drafts[key].pending && !last.linked && !last.before) {
       const [heading,text]={
-        page:['.page-copy h3','.page-copy p'],post:['.poster-title','.li-copy'],email:['.mail-subject h3','.mail-letter p']
+        page:['.page-copy h3','.page-copy p'],post:['.poster-title','.x-copy'],email:['.mail-subject h3','.mail-letter p']
       }[key];
       const titleNode=el.querySelector(heading), message=el.querySelector(text);
       if(titleNode && message) {
@@ -182,23 +213,33 @@ const previews = (() => {
         ${taskRows(tasks[reader.project],true)}</div><button class="pv-primary" data-pv="back">Return to ${s.linked?'launch page':flows[s.key].name.toLowerCase()}</button>`);
   }
   function thread(el) {
-    const area=el.querySelector('.li-thread');
-    el.querySelector('.quick-comment').hidden=true;
+    const area=el.querySelector('.x-thread');
+    el.querySelector('.x-compose').hidden=true;
     area.hidden=false;
-    area.innerHTML=`${reader.comments.map(c=>`<p><b>Sam · You</b>${clean(c)}</p>`).join('')}<form data-form="comment">
-      <input name="comment" aria-label="Add a sample comment" placeholder="Add a sample comment…" maxlength="180" required><button class="pv-primary">Add</button></form><small>Only visible in this demo.</small>`;
-    area.closest('.pv-social').scrollTop=area.closest('.pv-social').scrollHeight;
-    moveFocus(el,'[name="comment"]');
+    area.innerHTML=`${reader.replies.map(c=>`<p><b>Sam <span>@sam</span></b>${clean(c)}</p>`).join('')}
+      <form data-form="reply">
+        <input name="reply" aria-label="Post your reply" placeholder="Post your reply" maxlength="280" required>
+        <button class="pv-primary" disabled>Reply</button>
+        ${tool('dismiss','Close replies','cross')}
+      </form><small>Only visible in this demo.</small>`;
+    const input=area.querySelector('input');
+    input.oninput=()=>area.querySelector('.pv-primary').disabled=!input.value.trim();
+    const feed=area.closest('.pv-social');
+    feed.scrollTop=feed.scrollHeight;
+    input.focus({preventScroll:true});
   }
   function submit(el,e) {
     const f=e.target, kind=f.dataset.form;
     if(!kind) return;
     e.preventDefault();
     const data=new FormData(f);
-    if(kind==='comment') {
-      const comment=data.get('comment').trim();
-      if(comment) reader.comments.push(comment);
+    if(kind==='reply') {
+      const reply=data.get('reply').trim();
+      if(!reply) return;
+      reader.replies.push(reply);
+      all('.x-actions [data-pv=reply] span').forEach(label=>label.textContent=reader.replies.length);
       thread(el);
+      announce('Reply added in this demo.');
     } else if(kind==='setup') {
       if(f.dataset.mode==='invite') {
         subview(el,'Invitation preview',`<p>To ${clean(data.get('person'))}</p><div class="preview-note"><b>Sam invited you to Orbit</b><p>Our launch brief is ready. Join the project to review the first draft and leave a comment.</p></div><p>Demo only. No invitation was sent.</p><button class="pv-primary" data-pv="back">Return to email</button>`);
@@ -217,6 +258,7 @@ const previews = (() => {
     const a=button.dataset.pv, s=scope(el);
     if(a==='expand') {
       const large=$('#large-preview');
+      $('#viewer').dataset.source=s.linked?'page':s.key;
       roots.set(large,{...s});
       draw(large);
       $('#viewer').showModal();
@@ -235,7 +277,7 @@ const previews = (() => {
       draw(el);moveFocus(el,'[data-pv=return]');
     } else if(a==='return' || a==='back') {
       if(a==='return') { s.linked=false;s.values=copyFor(el,s.key); }
-      draw(el);moveFocus(el,a==='return'?'.li-card':'button');
+      draw(el);moveFocus(el,a==='return'?'.x-card':'button');
     } else if(a==='onboard') {
       setupProject(el,['project','invite','template'][drafts.email.option]);
     } else if(a==='app') project(el);
@@ -246,13 +288,14 @@ const previews = (() => {
       reader.done[idx]=!reader.done[idx];
       button.setAttribute('aria-pressed',reader.done[idx]);
       el.querySelector('[data-progress]').textContent=reader.done.filter(Boolean).length+' of 3 done';
-    } else if(a==='star'||a==='follow'||a==='like') {
+    } else if(['star','follow','like','repost','bookmark'].includes(a)) {
       reader[a]=!reader[a];
       for (const control of all('[data-pv="'+a+'"]')) {
         control.setAttribute('aria-pressed',reader[a]);
-        if(a==='follow') control.innerHTML=icon(reader.follow?'tick':'plus')+(reader.follow?'Following':'Follow');
-        if(a==='like') control.querySelector('span').textContent=reader.like?'Liked':'Like';
+        if(a==='follow') control.textContent=reader.follow?'Following':'Follow';
       }
+      if(a==='repost') feedback(el,reader.repost?'Reposted in this demo':'Repost undone');
+      if(a==='bookmark') feedback(el,reader.bookmark?'Bookmarked in this demo':'Bookmark removed');
     } else if(a==='address') {
       const details=el.querySelector('.mail-details');
       details.hidden=!details.hidden;
@@ -260,11 +303,17 @@ const previews = (() => {
     } else if(a==='prefs') {
       subview(el,'Email preferences',`<form data-form="prefs"><p>Choose what Orbit sends to Sam in this demo.</p>
         <label class="pref-check"><input type="checkbox" name="updates" ${reader.saved?'checked':''}> Product tips and launch checklists</label><button class="pv-primary">Save preferences</button></form>`);
-    } else if(a==='comment'||a==='compose') thread(el);
-    else if(a==='send'||a==='repost') {
-      subview(el,a==='send'?'Message preview':'Repost preview',`<p>${a==='send'?'To Jamie Chen':'Sam · Shared with your network'}</p>
-        <div class="preview-note"><b>Orbit</b><p>${clean(s.values[1])}</p><button class="pv-link" data-pv="visit">orbit.app/launch ${icon('arrow')}</button></div>
-        <p>This is a preview. Nothing is sent or shared.</p><button class="pv-primary" data-pv="back">Return to post</button>`, 'Back to post');
+    } else if(a==='reply') thread(el);
+    else if(a==='dismiss') {
+      el.querySelector('.x-thread').hidden=true;
+      el.querySelector('.x-compose').hidden=false;
+      moveFocus(el,'.x-actions [data-pv=reply]');
+    } else if(a==='share') shareDemo(el);
+    else if(a==='stats') {
+      const [angle,n]=flows.post.metrics[drafts.post.option];
+      subview(el,'Past performance on X',`<p>${flows.post.evidence}</p>
+        <div class="preview-note"><b>${angle}</b><p>${n} clicks per 100 impressions</p></div>
+        <p>This draft hasn’t been posted. These figures come from Orbit’s earlier posts.</p>`, 'Back to X post');
     }
   }
   function copyFor(el,key) { return el.id==='stage'?saved(key):drafts[key].pending||saved(key); }
@@ -273,7 +322,7 @@ const previews = (() => {
       el.addEventListener('click', e=>{
         const button=e.target.closest('button[data-pv]');
         if(button) act(el,button);
-        else if(el.id==='stage'&&!e.target.closest('form,button,.pv-subview,.li-thread')&&!window.getSelection().toString()) openReview(current);
+        else if(el.id==='stage'&&!e.target.closest('form,button,.pv-subview,.x-thread')&&!window.getSelection().toString()) openReview(current);
       });
       el.addEventListener('submit',e=>submit(el,e));
     }

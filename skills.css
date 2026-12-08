@@ -59,10 +59,10 @@
 .lab-website .launch-art { background-size:cover; background-position:center 45%; }
 .lab-website .before-art { background:#f5f3ed; }
 .lab-page .o-dash { left:56%; top:7%; transform-origin:top left; transform:scale(.72); }
-.lab-creative .li-poster { height:100%; width:100%; aspect-ratio:auto; }
-.lab-creative .li-brand { top:12%; }
-.lab-creative .li-brand .orbit { font-size:clamp(12px,3cqw,17px); }
-.lab-creative .li-brand svg { width:1.2em; height:1.2em; }
+.lab-creative .campaign-poster { height:100%; width:100%; aspect-ratio:auto; }
+.lab-creative .campaign-brand { top:12%; }
+.lab-creative .campaign-brand .orbit { font-size:clamp(12px,3cqw,17px); }
+.lab-creative .campaign-brand svg { width:1.2em; height:1.2em; }
 .lab-creative .poster-title { font-size:5.2cqw; -webkit-line-clamp:3; }
 .lab-creative .poster-title[data-long=true] { font-size:4cqw; }
 .lab-creative .poster-board { gap:1cqw; width:37%; }
