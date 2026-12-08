@@ -26,7 +26,6 @@ const previews = (() => {
     ['Pick a launch date','Publish the landing page','Email the first customers']
   ];
   const plans = ['Product launch','Client review','Solo launch'];
-  const audienceTitles = ['One plan for the whole team.', 'Keep client feedback together.', 'A checklist you can finish alone.'];
   const reader = {star:false, follow:false, like:false, repost:false, bookmark:false, replies:[], saved:true, name:'', done:[true,false,false], project:0};
   const roots = new WeakMap();
   const scope = el => roots.get(el);
@@ -39,6 +38,91 @@ const previews = (() => {
       <span class="initials">${['SK','JM','AL'][i]}</span><span>${['Today','Tue','Fri'][i]}</span>
     </${interactive?'button':'div'}>`).join('');
   }
+  // Orbit is rendered at several independent widths, from a Gallery tile to a full browser.
+  const orbitWordmark = `<span class="orbit"><svg viewBox="0 0 32 32" aria-hidden="true">
+    <circle cx="16" cy="16" r="11.3" stroke-width="3.2"/><ellipse cx="16" cy="16" rx="17" ry="5.6" transform="rotate(-40 16 16)" stroke-width="2.3"/></svg>Orbit</span>`;
+  const customerMarks = [
+    ['Fjord', '<path d="M1 23 12 2h6L7 23Zm9 0L20 4l4 8-6 11Z"/>'],
+    ['Morrow', '<path d="M1 12a11 11 0 0 1 22 0H1Zm0 2h22v2H1zm2 4h18v2H3zm4 4h10v1H7z"/>'],
+    ['Forma', '<path d="m12 1 12 6-12 6L0 7zm0 14 10-5 2 1-12 6-12-6 2-1zm0 4 10-5 2 1-12 6-12-6 2-1z"/>'],
+    ['Tandem', '<path fill-rule="evenodd" d="M0 12a7 7 0 1 0 14 0 7 7 0 1 0-14 0Zm4 0a3 3 0 1 0 6 0 3 3 0 1 0-6 0Zm6 0a7 7 0 1 0 14 0 7 7 0 1 0-14 0Zm4 0a3 3 0 1 0 6 0 3 3 0 1 0-6 0Z"/>'],
+    ['Alto', Array.from({length:8},(_,i)=>`<rect x="10.4" y="0" width="3.2" height="10" rx="1.6" transform="rotate(${i*45} 12 12)"/>`).join('')]
+  ];
+  const customers = `<div class="or-customers"><span>Teams using Orbit</span><div>${customerMarks.map(([name,mark])=>`<span><svg aria-hidden="true" viewBox="0 0 24 24">${mark}</svg>${name}</span>`).join('')}</div></div>`;
+  const highlights = ['every launch.', 'in one place.', 'minus the chaos.'];
+  function titleSize(text) {
+    return text.length>31?'long':text.length>26?'medium':'short';
+  }
+  function pageHeadline(text) {
+    const value=text.trim()||'Untitled draft';
+    const tail=highlights.find(end=>value.endsWith(end));
+    return tail ? clean(value.slice(0,-tail.length))+`<em>${tail}</em>` : clean(value);
+  }
+  const walkthrough=[
+    ['Plan','A clear owner for every task.','Give each task a deadline and a teammate. Check off a task to see your plan take shape.'],
+    ['Review','Feedback beside the work.','Keep the latest draft and the decision together. Approve the artwork when it’s ready.'],
+    ['Launch','See what’s ready to go.','Catch anything still waiting on a reviewer before you share your launch.']
+  ];
+  const templateIntros=['Bring the brief, launch page, and announcement together.', 'Collect feedback and get the final sign-off in one place.', 'Go from a launch date to your first customer email.'];
+  function tourPanel(s,option) {
+    const finished=s.checks.filter(Boolean).length;
+    const review=s.approved?'Approved':'In review';
+    const views=[
+      `<div class="or-progress"><strong>${plans[option]}</strong><span>${finished} of 3 done</span></div>
+       <progress aria-label="Tasks completed" value="${finished}" max="3"></progress>
+       ${tasks[option].map((task,i)=>`<button class="task-row" data-pv="check-demo" data-i="${i}" aria-pressed="${s.checks[i]}">
+         <span class="task-check">${icon('tick')}</span><span>${task}</span><b class="initials">${['SK','JM','AL'][i]}</b><span>${['Today','Tue','Fri'][i]}</span></button>`).join('')}`,
+      `<div class="or-progress"><strong>Launch artwork</strong><span>${review}</span></div>
+       <div class="or-review-art" role="img" aria-label="Orbit’s campaign artwork"></div>
+       <div class="or-feedback"><span>Sam · Final crop is in.</span><button data-pv="signoff" aria-pressed="${s.approved}">${s.approved?'Reopen':'Approve'}</button></div>`,
+      `<div class="or-progress"><strong>Launch readiness</strong><span>${finished===3&&s.approved?'All set':'In progress'}</span></div>
+       <button class="or-readiness" data-pv="walk" data-i="0">Project tasks <b>${finished} of 3 ${icon('arrow')}</b></button>
+       <button class="or-readiness" data-pv="walk" data-i="1">Launch artwork <b>${review} ${icon('arrow')}</b></button>
+       <button class="or-readiness" data-pv="template" data-i="${option}">Start your own plan <b>Use template ${icon('arrow')}</b></button>`
+    ];
+    return `<div class="or-tour-text"><h4>${walkthrough[s.step][1]}</h4><p>${walkthrough[s.step][2]}</p>
+      <button class="pv-link" data-pv="templates">Browse templates ${icon('arrow')}</button></div>
+      <div class="or-tour-canvas"><div class="or-sheet">${views[s.step]}</div></div>`;
+  }
+  function orbitPage(s,option,v){
+    return `<div class="page-art ${s.before?'before-art':'launch-art'}">
+        <div class="orbit-nav">${orbitWordmark}
+          <button data-pv="product">Product</button><button data-pv="templates">Templates</button><button data-pv="pricing">Pricing</button>
+          <button data-pv="app">Open app ${icon('arrow')}</button>
+        </div>
+        <div class="page-copy"><h3 data-size="${titleSize(v[0])}">${s.before?headline(v):pageHeadline(v[0])}</h3>
+          <p>${clean(v[1])}</p><div class="or-actions">
+          <button data-pv="trial" class="orbit-cta">${clean(v[2])} ${icon('arrow')}</button>
+          ${s.before?'':`<button class="or-tour-link" data-pv="product">How it works ${icon('down')}</button>`}</div>
+        </div>
+        ${s.before?$('#dashboard').innerHTML:''}
+      </div>
+      ${customers}
+      <div class="pv-product" data-region="product">
+        <div class="or-steps" role="group" aria-label="Product tour">
+          ${walkthrough.map(([name],i)=>`<button data-pv="walk" data-i="${i}" aria-pressed="${s.step===i}">${name}</button>`).join('')}
+        </div>
+        <div class="or-tour-panel">${tourPanel(s,option)}</div>
+      </div>
+      <div data-region="templates" class="pv-templates">
+        <h4>Start with a <em>template.</em></h4>
+        <div>${plans.map((name,i)=>`<button data-pv="template" data-i="${i}"><span class="or-cover"></span>
+          <b>${name} ${icon('arrow')}</b><span>${templateIntros[i]}</span></button>`).join('')}</div>
+      </div>
+      <div data-region="pricing" class="pv-pricing">
+        <h4>Simple plans. <em>Room to grow.</em></h4>
+        <div class="or-plans">
+          <div><b>Personal</b><p><strong>Free</strong> for one person</p>
+            <span>${icon('tick')} One active project</span><span>${icon('tick')} All launch templates</span>
+            <button data-pv="trial">Start free ${icon('arrow')}</button></div>
+          <div><b>Team</b><p><strong>$12</strong> per person / month</p>
+            <span>${icon('tick')} Unlimited projects</span><span>${icon('tick')} Shared reviews and approvals</span>
+            <button data-pv="team">Try Team ${icon('arrow')}</button></div>
+        </div>
+      </div>
+      <div class="pv-end">${orbitWordmark}<button data-pv="top">Back to top ${icon('arrow')}</button></div>`;
+  }
+
   function webpage(el,s) {
     const v=s.before ? originalPage : s.values;
     const option=s.before ? 0 : (s.audience ?? drafts.page.option);
@@ -55,26 +139,7 @@ const previews = (() => {
       </div>`;
     return `<div class="pv-site">${toolbar}
       <div class="site-scroll" tabindex="0" aria-label="Orbit website">
-        <div class="page-art ${s.before?'before-art':'launch-art'}">
-          <div class="orbit-nav">${orbit}<button data-pv="product">Product</button><button data-pv="templates">Templates</button><button data-pv="pricing">Pricing</button><button data-pv="app">Open app ↗</button></div>
-          <div class="page-copy"><h3 data-long="${v[0].length>31}">${headline(v)}</h3><p>${clean(v[1])}</p>
-            <button data-pv="trial" class="orbit-cta">${clean(v[2])} ${icon('arrow')}</button></div>
-          ${s.before?$('#dashboard').innerHTML:''}
-        </div>
-        <div class="pv-product" data-region="product">
-          <div><small>HOW ORBIT WORKS</small><h4>${audienceTitles[option]}</h4>
-            <p>${['Give every task an owner and a due date. See what’s ready for review before launch day.', 'Share a single review link. See who signed off and which changes are still open.', 'Start with the essentials. Check off each step as you go, from a date to your first customer.'][option]}</p>
-            <button class="pv-link" data-pv="templates">Browse templates ${icon('arrow')}</button></div>
-          <div class="mini-board"><strong>${plans[option]}</strong><span>1 of 3 done</span>${taskRows(tasks[option])}</div>
-        </div>
-        <div data-region="templates" class="pv-templates"><small>START WITH A TEMPLATE</small><h4>What are you working on?</h4>
-          <div>${plans.map((name,i)=>`<button data-pv="template" data-i="${i}"><b>${name} ${icon('arrow')}</b><span>${tasks[i][0]}</span><span>${tasks[i][1]}</span><span>${tasks[i][2]}</span></button>`).join('')}</div>
-        </div>
-        <div data-region="pricing" class="pv-pricing"><small>PRICING</small><h4>Start free. Invite your team later.</h4>
-          <div><p><b>Personal · Free</b>One project for your next launch.</p><button data-pv="trial">Start free ${icon('arrow')}</button></div>
-          <div><p><b>Team · $12 per person / month</b>Unlimited projects and shared approvals.</p><button data-pv="team">Try Team ${icon('arrow')}</button></div>
-        </div>
-        <div class="pv-end">${orbit}<button data-pv="top">Back to top ↑</button></div>
+        ${orbitPage(s,option,v)}
       </div>
     </div>`;
   }
@@ -173,15 +238,20 @@ const previews = (() => {
       const titleNode=el.querySelector(heading), message=el.querySelector(text);
       if(titleNode && message) {
         last.values=values;
-        titleNode.textContent=values[0]||'Untitled draft';
-        titleNode.dataset.long=String(values[0].length>31);
+        if(key==='page') {
+          titleNode.innerHTML=pageHeadline(values[0]);
+          titleNode.dataset.size=titleSize(values[0]);
+        } else {
+          titleNode.textContent=values[0]||'Untitled draft';
+          titleNode.dataset.long=String(values[0].length>31);
+        }
         if(key==='post') message.firstChild.textContent=values[1]+' ';
         else message.textContent=values[1];
         if(key==='email') el.querySelector('.mail-details b:last-child').textContent=titleNode.textContent;
         return;
       }
     }
-    roots.set(el,{key,values,before,audience,linked:false});
+    roots.set(el,{key,values,before,audience,linked:false,step:0,checks:[true,false,false],approved:false});
     draw(el);
   }
   function moveFocus(el, selector) {
@@ -259,7 +329,7 @@ const previews = (() => {
     if(a==='expand') {
       const large=$('#large-preview');
       $('#viewer').dataset.source=s.linked?'page':s.key;
-      roots.set(large,{...s});
+      roots.set(large,{...s,checks:[...s.checks]});
       draw(large);
       $('#viewer').showModal();
     } else if(a==='version') {
@@ -272,6 +342,17 @@ const previews = (() => {
       const region=a==='top'?page.querySelector('.page-art'):page.querySelector('[data-region='+a+']');
       page.scrollTop+=region.getBoundingClientRect().top-page.getBoundingClientRect().top;
       moveFocus(el,a==='top'?'.orbit-nav button':'[data-region='+a+'] h4');
+    } else if(['walk','check-demo','signoff'].includes(a)) {
+      const i=Number(button.dataset.i);
+      const product=el.querySelector('.pv-product');
+      const fromSteps=button.closest('.or-steps');
+      if(a==='walk') s.step=i;
+      if(a==='check-demo') s.checks[i]=!s.checks[i];
+      if(a==='signoff') s.approved=!s.approved;
+      product.querySelectorAll('.or-steps button').forEach((b,n)=>b.setAttribute('aria-pressed', n===s.step));
+      product.querySelector('.or-tour-panel').innerHTML=tourPanel(s,s.before?0:(s.audience??drafts.page.option));
+      if(!fromSteps) moveFocus(el,a==='walk'?'.or-steps [aria-pressed=true]':a==='signoff'?'[data-pv=signoff]':'[data-pv=check-demo][data-i="'+i+'"]');
+      announce(product.querySelector('.or-progress').innerText);
     } else if(a==='visit') {
       s.linked=true;s.values=saved('page');s.before=false;
       draw(el);moveFocus(el,'[data-pv=return]');
