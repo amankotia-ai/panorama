@@ -70,14 +70,7 @@ body:before {
 .view-switch button:first-child svg { fill:currentColor; stroke-width:.75; }
 .primary,.controls button,.search input,.queue button,#go-home { border-radius:40px; }
 .sec-intro h2 { font-size:clamp(36px,4vw,52px); }
-.sec-intro p { max-width:600px; text-wrap:pretty; }
-@media(min-width:821px) {
-  :is(#skills,#how) .sec-intro {
-    max-width:none; display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:40px;
-  }
-  :is(#skills,#how) .sec-intro em { display:block; }
-  :is(#skills,#how) .sec-intro p { max-width:475px; margin:0; font-size:clamp(16px,1.42vw,18px); text-wrap:balance; }
-}
+.sec-intro p { max-width:620px; font-size:clamp(16px,1.45vw,18px); text-wrap:pretty; }
 section.block { padding-top:124px; }
 .setup { background:var(--bg); border-radius:22px; box-shadow:none; padding:14px; gap:14px; }
 #plan { background:white; border-radius:14px; box-shadow:var(--shadow-raised); }
