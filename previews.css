@@ -290,12 +290,18 @@ button.task-row:hover { background:#f5f8f4; }
   #categories { grid-template-rows:repeat(3,auto); gap:4px 10px; }
   #gallery #library { height:clamp(350px,51svh,540px); }
   .search kbd { display:none; }
-  #gallery .collections { display:block; }
+  #gallery .collections { display:flex; flex-direction:column; min-height:calc(100% + 22px); }
+  #collection-heading:focus { outline:none; }
+  #categories { flex:1; }
+  #categories .row-info small { margin-left:4px; }
   #categories .collection { padding-block:10px; }
   .caught-up { min-height:360px; }
 }
 @media(max-width:620px) {
-  #categories { grid-template-rows:none; }
+  #categories { grid-template-rows:repeat(6,minmax(65px,1fr)); }
+  #gallery .collections { min-height:calc(100% + 15px); }
+  #categories .collection { padding-block:6px; }
+  #categories .thumb { width:clamp(52px,16vw,68px); }
   #gallery #library { height:clamp(370px, 54svh, 510px); }
   #library .library-row { padding:8px 4px; min-height:72px; gap:1px 10px; }
   .library-row .thumb { width:54px; }

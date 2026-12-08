@@ -225,7 +225,7 @@
   .closing-actions { margin-top: 26px; }
   .site-foot { background: var(--bg); color: var(--text-2); font-size: 13px; }
   .foot-row { display: flex; align-items: center; gap: 16px; padding: 22px 0 28px; border-top: 1px solid var(--border); }
-  .foot-row svg { flex: none; }
+  .foot-row .logo img { height: 25px; }
   .foot-row .grow { flex: 1; }
 
   @media (max-width: 600px) {
@@ -322,7 +322,10 @@
 <header class="site-head">
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Panorama home"><img src="assets/panorama-logo.png" alt="Panorama" width="97" height="22"></a>
-    <nav class="site-nav" aria-label="Sections">
+    <button class="nav-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="sections">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 7h15M2.5 13h15"/><path d="m4 4 12 12M4 16 16 4"/></svg>
+    </button>
+    <nav class="site-nav" id="sections" aria-label="Sections">
       <a href="#demo">Gallery</a>
       <a href="#skills">Skills</a>
       <a href="#how">How it works</a>
@@ -349,6 +352,7 @@
         <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
         <span class="app-name">Orbit</span>
         <strong id="gallery-label">Gallery</strong>
+        <button id="jump-collections" aria-controls="gallery"><span>Collections</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14m-5-5 5 5 5-5"/></svg></button>
         <button id="go-home" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12 4-6 6 6 6"/></svg> Gallery</button>
         <span id="piece" tabindex="-1" hidden></span>
         <label class="search">
@@ -388,7 +392,7 @@
           <div id="items" tabindex="-1"></div>
         </section>
         <section class="collections" aria-labelledby="collection-heading">
-          <h2 id="collection-heading">Collections</h2>
+          <h2 id="collection-heading" tabindex="-1">Collections</h2>
           <p id="inventory"></p>
           <div id="categories"></div>
         </section>
@@ -483,19 +487,18 @@
     <div class="wrap">
       <h2 id="closing-title">What’s on <em>your list?</em></h2>
       <p class="closing-examples">
-        <button data-example="editorial">Plan your next articles</button>
-        <button data-sample="Feedback request">Ask for feedback</button>
-        <button data-sample="Win-back">Bring customers back</button>
+        <button data-example="editorial" aria-haspopup="dialog"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4.5" width="14" height="13" rx="2"/><path d="M3 8.5h14M6.5 2.5v4m7-4v4M6 12h3"/></svg>Plan your next articles</button>
+        <button data-sample="Feedback request" aria-haspopup="dialog"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3h10a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3H9l-5 3.5V14a3 3 0 0 1-2-3V6a3 3 0 0 1 3-3Z"/><path d="M6 7.3h8M6 10.3h5"/></svg>Ask for feedback</button>
+        <button data-sample="Win-back" aria-haspopup="dialog"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="4" width="16" height="12" rx="2.5"/><path d="m3 5 6 5a1.6 1.6 0 0 0 2 0l6-5"/></svg>Bring customers back</button>
       </p>
-      <div class="closing-actions"><a class="primary" href="#demo">Explore the Gallery ↑</a></div>
+      <div class="closing-actions"><a class="primary" href="#demo">Explore the Gallery <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M10 17V3m-5 5 5-5 5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
     </div>
   </section>
 </main>
 
 <footer class="site-foot">
   <div class="wrap"><div class="foot-row">
-    <svg width="18" height="13" viewBox="5 40 230 160" aria-hidden="true"><path d="M43.5 62C43.5 62 65 75 120 75C175 75 220 55 220 55L197 173C197 173 175 165 120 165C65 165 20 185 20 185L43.5 62Z" fill="#803A40" stroke="#803A40" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <span>Panorama</span>
+    <a class="logo" href="#top" aria-label="Panorama home"><img src="assets/panorama-logo.png" alt="Panorama" width="97" height="22"></a>
     <span class="grow"></span>
     <span>&copy; 2026 Panorama</span>
   </div></div>

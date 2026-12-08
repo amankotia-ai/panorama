@@ -346,11 +346,47 @@ $('#categories').innerHTML = collections.map(group => `
 fitArt($('#categories'));
 $('#inventory').textContent = `${inventory.length} pieces across ${collections.length} collections`;
 
+// The mobile navigation overlays the page so opening it keeps the demo in place.
+const navToggle = $('.nav-toggle');
+const compact = matchMedia('(max-width:820px)');
+const reducedMotion = matchMedia('(prefers-reduced-motion:reduce)');
+function setNavigation(open) {
+  navToggle.setAttribute('aria-expanded', open);
+  navToggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+}
+navToggle.onclick = () => setNavigation(navToggle.ariaExpanded !== 'true');
+document.addEventListener('click', e => {
+  if (!navToggle.contains(e.target) && navToggle.ariaExpanded === 'true') setNavigation(false);
+});
+document.addEventListener('focusin', e => {
+  if (navToggle.ariaExpanded === 'true' && !e.target.closest('.site-nav,.nav-toggle')) setNavigation(false);
+});
+compact.addEventListener('change', () => setNavigation(false));
+
+// Jump within the fixed workspace on narrow screens, without scrolling the page.
+const gallery = $('#gallery');
+const jump = $('#jump-collections');
+function updateJump() {
+  if (!compact.matches || jump.hidden) return;
+  const atCollections = gallery.scrollTop > 0 && gallery.scrollTop >= (gallery.scrollHeight - gallery.clientHeight) / 2;
+  if (jump.classList.contains('to-review') !== atCollections) {
+    jump.classList.toggle('to-review', atCollections);
+    jump.firstElementChild.textContent = atCollections ? 'Back to top' : 'Collections';
+  }
+}
+gallery.addEventListener('scroll', updateJump, {passive:true});
+new ResizeObserver(updateJump).observe(gallery);
+jump.onclick = () => {
+  const back = jump.classList.contains('to-review');
+  $(back ? '#queue-title' : '#collection-heading').focus({preventScroll:true});
+  gallery.scrollTo({top:back ? 0 : gallery.scrollHeight, behavior:reducedMotion.matches ? 'instant' : 'smooth'});
+};
+
 const viewButtons = all('.view-switch button');
 for (const button of viewButtons) {
   button.onclick = () => {
     const key = button.dataset.view;
-    if (key === 'gallery') showGallery(false);
+    if (key === 'gallery') returnToGallery();
     else openReview(key);
     button.focus({preventScroll:true});
   };
@@ -358,14 +394,22 @@ for (const button of viewButtons) {
 
 function setView(view, name = '') {
   const selected = view === 'review' ? current : 'gallery';
-  for (const button of viewButtons) {
-    button.setAttribute('aria-pressed', button.dataset.view === selected);
+  const from = viewButtons.find(b => b.getAttribute('aria-pressed') === 'true');
+  const to = viewButtons.find(b => b.dataset.view === selected);
+  if (from !== to) {
+    if (!reducedMotion.matches) {
+      const a = from.getBoundingClientRect(), b = to.getBoundingClientRect();
+      to.style.setProperty('--offset', (a.left - b.left + (a.width - b.width) / 2) + 'px');
+      to.style.setProperty('--scale', a.width / b.width);
+    }
+    from.setAttribute('aria-pressed', 'false');
+    to.setAttribute('aria-pressed', 'true');
   }
   $('#gallery').hidden = view === 'review';
   $('.featured').hidden = view === 'library';
   $('#library').hidden = view !== 'library';
   $('.workspace').hidden = view !== 'review';
-  $('#gallery-label').hidden = view !== 'gallery';
+  $('#gallery-label').hidden = jump.hidden = view !== 'gallery';
   $('#go-home').hidden = view === 'gallery';
   $('#piece').hidden = !name;
   $('#piece').textContent = name;
@@ -385,7 +429,8 @@ function showGallery(focus = true) {
   search.value = '';
   const entering = $('.featured').hidden || $('#gallery').hidden;
   setView('gallery');
-  if (entering) $('#gallery').scrollTop = 0;
+  if (entering) gallery.scrollTop = 0;
+  updateJump();
   const pending = queue();
   if (!pending.some(item => item.key === current)) current = pending[0]?.key || 'page';
   const index = pending.findIndex(item => item.key === current);
@@ -444,7 +489,11 @@ $('#review-piece').onclick = () => openReview(current);
 previews.connect();
 $('#browse').onclick = () => showLibrary(reviews.find(item => item.key === current).group);
 $('#go-home').onclick = () => showGallery();
-all('a[href="#demo"], a[href="#top"]').forEach(a => a.onclick = () => showGallery(false));
+function returnToGallery() {
+  gallery.scrollTop = 0;
+  showGallery(false);
+}
+all('a[href="#demo"], a[href="#top"]').forEach(a => a.onclick = returnToGallery);
 $('#categories').onclick = e => {
   const row = e.target.closest('[data-group]');
   if (row) showLibrary(collections.find(group => group.id === row.dataset.group));
@@ -501,6 +550,11 @@ document.addEventListener('keydown', event => {
     event.preventDefault();
     search.focus();
     search.select();
+    return;
+  }
+  if (event.key === 'Escape' && navToggle.ariaExpanded === 'true') {
+    setNavigation(false);
+    navToggle.focus({preventScroll:true});
     return;
   }
   if (event.key === 'Escape' && !$('#library').hidden) {
