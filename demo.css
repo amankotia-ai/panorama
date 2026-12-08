@@ -44,7 +44,7 @@ body:before {
   .closing p button:after { content:""; margin-left:auto; width:6px; height:6px; border:solid #938f88; border-width:0 1.5px 1.5px 0; transform:rotate(-45deg); }
   .closing p button+button { border-top:1px solid var(--border); border-top-left-radius:0; border-top-right-radius:0; }
 }
-#demo { scroll-margin-top:16px; margin-top:36px; }
+#demo { --page:1200px; scroll-margin-top:16px; margin-top:36px; }
 .view-switch {
   display:flex; align-items:center; width:fit-content; max-width:100%; margin:0 auto 20px;
   isolation:isolate; background:#3020090d; padding:4px; border-radius:30px; gap:2px;
