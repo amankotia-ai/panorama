@@ -83,7 +83,7 @@ function options(list, active, key) {
     <span class="radio"></span>${label}${index === 0 ? '<small>Suggested</small>' : ''}</button>`).join('');
 }
 function searchDraftButton() {
-  return '<button class="search-draft-link" data-search-draft>View saved search preview '+chevron+'</button>';
+  return '<button type="button" class="search-draft-link" data-search-draft>View saved FAQ draft '+chevron+'</button>';
 }
 function review() {
   const f = flow();
@@ -93,7 +93,6 @@ function review() {
     <details class="sources"><summary><svg viewBox="0 0 20 20"><path d="M3 16V9m6 7V4m6 12v-5" stroke-width="2.5"/></svg>View source data <svg viewBox="0 0 20 20"><path d="m5 8 5 5 5-5"/></svg></summary>
       <div><b>${f.source}</b>${data}<small>${f.evidence}</small></div>
     </details>
-    ${current==='page' && searchDraft ? searchDraftButton() : ''}
     <fieldset><legend>${f.question}</legend>${options(f.options, chosen, 'option')}</fieldset></div>
     <div class="controls"><button data-do="edit">${edit} Edit draft</button>
       <button class="primary" data-do="confirm">Review ${arrow}</button></div>`;
@@ -136,6 +135,11 @@ function render(focus = false) {
   preview();
   const panel = $('#panel');
   panel.innerHTML = stage === 'review' ? review() : stage === 'edit' ? editor() : decision(stage === 'done');
+  if (current==='page' && searchDraft) {
+    const source = panel.querySelector('.sources');
+    if (source) source.insertAdjacentHTML('afterend', searchDraftButton());
+    else panel.querySelector('.panel-body').insertAdjacentHTML('beforeend', searchDraftButton());
+  }
   if (focus) {
     const target = panel.querySelector('input, h3, .reason');
     target.tabIndex = target.matches('input') ? 0 : -1;
@@ -168,7 +172,7 @@ $('#reset').onclick = () => {
 $('#panel').onclick = event => {
   const button = event.target.closest('button');
   if (!button) return;
-  if (button.hasAttribute('data-search-draft')) return openSkill('seo');
+  if (button.hasAttribute('data-search-draft')) return openSkill('aeo', true);
   if (button.hasAttribute('data-option')) {
     state().option = Number(button.dataset.option);
     all('#panel .choice').forEach(b => b.setAttribute('aria-pressed', b === button));
@@ -704,63 +708,6 @@ dialog.onclick = e => {
     if (dialog.dataset.kind === 'skill') $('#demo').scrollIntoView({block:'start'});
   }
 };
-// Sample outputs from the six marketing skills featured on the site.
-const skills = [
-  {
-    key:'analytics', name:'Understand your audience',
-    summary:'Learn who your customers are, how they found you, and where they get stuck.',
-    art:`<span class="sample-sheet audience-sheet">
-      <b>Who started a trial?</b>
-      <span class="sample-ribbon"><i></i><i></i><i></i></span>
-      ${flows.page.metrics.map(([label,n])=>`<span class="sample-key">${label}<b>${n}%</b></span>`).join('')}
-    </span>`
-  },
-  {
-    key:'conversion', name:'Improve your website',
-    summary:'Tailor a page to what visitors need, whether they’re comparing services or ready to book.',
-    art:`<span class="sample-sheet copy-sheet"><span class="sample-browser">orbit.app/launch</span>
-      <span class="sample-revision"><del>Make room for great work.</del><ins>One home for every launch.</ins></span>
-      <span class="sample-button">Start a free trial ${arrow}</span>
-    </span>`
-  },
-  {
-    key:'seo', name:'Get found in search',
-    summary:'Match page titles and descriptions to the questions people search for.',
-    art:`<span class="sample-sheet search-sheet">
-      <span class="sample-query">${previews.icon('search')} product launch planner</span>
-      <span class="sample-domain">${orbit} <span>orbit.app › launch</span></span>
-      <span class="sample-link">Product launch planner for teams | Orbit</span>
-      <span>Plan campaigns, assign owners, and review creative in one workspace.</span></span>`
-  },
-  {
-    key:'content', name:'Plan your next articles',
-    summary:'Turn customer questions into article briefs and put them on a publishing calendar.',
-    art:`<span class="sample-sheet content-sheet"><b>Orbit Journal</b><span class="sheet-week">This week</span>
-      ${journalSlots.map(([day,index])=>`<span class="sample-article"><span>${day}</span><b>${journal[index][0]}</b></span>`).join('')}
-    </span>`
-  },
-  {
-    key:'creative', name:'Try different ad ideas',
-    summary:'Compare headlines and visuals for the same campaign before you spend money on ads.',
-    art:`<span class="sample-poster-set"><span class="sample-poster back"><b>One brief.<br>One team.</b></span><span class="sample-poster front">${orbit}<b>Ready for<br>takeoff?</b><span>Plan your launch →</span></span></span>`
-  },
-  {
-    key:'tracking', name:'Check your analytics',
-    summary:'Check that your analytics counts the actions you care about, from inquiries to purchases.',
-    art:`<span class="sample-sheet track-sheet"><b>Trial signup events</b>
-      ${[['page_view','Received'],['trial_started','Received'],['project_created','Check setup']].map(([event,status],i)=>`<span class="sample-event"><code>${event}</code><span>${i===2?'<i aria-hidden="true">!</i>':check}${status}</span></span>`).join('')}</span>`
-  }
-];
-
-function skillArt(skill) {
-  return `<span class="skill-art" data-art="${skill.key}" aria-hidden="true">${skill.art}</span>`;
-}
-$('#skill-grid').innerHTML=skills.map(skill=>`
-  <button class="skill-card" data-skill="${skill.key}" aria-haspopup="dialog">
-    ${skillArt(skill)}
-    <span class="skill-heading">${skill.name} ${arrow}</span>
-    <span class="skill-description">${skill.summary}</span>
-  </button>`).join('');
 // Each principle illustrates the same Orbit launch. Only the Gallery can approve drafts.
 const principleStage = $('#principle-stage');
 const principleButtons = all('[data-principle]');
