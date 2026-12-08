@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Panorama: a marketing team that brings you finished work</title>
-<meta name="description" content="Panorama studies your site, your code and your analytics, then drafts the pages, articles, emails and campaigns your business needs next. Try the interactive demo with Orbit, a sample company.">
-<meta property="og:title" content="Panorama: a marketing team that brings you finished work">
-<meta property="og:description" content="Pages, articles, emails and campaigns, drafted from what your business actually needs. You review. Try the interactive demo with Orbit, a sample company.">
+<title>Panorama | Your AI marketing team</title>
+<meta name="description" content="Panorama learns about your business, plans campaigns around your goals, and prepares website updates, articles, ads, and emails for you to review.">
+<meta property="og:title" content="Panorama | Your AI marketing team">
+<meta property="og:description" content="Panorama learns about your business, plans campaigns around your goals, and prepares website updates, articles, ads, and emails for you to review.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#f6f3ef">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='5 40 230 160'%3E%3Cpath d='M43.5 62C43.5 62 65 75 120 75C175 75 220 55 220 55L197 173C197 173 175 165 120 165C65 165 20 185 20 185L43.5 62Z' fill='%23803A40' stroke='%23803A40' stroke-width='20' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -148,7 +148,6 @@
   }
   .site-nav a:hover { background: var(--hover); color: var(--text); }
   .head-space { flex: 1; }
-  .dot { display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--success); }
   /* ---------- artwork ---------- */
 
   .fit { position: relative; overflow: hidden; }
@@ -221,8 +220,7 @@
   /* Closing invitation */
   .closing { margin-top: 116px; background: var(--bg); text-align: center; }
   .closing .wrap { padding-block: 92px; }
-  .closing .eyebrow { display: inline-flex; align-items: center; gap: 8px; }
-  .closing h2 { margin: 14px auto 0; font-size: clamp(42px, 5vw, 64px); }
+  .closing h2 { margin:0 auto; font-size: clamp(42px, 5vw, 64px); }
   .closing p { margin: 16px auto 0; max-width: 460px; text-wrap: balance; font-size: 17px; color: var(--text-2); }
   .closing-actions { margin-top: 26px; }
   .site-foot { background: var(--bg); color: var(--text-2); font-size: 13px; }
@@ -334,8 +332,8 @@
 
 <main id="top">
   <div class="intro wrap">
-    <h1>Your marketing, <em>ready for review.</em></h1>
-    <p>Panorama turns your site and analytics into pages, posts, and emails you can edit and approve.</p>
+    <h1>An AI marketing team <em>that knows your business.</em></h1>
+    <p>Panorama uses your website and analytics to plan campaigns around your goals. It drafts the pages, articles, ads, and emails for you to review.</p>
   </div>
   <section id="demo" class="wrap" aria-label="Interactive Panorama demo">
     <div class="view-switch" role="group" aria-label="Explore the demo">
@@ -410,15 +408,14 @@
         <span>View goal ↗</span>
       </button>
     </div>
-    <p class="disclaimer">You’re exploring Orbit’s sample workspace. Nothing you approve here goes live.</p>
     <div role="status" class="sr-only" id="announcement"></div>
   </section>
   <section class="block" id="skills" aria-labelledby="skills-title">
     <div class="wrap">
       <div class="sec-intro">
-        <p class="eyebrow">Skills &amp; capabilities</p>
-        <h2 id="skills-title">What Panorama <em>can do.</em></h2>
-        <p>Explore six skills behind Orbit’s launch. Open an example to see what Panorama found and what it suggests doing next.</p>
+        <p class="eyebrow">Marketing skills</p>
+        <h2 id="skills-title">From first search <em>to repeat business.</em></h2>
+        <p>Help customers find you in search, turn visits into inquiries, and follow up with people who haven’t been back in a while.</p>
       </div>
       <div id="skill-grid"></div>
     </div>
@@ -427,16 +424,22 @@
     <div class="wrap">
       <div class="sec-intro">
         <p class="eyebrow">How it works</p>
-        <h2>One launch. <em>Three audiences.</em></h2>
-        <p>Panorama saw that marketing teams started most of Orbit’s trials. Pick a different audience to see how the headline and plan change.</p>
+        <h2>See how your data <em>shapes the work.</em></h2>
+        <p>Most of Orbit’s trials come from marketing teams, so Panorama wrote a landing page for them. Pick another audience to see what changes.</p>
       </div>
       <div class="setup">
-        <div>
-          <h3>Who should Orbit reach first?</h3>
-          <p>Based on Orbit’s last 100 trial signups.</p>
-          <div id="audiences" role="group" aria-label="Orbit’s audience"></div>
+        <div class="audience-data">
+          <h3>Orbit’s last 100 trial signups</h3>
+          <div id="audiences" role="group" aria-label="Choose an audience for the landing page"></div>
+          <div id="audience-reason"></div>
         </div>
-        <div id="plan"></div>
+        <div id="plan">
+          <div id="audience-preview" role="region" aria-label="Compare Orbit’s current landing page and draft"></div>
+          <div class="plan-footer">
+            <span id="draft-for"></span>
+            <button class="primary" id="use-plan"></button>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -458,19 +461,19 @@
         <h2 id="principle-title">You decide <em>what goes live.</em></h2>
       </div>
       <div class="principle-picker" role="group" aria-label="Explore Panorama’s principles">
-        <button data-principle="approval" aria-pressed="true"><span>You approve every change</span><span>Approval</span></button>
-        <button data-principle="context" aria-pressed="false"><span>Your business shapes the draft</span><span>Context</span></button>
-        <button data-principle="checks" aria-pressed="false"><span>Every change gets checked</span><span>Checks</span></button>
-        <button data-principle="goal" aria-pressed="false"><span>One goal guides the work</span><span>Goal</span></button>
-        <button data-principle="evidence" aria-pressed="false"><span>Results need evidence</span><span>Evidence</span></button>
-        <button data-principle="local" aria-pressed="false"><span>You control your workspace</span><span>Privacy</span></button>
+        <button data-principle="approval" aria-pressed="true"><span>Review before publishing</span><span>Approval</span></button>
+        <button data-principle="context" aria-pressed="false"><span>See why a draft was written</span><span>Context</span></button>
+        <button data-principle="checks" aria-pressed="false"><span>Check the live page</span><span>Checks</span></button>
+        <button data-principle="goal" aria-pressed="false"><span>Track your goal</span><span>Goal</span></button>
+        <button data-principle="evidence" aria-pressed="false"><span>Know when it’s too early to tell</span><span>Evidence</span></button>
+        <button data-principle="local" aria-pressed="false"><span>Choose what to connect</span><span>Privacy</span></button>
       </div>
       <div class="principle-description" aria-live="polite" aria-atomic="true">
-        <p>Every draft waits in your Gallery. Edit the copy, compare it with the live page, and approve it when you’re ready.</p>
-        <p>Panorama reads your website, product code, and customer data to decide who each draft should reach and what it should say.</p>
-        <p>After a change, Panorama checks the live page. If a link or form fails, you see which check needs attention.</p>
-        <p>Set a goal, like 250 new trials. The Gallery shows how many people have signed up and how many more you need.</p>
-        <p>A few extra signups could be down to chance. Panorama flags tests that need more visitors before you can trust the result.</p>
+        <p>Compare a draft with your live page, edit the copy, or leave it in the Gallery. Panorama waits for your approval to publish.</p>
+        <p>See the research behind a recommendation, from customer feedback to traffic patterns. You can change the audience or take the draft in a new direction.</p>
+        <p>After you publish, Panorama checks the live page. If a link breaks or a form stops recording inquiries, you can see what went wrong.</p>
+        <p>Choose what matters to your business, like bookings, sales, or qualified inquiries. Follow your progress alongside the work in your Gallery.</p>
+        <p>A small change in results can come down to chance. Panorama tells you when a test needs more visitors before you can trust the outcome.</p>
         <p>Panorama runs on your computer with your Claude plan. You choose the project folder and which services to connect.</p>
       </div>
       <div id="principle-stage" role="region" aria-label="Example from Orbit"></div>
@@ -479,10 +482,13 @@
 
   <section class="closing" aria-labelledby="closing-title">
     <div class="wrap">
-      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Private preview</p>
-      <h2 id="closing-title">What would <em>you ship?</em></h2>
-      <p>Try a new headline, schedule a post, or edit the first email a customer receives.</p>
-      <div class="closing-actions"><a class="primary" href="#demo">Return to the Gallery ↑</a></div>
+      <h2 id="closing-title">What’s on <em>your list?</em></h2>
+      <p class="closing-examples">
+        <button data-example="editorial">Plan your next articles</button>
+        <button data-sample="Feedback request">Ask for feedback</button>
+        <button data-sample="Win-back">Bring customers back</button>
+      </p>
+      <div class="closing-actions"><a class="primary" href="#demo">Explore the Gallery ↑</a></div>
     </div>
   </section>
 </main>

@@ -8,8 +8,8 @@ const orbit = '<span class="orbit"><svg viewBox="0 0 24 24" aria-hidden="true"><
 const flows = {
   page: {
     name: 'Launch page', label: 'Audience', field: 'Headline', body: 'Supporting copy', question: 'Who should we write for?',
-    reason: 'Marketing teams started 62% of Orbit’s recent trials. I put campaign planning front and center.',
-    alternatives: ['I rewrote the page around client sign-off and changed the call to action to invite a client.', 'I replaced the team pitch with a launch checklist a founder can use on their own.'],
+    reason: 'Marketing teams started 62 of Orbit’s last 100 trials. This draft shows how they can plan a campaign and review creative together.',
+    alternatives: ['Agencies need clients to sign off on work. This draft shows how to collect feedback in one place.', 'Solo founders handle every step themselves. This draft shows how to keep track of tasks and deadlines.'],
     source: 'Trial signups by team type', evidence: 'Orbit signup survey · Last 100 trials',
     metrics: [['Marketing teams',62],['Agencies',24],['Solo founders',14]],
     options: [
@@ -18,9 +18,9 @@ const flows = {
       ['Solo founders', 'Your launch, minus the chaos.', 'Keep every idea, task, and deadline in one workspace built for a team of one.', 'Plan my launch']
     ],
     plan: [
-      'Show how a team can move a campaign from the first brief to final approval. Invite visitors to start a trial.',
-      'Lead with client approvals. Show agencies how to collect feedback in one place and invite their first client.',
-      'Start with a launch checklist a founder can use alone. Leave team setup for later.'
+      'The original page promised “great work.” The draft shows teams how to plan a campaign and review creative together.',
+      'Agencies need client sign-off. The draft shows how to collect feedback and invites visitors to try Orbit with a client.',
+      'Solo founders handle every deadline themselves. The draft shows how to keep track of a launch on their own.'
     ],
     destination: 'orbit.app/launch', confirm: 'Approve this page?', action: 'Approve page', done: 'Page approved',
     scope: 'This replaces the launch page in the demo. The rest of Orbit’s site stays the same.',
@@ -28,8 +28,8 @@ const flows = {
   },
   email: {
     name: 'Welcome email', label: 'First step', field: 'Subject line', body: 'Message', question: 'What should new users do first?',
-    reason: 'Most new trials stall before the first project. I wrote a welcome email with one clear next step.',
-    alternatives: ['I switched the first step to inviting a teammate and gave the email a new subject line.', 'I shortened the path to a first project by linking straight to the launch template.'],
+    reason: 'Only 38 of 100 trial users created a project on day one. The welcome email takes them straight to that step.',
+    alternatives: ['For teams trying Orbit together, the first email helps them invite a teammate.', 'A ready-made checklist gives new users a starting point for their first project.'],
     source: 'First day of a trial', evidence: 'Orbit product analytics · Last 100 trials',
     metrics: [['Opened Orbit',91],['Started a project',38],['Invited a teammate',21]],
     options: [
@@ -43,8 +43,8 @@ const flows = {
   },
   post: {
     name: 'LinkedIn post', label: 'Angle', field: 'Creative headline', body: 'Post text', question: 'Which angle should we take?',
-    reason: 'Posts with a practical tip earned the most clicks. I paired a launch tip with a link to Orbit’s new page.',
-    alternatives: ['I led with the release and named the three things teams can do in Orbit today.', 'I opened with a missed brief to show why we built Orbit. The link still points to the launch page.'],
+    reason: 'Launch tips earned twice as many clicks as product updates. This post opens with a tip teams can use today.',
+    alternatives: ['This version introduces the product and shows what a team can do in Orbit.', 'A lost brief gives readers a familiar reason to try a shared workspace.'],
     source: 'Clicks per 100 impressions', evidence: 'Orbit LinkedIn analytics · Last 30 days',
     metrics: [['Practical tips',6],['Product updates',4],['Founder stories',2]],
     options: [
@@ -210,33 +210,51 @@ $('#panel').onsubmit = e => {
   announce('Draft saved for this demo.');
 };
 
+// The audience comparison stays separate from the Gallery until a draft is opened.
+const audienceButtons = $('#audiences');
+const audiencePreview = $('#audience-preview');
+audienceButtons.innerHTML = flows.page.metrics.map(([name,share],i) =>
+  `<button class="choice" data-audience="${i}" aria-controls="audience-preview">
+    <span class="radio" aria-hidden="true"></span><span>${name}</span>
+    <span class="share" aria-hidden="true"><i style="width:${share}%"></i></span>
+    <b>${share}%</b></button>`
+).join('');
+$('#audience-reason').innerHTML = flows.page.plan.map(text=>`<p>${text}</p>`).join('');
+
 function setup() {
   if (principleStage.dataset.active==='approval') principleStage.innerHTML=approvalExample();
-  const page = flows.page;
-  $('#audiences').innerHTML = options(page.options, audience, 'audience');
-  const hasDraft = drafts.page.stage === 'edit';
-  const buttonLabel = hasDraft ? 'Continue in Gallery' : drafts.page.stage === 'done' ? 'Reopen in Gallery' : 'View in Gallery';
-  const plans = page.plan.map((text, i) =>
-    `<div aria-hidden="${i !== audience}"><h3>${page.options[i][1]}</h3><p>${text}</p></div>`
-  ).join('');
-  $('#plan').innerHTML = `<p class="eyebrow">Panorama’s plan</p>
-    <div class="plan-options">${plans}</div><button class="primary" id="use-plan">${buttonLabel} ${arrow}</button>`;
+  const page = drafts.page;
+  const [label,...suggestion] = flows.page.options[audience];
+  const values = page.copies[audience] || suggestion;
+  all('#audiences button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===audience)));
+  all('#audience-reason p').forEach((p,i)=>p.setAttribute('aria-hidden',String(i!==audience)));
+  previews.render(audiencePreview,'page',values,false,audience);
+  const action = page.stage==='edit' ? 'Resume editing' : page.stage==='done' ? 'Reopen for review' : 'Open in Gallery';
+  $('#draft-for').textContent=page.stage==='edit' ? 'Unsaved edits in Gallery' : 'Draft for '+label.toLowerCase();
+  $('#use-plan').innerHTML=action+' '+arrow;
 }
-$('#audiences').onclick = e => {
-  const button = e.target.closest('button');
+audiencePreview.addEventListener('click', e => {
+  const version=e.target.closest('[data-version]')?.dataset.version;
+  if (!version || drafts.page.stage==='edit') return;
+  $('#draft-for').textContent=version==='current' ? 'Current landing page' : 'Draft for '+flows.page.options[audience][0].toLowerCase();
+});
+audienceButtons.onclick = e => {
+  const button = e.target.closest('[data-audience]');
   if (!button) return;
   audience = Number(button.dataset.audience);
   setup();
-  all('#audiences button')[audience].focus({preventScroll:true});
-  announce(flows.page.plan[audience]);
+  announce(flows.page.plan[audience]+' '+audiencePreview.querySelector('h3').textContent);
 };
-$('#plan').onclick = e => {
-  if (!e.target.closest('button')) return;
-  if (drafts.page.stage !== 'edit') {
-    drafts.page.option = audience;
-    drafts.page.stage = 'review';
+$('#use-plan').onclick = () => {
+  const page = drafts.page;
+  if (page.stage==='edit') {
+    audience = page.option;
+    return openReview('page');
   }
+  page.option = audience;
+  page.stage = 'review';
   current = 'page';
+  setup();
   showGallery();
   $('#demo').scrollIntoView({block:'start'});
 };
@@ -246,7 +264,7 @@ $('#plan').onclick = e => {
 const collections = [
   { id: 'web', name: 'Web pages', entries: [
     { key: 'page', title: 'Product launch page', type: 'Web page', context: 'orbit.app/launch', action: 'Review page',
-      description: 'A landing page to turn launch traffic into trials.' },
+      description: 'Show visitors how Orbit fits the way they work.' },
     ['Changelog', 'New in Orbit', 'Click a project name to see its decision history, including who approved the latest draft and when.'],
     ['Pricing', 'Start with one project', 'Try every feature with your team for 14 days. Choose a workspace plan when you’re ready to add a second project.'],
     ['Customer stories', 'How Northwind kept six launches on track', 'Northwind gave each campaign a single brief, a reviewer, and a deadline. Now anyone can see what’s waiting on them.'],
@@ -255,7 +273,7 @@ const collections = [
   ] },
   { id: 'campaign', name: 'Campaigns', entries: [
     { key: 'post', title: 'LinkedIn launch post', type: 'Campaign', context: 'LinkedIn', action: 'Review post',
-      description: 'A launch tip for Orbit’s LinkedIn audience.' },
+      description: 'Give readers a launch tip and a link to try Orbit.' },
     ['Launch thank-you', 'Thank you for launching with us.', 'Every comment this week helped shape our next release. First up, a simpler way to invite a client.'],
     ['Project planning', 'One project. One owner.', 'Open the brief and see who’s moving it forward. Try Orbit with your next launch.'],
     ['Template spotlight', 'A head start on launch day', 'Our launch checklist starts with your release date and works back to the first draft.'],
@@ -265,7 +283,7 @@ const collections = [
     ['Launch checklist', 'Three checks before you ship', 'Open every link. Test the form. Confirm that a signup reaches the welcome sequence.'],
     ['Product update', 'Your decisions have a history', 'Open a project to see what changed between the first brief and the final approval.'],
     ['Founder note', 'Why we built Orbit', 'After one too many launches managed in chat threads, we gave the brief a permanent home.'],
-    ['Feedback request', 'What slowed your launch down?', 'Tell us which step took the longest. We’re using your answers to design the next template.'],
+    ['Feedback request', 'How did your first project go?', 'You just wrapped up your first project in Orbit. What took longer than you expected? Reply with one thing we could make easier next time.'],
     ['Workshop invitation', 'Plan a launch with us', 'Bring a release date. Leave with a draft calendar, owners, and review dates.']
   ] },
   { id: 'article', name: 'Articles', entries: [
@@ -276,14 +294,14 @@ const collections = [
   ] },
   { id: 'email', name: 'Emails', entries: [
     { key: 'email', title: 'Welcome email', type: 'Email', context: 'Trial onboarding', action: 'Review email',
-      description: 'A welcome email to help trial users get started.' },
+      description: 'Help new trial users create their first project.' },
     ['Launch announcement', 'Meet a calmer way to ship', 'Orbit brings your roadmap, documents, and delivery together. Start a free trial with your team today.'],
     ['First project', 'Give your project a name', 'Start with the release you’re working on this week. Just add its name and a date.'],
     ['Team invite', 'Sam invited you to Orbit', 'Your team’s launch brief is ready. Join the workspace to leave a comment.'],
     ['Weekly recap', 'Your week in Orbit', 'Your team completed five tasks and approved two drafts. The pricing update is ready for review.'],
     ['Trial ending', 'Three days left on your trial', 'Your workspace is set up. Pick a plan to keep your team working together after the trial.'],
     ['Release notes', 'See your approval history', 'Open any project and select History to see each change and who approved it.'],
-    ['Win-back', 'Pick up where you left off', 'Your launch brief is still here. Open the checklist and choose your next task.']
+    ['Win-back', 'Pick up where you left off', 'Hi Sam, you’ve already written the brief for your spring campaign. Pick up where you left off by inviting a teammate to review it.']
   ] },
   { id: 'research', name: 'Research', entries: [
     { title: 'The launch landscape', example: 'research' },
@@ -498,7 +516,13 @@ $('#items').onclick = e => {
   }
   const row = e.target.closest('[data-item]');
   if (!row) return;
-  const item = inventory[row.dataset.item];
+  openItem(inventory[row.dataset.item]);
+};
+all('[data-sample]').forEach(button => {
+  const item = inventory.find(entry => entry.title===button.dataset.sample);
+  button.onclick = () => openItem(item);
+});
+function openItem(item) {
   if (item.key) return openReview(item.key);
   if (item.example) return openExample(item.example);
   dialog.dataset.kind='excerpt';
@@ -549,14 +573,14 @@ function editorialAgenda() {
 
 const examples = {
   privacy: {
-    title: 'Your workspace, your choices',
+    title: 'What can Panorama access?',
     content: () => `<p class="example-meta">Orbit · Sample workspace</p>
       <h3>Project access</h3><p>Choose the folder that contains your website. Panorama reads the project to understand what your product does and how your site is built.</p>
       <h3>Connected services</h3><p>You decide which accounts to connect. Panorama uses your Claude plan and the services you authorize to carry out the work.</p>
       <h3>In this demo</h3><p>Orbit is fictional. This preview has no access to your files, accounts, or keys.</p>`
   },
   goal: {
-    title: 'Land the product launch',
+    title: 'Get 250 people to try Orbit',
     content: () => `<p class="example-meta">Orbit · Trial signups</p>
       <div class="goal-metric"><strong>161</strong> of 250 trials <span>64% complete</span></div><progress value="161" max="250" aria-label="Trial signups"></progress>
       <p>Orbit needs 89 more trials in three weeks. Last week, 38 people started a trial.</p>
@@ -624,8 +648,8 @@ dialog.onclick = e => {
 // Sample outputs from the six marketing skills featured on the site.
 const skills = [
   {
-    key:'analytics', name:'Audience analysis',
-    summary:'See who starts a trial and where new users drop off.',
+    key:'analytics', name:'Understand your audience',
+    summary:'Learn who your customers are, how they found you, and where they get stuck.',
     art:`<span class="sample-sheet audience-sheet">
       <b>Who started a trial?</b>
       <span class="sample-ribbon"><i></i><i></i><i></i></span>
@@ -637,20 +661,20 @@ const skills = [
     action:'Read the audience research', example:'research'
   },
   {
-    key:'conversion', name:'Landing page optimization',
-    summary:'Adapt the headline, supporting copy, and call to action to each audience.',
+    key:'conversion', name:'Improve your website',
+    summary:'Tailor a page to what visitors need, whether they’re comparing services or ready to book.',
     art:`<span class="sample-sheet copy-sheet"><span class="sample-browser">orbit.app/launch</span>
       <span class="sample-revision"><del>Make room for great work.</del><ins>One home for every launch.</ins></span>
       <span class="sample-button">Start a free trial ${arrow}</span>
     </span>`,
-    title:'Give the launch page a clearer promise',
-    finding:'“Make room for great work” could describe almost any tool. The proposed headline speaks to a job that marketing teams already do.',
+    title:'Show teams what they can do with Orbit',
+    finding:'“Make room for great work” could describe almost any tool. The draft names the work Orbit helps marketing teams do, from planning campaigns to reviewing creative.',
     next:'Compare the current page with the draft. Switch to agencies or solo founders to see how the copy and trial button change.',
     action:'Open the launch page', review:'page'
   },
   {
-    key:'seo', name:'Search optimization',
-    summary:'Check how pages appear in search and improve titles and descriptions.',
+    key:'seo', name:'Get found in search',
+    summary:'Match page titles and descriptions to the questions people search for.',
     art:`<span class="sample-sheet search-sheet">
       <span class="sample-query">${previews.icon('search')} product launch planner</span>
       <span class="sample-domain">${orbit} <span>orbit.app › launch</span></span>
@@ -662,8 +686,8 @@ const skills = [
     action:'View the landing page', review:'page'
   },
   {
-    key:'content', name:'Editorial planning',
-    summary:'Turn gaps in your content into article briefs and a publishing calendar.',
+    key:'content', name:'Plan your next articles',
+    summary:'Turn customer questions into article briefs and put them on a publishing calendar.',
     art:`<span class="sample-sheet content-sheet"><b>Orbit Journal</b><span class="sheet-week">This week</span>
       ${journalSlots.map(([day,index])=>`<span class="sample-article"><span>${day}</span><b>${journal[index][0]}</b></span>`).join('')}
     </span>`,
@@ -673,22 +697,22 @@ const skills = [
     action:'Open the editorial calendar', example:'editorial'
   },
   {
-    key:'creative', name:'Ad creative',
-    summary:'Turn a campaign brief into headlines, visual concepts, and copy for each channel.',
+    key:'creative', name:'Try different ad ideas',
+    summary:'Compare headlines and visuals for the same campaign before you spend money on ads.',
     art:`<span class="sample-poster-set"><span class="sample-poster back"><b>One brief.<br>One team.</b></span><span class="sample-poster front">${orbit}<b>Ready for<br>takeoff?</b><span>Plan your launch →</span></span></span>`,
-    title:'One campaign, two creative directions',
-    finding:'One concept uses a paper plane to introduce launch planning. The other shows a checklist with owners and deadlines for teams that want to see how Orbit works.',
-    next:'Try the checklist in a LinkedIn post. Change its angle to see how the graphic and caption work together.',
+    title:'Two ways to introduce Orbit',
+    finding:'One ad invites a team to plan its next launch. The other focuses on keeping everyone on the same brief.',
+    next:'Open the LinkedIn draft to compare a practical tip, a product announcement, and a founder story.',
     action:'Open the LinkedIn post', review:'post'
   },
   {
-    key:'tracking', name:'Tracking checks',
-    summary:'Check that the actions you care about actually reach your analytics.',
+    key:'tracking', name:'Check your analytics',
+    summary:'Check that your analytics counts the actions you care about, from inquiries to purchases.',
     art:`<span class="sample-sheet track-sheet"><b>Trial signup events</b>
       ${[['page_view','Received'],['trial_started','Received'],['project_created','Check setup']].map(([event,status],i)=>`<span class="sample-event"><code>${event}</code><span>${i===2?'<i aria-hidden="true">!</i>':check}${status}</span></span>`).join('')}</span>`,
-    title:'Check the first project event',
-    finding:'In this sample check, the launch page records visits and trials. The new onboarding flow still needs a test to confirm that creating a project records the right event.',
-    next:'Create a test project from the welcome email. In a connected workspace, check that PostHog records one project_created event for the right trial.',
+    title:'Can Orbit tell when someone creates a project?',
+    finding:'Orbit can count visits and trial signups. It still needs to verify that the first project shows up in analytics.',
+    next:'Start a test project from the welcome email. In a connected workspace, look for a single project_created event tied to that trial.',
     action:'Explore the welcome email', review:'email'
   }
 ];

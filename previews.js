@@ -40,8 +40,8 @@ const previews = (() => {
   }
   function webpage(el,s) {
     const v=s.before ? originalPage : s.values;
-    const option=s.before ? 0 : drafts.page.option;
-    const compare = !s.linked && el.id!=='stage' && drafts.page.stage==='review';
+    const option=s.before ? 0 : (s.audience ?? drafts.page.option);
+    const compare = !s.linked && el.id!=='stage' && (s.audience!=null || drafts.page.stage==='review');
     const back = s.linked ? tool('return','Back to LinkedIn post','back') : '<i class="pv-lights"></i>';
     return `<div class="pv-site">
       <div class="pv-chrome">${compare?`<div class="compare" role="group" aria-label="Compare page versions">
@@ -124,7 +124,7 @@ const previews = (() => {
     el.innerHTML=({page:webpage,email:mail,post:linkedin})[el.dataset.flow](el,s);
     if(el.id==='large-preview') $('#viewer-title').textContent=flows[el.dataset.flow].name;
   }
-  function render(el,key,values,before) {
+  function render(el,key,values,before,audience) {
     // Patch visible copy during typing so browser, feed, and inbox scroll positions survive.
     const last=scope(el);
     if(el.id==='canvas' && last?.key===key && values===drafts[key].pending && !last.linked && !last.before) {
@@ -142,7 +142,7 @@ const previews = (() => {
         return;
       }
     }
-    roots.set(el,{key,values,before,linked:false});
+    roots.set(el,{key,values,before,audience,linked:false});
     draw(el);
   }
   function moveFocus(el, selector) {
@@ -232,7 +232,7 @@ const previews = (() => {
       setupProject(el,['project','invite','template'][drafts.email.option]);
     } else if(a==='app') project(el);
     else if(a==='template') setupProject(el,'template',Number(button.dataset.i));
-    else if(a==='trial'||a==='team') setupProject(el,'trial',a==='team'||s.before?0:drafts.page.option);
+    else if(a==='trial'||a==='team') setupProject(el,'trial',a==='team'||s.before?0:(s.audience ?? drafts.page.option));
     else if(a==='task') {
       const idx=Number(button.dataset.i);
       reader.done[idx]=!reader.done[idx];
@@ -261,7 +261,7 @@ const previews = (() => {
   }
   function copyFor(el,key) { return el.id==='stage'?saved(key):drafts[key].pending||saved(key); }
   function connect() {
-    for(const el of [$('#canvas'),$('#stage'),$('#large-preview')]) {
+    for(const el of [$('#canvas'),$('#stage'),$('#large-preview'),$('#audience-preview')]) {
       el.addEventListener('click', e=>{
         const button=e.target.closest('button[data-pv]');
         if(button) act(el,button);

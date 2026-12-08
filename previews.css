@@ -1,6 +1,6 @@
 /* All three previews use a fixed outer frame and a scrollable recipient view. */
-:is(#canvas,#stage,#large-preview) { --forest:#173c2e; --muted:#676c70; --fine:#e6e6e3; }
-:is(#canvas,#stage,#large-preview) > div { scrollbar-width:thin; scrollbar-color:#30281b32 transparent; }
+:is(#canvas,#stage,#large-preview,#audience-preview) { --forest:#173c2e; --muted:#676c70; --fine:#e6e6e3; }
+:is(#canvas,#stage,#large-preview,#audience-preview) > div { scrollbar-width:thin; scrollbar-color:#30281b32 transparent; }
 #canvas { padding:20px; }
 #canvas > div { height:100%; }
 #canvas .pv-site { height:100%; }
@@ -10,7 +10,7 @@
 #stage:is(:has(.pv-subview),:has(.li-thread:not([hidden]))) { cursor:auto; }
 #stage:hover { outline:1px solid #1d362243; }
 #stage:has(button:hover) { outline:0; }
-:is(#canvas,#stage,#large-preview) button:focus-visible { outline-offset:-2px; }
+:is(#canvas,#stage,#large-preview,#audience-preview) button:focus-visible { outline-offset:-2px; }
 .pv-icon, .pv-avatar svg, .pv-tool svg { width:1.18em; height:1.18em; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; fill:none; flex:none; vertical-align:middle; }
 .pv-tool { font-size:14px; border-radius:50%; width:2em; height:2em; display:inline-grid; place-items:center; color:#616466; flex:none; }
 .pv-tool:hover,.li-actions button:hover,.li-follow:hover { background:#1520110b; color:#172d22; }
@@ -31,7 +31,7 @@
 #viewer:has(.pv-social),#viewer:has(.pv-mail) { width:min(770px,96vw); }
 
 /* Embedded site. The browser controls stay above the page, including when scrolled. */
-:is(#canvas,#stage,#large-preview) .pv-site { height:100%; display:grid; grid-template-rows:auto minmax(0,1fr); overflow:hidden; background:#fffefa; container-type:inline-size; }
+:is(#canvas,#stage,#large-preview,#audience-preview) .pv-site { height:100%; display:grid; grid-template-rows:auto minmax(0,1fr); overflow:hidden; background:#fffefa; container-type:inline-size; }
 .pv-chrome { display:flex; align-items:center; justify-content:space-between; height:36px; padding:0 6px 0 10px; color:#6d6a66; background:#f8f7f5; border-bottom:1px solid #221d100a; position:relative; }
 .pv-chrome .pv-url { position:absolute; display:flex; align-items:center; justify-content:center; gap:5px; left:50%; transform:translateX(-50%); width:44%; height:22px; border:1px solid #00000006; background:white; border-radius:20px; font-size:10.5px; color:#61625e; }
 .pv-chrome .pv-icon { width:1.05em; height:1.05em; }
