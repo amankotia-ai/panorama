@@ -22,7 +22,7 @@ body:before {
 .intro h1,.sec-intro h2,.closing h2 {
   font-weight:400; letter-spacing:-.048em; line-height:1.06; text-wrap:balance;
 }
-.intro h1 { margin:0; font-size:clamp(38px,4.25vw,57px); }
+.intro h1 { margin:0; font-size:clamp(42px,4.7vw,63px); }
 .intro h1 em { display:block; }
 .intro em,.sec-intro em,.closing em {
   font-family:"Instrument Serif",Georgia,serif; font-weight:400; letter-spacing:-.03em; font-size:1.07em;
@@ -97,7 +97,7 @@ section.block { padding-top:124px; }
   .site-head .wrap { height:60px; }
   .site-head .demo-link { font-size:13px; height:36px; padding-inline:12px; }
   .intro { padding-top:20px; }
-  .intro h1 { font-size:clamp(27px,8.1vw,48px); }
+  .intro h1 { font-size:clamp(28px,8.85vw,52px); }
   .intro p { font-size:15px; max-width:390px; }
   .view-switch { margin-bottom:15px; }
   .view-switch button { height:35px; padding-inline:10px; gap:5px; font-size:13px; }
@@ -113,7 +113,7 @@ section.block { padding-top:124px; }
 @media(min-width:821px) and (max-height:800px) {
   .site-head .wrap { height:66px; }
   .intro { padding-top:20px; }
-  .intro h1 { font-size:min(4.35vw,52px); }
+  .intro h1 { font-size:clamp(40px,4.8vw,57px); }
   .intro p { margin-top:12px; font-size:17px; }
   #demo { margin-top:24px; }
   .view-switch { margin-bottom:16px; }
