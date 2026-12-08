@@ -587,10 +587,6 @@ $('#items').onclick = e => {
   if (!row) return;
   openItem(inventory[row.dataset.item]);
 };
-all('[data-sample]').forEach(button => {
-  const item = inventory.find(entry => entry.title===button.dataset.sample);
-  button.onclick = () => openItem(item);
-});
 function openItem(item) {
   if (item.key) return openReview(item.key);
   if (item.example) return openExample(item.example);

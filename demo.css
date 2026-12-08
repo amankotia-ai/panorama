@@ -40,21 +40,6 @@ body::before {
   font-family:"Instrument Serif",Georgia,serif; font-weight:400; letter-spacing:-.03em; font-size:1.07em;
 }
 .intro p { max-width:700px; margin:16px auto 0; color:#514f4c; font-size:18px; line-height:1.5; text-wrap:balance; }
-.closing .closing-examples { display:flex; align-items:center; justify-content:center; gap:10px; max-width:none; margin-top:26px; }
-.closing p button {
-  display:flex; align-items:center; gap:9px; padding:0 16px; min-height:44px; border-radius:12px;
-  font-size:15px; font-weight:500; color:var(--text); background:#ffffffb0; box-shadow:var(--shadow-thumb);
-}
-.closing p button svg { color:var(--wine); }
-.closing p button:is(:hover,:focus-visible) { background:white; box-shadow:var(--shadow-raised); }
-.closing p button:active { background:#eae6e1; }
-.closing-actions { margin-top:30px; }
-@media(max-width:720px) {
-  .closing .closing-examples { flex-direction:column; gap:0; width:min(100%,340px); background:#ffffffb0; border-radius:16px; box-shadow:var(--shadow-thumb); }
-  .closing p button { width:100%; padding:0 16px; min-height:52px; gap:12px; background:none; box-shadow:none; }
-  .closing p button:after { content:""; margin-left:auto; width:6px; height:6px; border:solid #938f88; border-width:0 1.5px 1.5px 0; transform:rotate(-45deg); }
-  .closing p button+button { border-top:1px solid var(--border); border-top-left-radius:0; border-top-right-radius:0; }
-}
 #demo { --page:1200px; scroll-margin-top:16px; margin-top:36px; }
 /* A raised tab with reverse curves at the two joins. Cover the window's
    outline at the seam without placing a shadow over the toolbar. */
