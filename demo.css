@@ -8,11 +8,22 @@
   --shadow-window:0 0 0 1px #41321b14, 0 3px 6px -2px #41321b09, 0 10px 16px -10px #41321b1f, 0 32px 55px -24px #58472c33;
 }
 body { background:white; letter-spacing:-.012em; }
-body:before {
-  content:""; position:absolute; z-index:-1; width:100%; height:clamp(825px, 115svh, 1090px);
+body::before, .closing::before, .site-foot {
   background-color:var(--bg);
   background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' width='180' height='180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' opacity='.075' filter='url(%23n)' d='M0 0h180v180H0z'/%3E%3C/svg%3E");
+}
+body::before, .closing::before {
+  content:""; position:absolute; z-index:-1; pointer-events:none; inset-inline:0;
+}
+body::before {
+  height:clamp(825px, 115svh, 1090px);
   mask-image:linear-gradient(black 80%,transparent);
+}
+/* Fade the paper through the space above the closing invitation. */
+.closing { position:relative; isolation:isolate; }
+.closing::before {
+  top:calc(-1 * var(--section-gap)); bottom:0; background-position:left bottom;
+  mask-image:linear-gradient(transparent,black calc(var(--section-gap) + 64px));
 }
 .site-head .wrap { height:82px; }
 .site-head .logo img { height:37px; }
