@@ -205,7 +205,7 @@
 
   /* ---------- sections ---------- */
 
-  section.block { padding: 128px 0 0; scroll-margin-top: 60px; }
+  section.block { margin-top: var(--section-gap); scroll-margin-top: 56px; }
   .sec-intro h2 {
     margin: 0;
     font-size: clamp(30px, 3.8vw, 40px);
@@ -217,7 +217,7 @@
   .sec-intro p { margin: 14px 0 0; line-height: 1.5; color: var(--text-2); }
 
   /* Closing invitation */
-  .closing { margin-top: 116px; background: var(--bg); text-align: center; }
+  .closing { margin-top: var(--section-gap); background: var(--bg); text-align: center; }
   .closing .wrap { padding-block: 92px; }
   .closing h2 { margin:0 auto; font-size: clamp(42px, 5vw, 64px); }
   .closing p { margin: 16px auto 0; max-width: 460px; text-wrap: balance; font-size: 17px; color: var(--text-2); }
@@ -228,8 +228,7 @@
   .foot-row .grow { flex: 1; }
 
   @media (max-width: 600px) {
-    section.block { padding-top: 96px; }
-    .closing { margin-top: 96px; }
+    section.block { scroll-margin-top: 32px; }
     .closing .wrap { padding-top: 64px; padding-bottom: 64px; }
     .foot-row { flex-wrap: wrap; }
   }
@@ -424,19 +423,38 @@
       <div id="skill-grid"></div>
     </div>
   </section>
-  <section class="block" id="how">
-    <div class="wrap">
+  <section class="block" id="how" aria-labelledby="how-title">
+    <div class="wrap how-layout">
       <div class="sec-intro">
-        <h2>See how your data <em>shapes the work.</em></h2>
-        <p>Pick an audience to see how Panorama rewrites Orbit’s landing page.</p>
+        <h2 id="how-title">From insight <em>to first draft.</em></h2>
+        <p>See how Panorama uses signup data to write a landing page for a specific audience.</p>
       </div>
-      <div class="setup">
-        <div class="audience-data">
-          <h3>Orbit’s last 100 trial signups</h3>
-          <div id="audiences" role="group" aria-label="Choose an audience for the landing page"></div>
-          <div id="audience-reason"></div>
+
+      <div class="setup" role="region" aria-label="Panorama landing page review">
+        <div class="review-bar">
+          <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+          <strong>Orbit</strong><span aria-hidden="true">/</span>Launch page
+          <button id="restart-plan" class="icon-action" aria-label="Reset audience and preview" title="Reset audience and preview">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 9a6.5 6.5 0 1 1 1.7 5.4M3.5 4v5h5"/></svg>
+          </button>
+        </div>
+        <div class="page-skeleton" aria-hidden="true">
+          <div class="ghost-nav"><i></i><i></i><i></i><i></i></div>
+          <div class="ghost-copy"><i></i><i></i><i></i><i></i></div>
+          <div class="ghost-banner"></div>
+          <div class="ghost-columns"><i></i><i></i><i></i></div>
         </div>
         <div id="plan">
+          <div class="agent">
+            <svg viewBox="5 40 230 160" width="22" height="16" aria-hidden="true"><path d="M43.5 62S65 75 120 75 220 55 220 55L197 173S175 165 120 165 20 185 20 185Z" fill="#803A40" stroke="#803A40" stroke-width="20" stroke-linejoin="round"/></svg>
+            Panorama <span>Ready for review</span>
+          </div>
+          <div class="audience-data">
+            <h3>Who should we write for?</h3>
+            <p>Orbit’s last 100 trial signups</p>
+            <div id="audiences" role="group" aria-label="Choose an audience for the landing page"></div>
+            <div id="audience-reason"></div>
+          </div>
           <div id="audience-preview" role="region" aria-label="Compare Orbit’s current landing page and draft"></div>
           <div class="plan-footer">
             <span id="draft-for"></span>
@@ -444,6 +462,25 @@
           </div>
         </div>
       </div>
+
+      <ol class="how-steps" aria-label="How Panorama creates a draft">
+        <li>
+          <h3><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="10" width="4" height="8" rx="1.3"/><rect x="8" y="2" width="4" height="16" rx="1.3"/><rect x="14" y="6" width="4" height="12" rx="1.3"/></svg>Start with your data</h3>
+          <p>Marketing teams started 62 of Orbit’s last 100 trials.</p>
+        </li>
+        <li>
+          <h3><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="7.5" cy="6" r="3.6"/><path d="M1 16c0-3.3 3.2-5 6.5-5s6.5 1.7 6.5 5c0 1-1 1.5-2 1.5H3c-1.3 0-2-.6-2-1.5Zm12-6.5a3.1 3.1 0 1 0-.7-6.1 5.2 5.2 0 0 1-.6 6.1zm.3 1.6c3.1 0 5.3 1.8 5.3 4.3 0 1.2-.8 1.7-3.6 1.7.7-2.5-.4-4.6-2.7-6z"/></svg>Choose an audience</h3>
+          <p>Try agencies or solo founders to see how the message changes.</p>
+        </li>
+        <li>
+          <h3><svg viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M4 2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm6.8 1.9v12.2H16V3.9Z"/></svg>Compare versions</h3>
+          <p>Switch between Current and Draft to compare the headline and copy.</p>
+        </li>
+        <li>
+          <h3><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="m6 10 2.7 2.7L14 7.4" fill="none" stroke="white" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>Review in the Gallery</h3>
+          <p>Edit the draft and approve it when you’re ready to publish.</p>
+        </li>
+      </ol>
     </div>
   </section>
 

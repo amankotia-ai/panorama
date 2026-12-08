@@ -43,11 +43,16 @@ const previews = (() => {
     const option=s.before ? 0 : (s.audience ?? drafts.page.option);
     const compare = !s.linked && el.id!=='stage' && (s.audience!=null || drafts.page.stage==='review');
     const back = s.linked ? tool('return','Back to LinkedIn post','back') : '<i class="pv-lights"></i>';
-    return `<div class="pv-site">
-      <div class="pv-chrome">${compare?`<div class="compare" role="group" aria-label="Compare page versions">
+    const toolbar = `<div class="pv-chrome">${compare?`<div class="compare" role="group" aria-label="Compare page versions">
         <button aria-pressed="${s.before}" data-version="current" data-pv="version">Current</button>
         <button aria-pressed="${!s.before}" data-version="draft" data-pv="version">Draft</button></div>`:back}
-        ${url('orbit.app/launch')}${expandButton(el)}</div>
+        ${el.id==='audience-preview'?'':url('orbit.app/launch')}${expandButton(el)}</div>`;
+    // Show an excerpt in the walkthrough. Expanding it opens the full interactive site.
+    if (el.id==='audience-preview') return `${toolbar}
+      <div class="page-copy" tabindex="0" aria-label="Landing page copy">
+        <h3>${headline(v)}</h3><p>${clean(v[1])}</p>
+      </div>`;
+    return `<div class="pv-site">${toolbar}
       <div class="site-scroll" tabindex="0" aria-label="Orbit website">
         <div class="page-art ${s.before?'before-art':'launch-art'}">
           <div class="orbit-nav">${orbit}<button data-pv="product">Product</button><button data-pv="templates">Templates</button><button data-pv="pricing">Pricing</button><button data-pv="app">Open app ↗</button></div>

@@ -18,9 +18,9 @@ const flows = {
       ['Solo founders', 'Your launch, minus the chaos.', 'Keep every idea, task, and deadline in one workspace built for a team of one.', 'Plan my launch']
     ],
     plan: [
-      'The original page promised “great work.” The draft shows teams how to plan a campaign and review creative together.',
-      'Agencies need client sign-off. The draft shows how to collect feedback and invites visitors to try Orbit with a client.',
-      'Solo founders handle every deadline themselves. The draft shows how to keep track of a launch on their own.'
+      'Lead with a shared workspace where the whole team can plan a launch.',
+      'Show agencies how to collect client feedback and get sign-off in one place.',
+      'Show solo founders how to keep track of every launch task on their own.'
     ],
     destination: 'orbit.app/launch', confirm: 'Approve this page?', action: 'Approve page', done: 'Page approved',
     scope: 'This replaces the launch page in the demo. The rest of Orbit’s site stays the same.',
@@ -235,6 +235,7 @@ function setup() {
   all('#audience-reason p').forEach((p,i)=>p.setAttribute('aria-hidden',String(i!==audience)));
   previews.render(audiencePreview,'page',values,false,audience);
   const action = page.stage==='edit' ? 'Resume editing' : page.stage==='done' ? 'Reopen for review' : 'Open in Gallery';
+  $('#plan .agent span').textContent = page.stage==='edit' ? 'Editing in Gallery' : page.stage==='done' && page.option===audience ? 'Approved' : 'Ready for review';
   $('#draft-for').textContent=page.stage==='edit' ? 'Unsaved edits in Gallery' : 'Draft for '+label.toLowerCase();
   $('#use-plan').innerHTML=action+' '+arrow;
 }
@@ -243,6 +244,11 @@ audiencePreview.addEventListener('click', e => {
   if (!version || drafts.page.stage==='edit') return;
   $('#draft-for').textContent=version==='current' ? 'Current landing page' : 'Draft for '+flows.page.options[audience][0].toLowerCase();
 });
+$('#restart-plan').onclick = () => {
+  audience = 0;
+  setup();
+  announce('Showing the draft for marketing teams.');
+};
 audienceButtons.onclick = e => {
   const button = e.target.closest('[data-audience]');
   if (!button) return;
