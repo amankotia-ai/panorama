@@ -23,32 +23,43 @@ const openSkill = (() => {
     ['Win-back', 'Day 14', 'Your launch plan is waiting', 'Your draft is right where you left it. Pick one task to finish today and get your launch moving again.', 'Resume planning']
   ];
   const channels = ['Google Ads','Meta Ads','Organic'];
-  const colors = ['#537cac','#d99154','#478368'];
+  const colors = ['#5b64a8','#e08a4e','#4b8a68'];
+  // Trend lines ease between points with flat tangents, over a fill that fades out.
+  const smooth = pts => pts.map(([x,y],n) => {
+    if (!n) return `M${x} ${y}`;
+    const [px,py] = pts[n-1], mx = (px+x)/2;
+    return `C${mx} ${py} ${mx} ${y} ${x} ${y}`;
+  }).join(' ');
   const spark = (i) => {
-    const line = i ? 'M0 37L12 32 23 34 36 25 48 27 58 22 68 23 83 12 95 15 110 7 120 4' : 'M0 36L12 31 23 32 36 26 48 29 58 24 68 27 83 19 95 22 110 18 120 17';
-    return `<svg class="trial-line" viewBox="0 0 120 44" aria-hidden="true"><path d="${line}V44H0Z" fill="currentColor" opacity=".1"/><path d="${line}" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="120" cy="${i?4:17}" r="3" fill="currentColor"/></svg>`;
+    const xs = [0,12,23,36,48,58,68,83,95,110,120];
+    const ys = i ? [37,32,34,25,27,22,23,12,15,7,4] : [36,31,32,26,29,24,27,19,22,18,17];
+    const line = smooth(xs.map((x,n)=>[x,ys[n]]));
+    return `<svg class="trial-line" viewBox="0 0 120 44" aria-hidden="true"><defs><linearGradient id="trial-fill-${i}" x2="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".24"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs><path d="${line} V44H0Z" fill="url(#trial-fill-${i})"/><path d="${line}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="120" cy="${ys[10]}" r="3.2" fill="#fff" stroke="currentColor" stroke-width="1.8"/></svg>`;
   };
-  const creative = i => `<span class="ad-print print-${i}">${orbit}<b>${ads[i][0]}</b>${i===1?'':`<svg viewBox="0 0 100 65" aria-hidden="true">${i===0
-    ? Array.from({length:6},(_,n)=>`<ellipse cx="${26+n*9}" cy="34" rx="24" ry="29" transform="rotate(35 ${26+n*9} 34)" stroke="currentColor" fill="none" stroke-width="1.5"/>`).join('')
-    : '<path fill="currentColor" d="M0 62 40 2H60L20 62Zm27 0L67 2H87L47 62Zm27 0L94 2h6v21L74 62Z"/>'}</svg>`}</span>`;
+  // Each creative is a small travel poster: a painting over a title block in the campaign's colours.
+  const creative = i => `<span class="ad-print print-${i}"><span class="ad-art"></span><span class="ad-copy"><b>${ads[i][0].replace(/\?$/,'<i>?</i>')}</b>${orbit}</span></span>`;
+  const best = Math.min(...ads.map(ad=>ad[1]));
   const adSet = (active = null) => ads.map((ad,i)=>{
-    const content = `${creative(i)}<span class="price-tag">${money(ad[1])} CPA</span>`;
-    return active===null ? `<span>${content}</span>` : `<button data-choice="${i}" aria-pressed="${i===active}">${content}</button>`;
+    const top = active===null && ad[1]===best;
+    const content = `${creative(i)}<span class="price-tag">${top?check:''}${money(ad[1])} CPA</span>`;
+    return active===null ? `<span${top?' class="ad-best"':''}>${content}</span>` : `<button data-choice="${i}" aria-pressed="${i===active}">${content}</button>`;
   }).join('');
   const skills = [
     {
       key:'personalization', name:'Visitor personalization',
       summary:'Tailor your headline and offer to where visitors came from and whether they’ve been here before.',
       art:`<span class="mini-source">${sources.map((s,i)=>`<span>${sourceIcons[i]}${s}</span>`).join('')}</span>
-        <span class="mini-site">${orbit}<b>Plan your<br>next launch.</b><span>Start a free trial ${arrow}</span></span>
-        <svg class="mini-cursor" viewBox="0 0 24 26"><path d="M2 2 22 12 13 14 9 24Z" fill="#234c38" stroke="white" stroke-width="2" stroke-linejoin="round"/></svg>`
+        <span class="mini-site"><span class="mini-bar"><i></i><i></i><i></i><span>orbit.app</span></span>
+          <span class="mini-hero">${orbit}<b>Plan your<br>next launch.</b><span class="mini-cta">Start a free trial ${arrow}</span></span></span>
+        <svg class="mini-cursor" viewBox="0 0 24 26"><path d="M5 2.5v18l4.4-4.2 3 6.8 2.9-1.3-3-6.7h6.2Z" fill="#17181c" stroke="white" stroke-width="1.6" stroke-linejoin="round"/></svg>`
     },
     {
       key:'aeo', name:'AI search visibility (AEO)',
       summary:'Compare your brand with competitors in ChatGPT, Gemini, and Perplexity answers.',
       art:`<span class="mini-prompt">Which tools help plan a launch?</span>
-        <span class="mini-answer"><b>${sparkle} AI answer</b><span>Try <mark>Orbit</mark> for shared launch plans or Linear for engineering tasks.</span>
-        <span class="mini-cites">${orbit}<span>Linear</span><span>+2 sources</span></span></span>`
+        <span class="mini-answer"><span class="mini-answer-head"><span class="mini-spark">${sparkle}</span><b>AI answer</b><span class="mini-rank">${check} Mentioned first</span></span>
+          <span class="mini-answer-text">Try <mark>Orbit</mark> for shared launch plans or Linear for engineering tasks.</span>
+          <span class="mini-cites">${orbit}<span>Linear</span><span>+2 sources</span></span></span>`
     },
     {
       key:'ads', name:'Paid ads optimization',
@@ -58,14 +69,14 @@ const openSkill = (() => {
     {
       key:'conversion', name:'Conversion optimization',
       summary:'Find where visitors drop off and test which changes turn more visits into signups.',
-      art:`<span class="mini-tests">${['3.2','4.8'].map((n,i)=>`<span><span><b>${i?'B':'A'}</b>${i?`<em>${check} Winner</em>`:'Original'}</span><strong>${n}%</strong>Signup rate${spark(i)}</span>`).join('')}</span>`
+      art:`<span class="mini-tests">${['3.2','4.8'].map((n,i)=>`<span><span class="mini-head"><b>${i?'B':'A'}</b>${i?`<em>${check} Winner</em>`:'<small>Original</small>'}</span><strong>${n}%</strong><span class="mini-metric">Signup rate${i?'<span class="mini-lift">+50%</span>':''}</span>${spark(i)}</span>`).join('')}</span>`
     },
     {
       key:'attribution', name:'Marketing attribution',
       summary:'Trace revenue back to the channels and campaigns that brought in paying customers.',
-      art:`<span class="mini-flow"><span>${channels.map((c,i)=>`<b><i style="background:${colors[i]}"></i>${c}</b>`).join('')}</span>
-        <svg viewBox="0 0 100 120" preserveAspectRatio="none">${[0,1,2].map((i)=>`<path d="M0 ${16+i*44} C45 ${16+i*44} 52 ${[45,62,77][i]} 100 ${[45,62,77][i]}" stroke="${colors[i]}" opacity=".57" stroke-width="${[22,11,18][i]}" fill="none"/>`).join('')}</svg>
-        <span><small>Revenue</small><strong>$12,600</strong><small>42 customers</small></span></span>`
+      art:`<span class="mini-flow"><span class="mini-channels">${channels.map((c,i)=>`<b><i style="--c:${colors[i]}"></i>${c}</b>`).join('')}</span>
+        <svg viewBox="0 0 100 120" preserveAspectRatio="none"><defs>${colors.map((c,i)=>`<linearGradient id="flow-${i}"><stop offset="0" stop-color="${c}" stop-opacity=".78"/><stop offset="1" stop-color="${c}" stop-opacity=".3"/></linearGradient>`).join('')}</defs>${[0,1,2].map((i)=>`<path d="M0 ${16+i*44} C45 ${16+i*44} 52 ${[45,62,77][i]} 100 ${[45,62,77][i]}" stroke="url(#flow-${i})" stroke-width="${[22,11,18][i]}" fill="none"/>`).join('')}</svg>
+        <span class="mini-revenue"><small>Revenue</small><strong>$12,600</strong><small>42 customers</small></span></span>`
     },
     {
       key:'retention', name:'Customer retention',

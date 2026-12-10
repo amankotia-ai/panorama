@@ -356,22 +356,8 @@ $('#categories').innerHTML = collections.map(group => `
 fitArt($('#categories'));
 $('#inventory').textContent = `${inventory.length} pieces across ${collections.length} collections`;
 
-// The mobile navigation overlays the page so opening it keeps the demo in place.
-const navToggle = $('.nav-toggle');
 const compact = matchMedia('(max-width:820px)');
 const reducedMotion = matchMedia('(prefers-reduced-motion:reduce)');
-function setNavigation(open) {
-  navToggle.setAttribute('aria-expanded', open);
-  navToggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
-}
-navToggle.onclick = () => setNavigation(navToggle.ariaExpanded !== 'true');
-document.addEventListener('click', e => {
-  if (!navToggle.contains(e.target) && navToggle.ariaExpanded === 'true') setNavigation(false);
-});
-document.addEventListener('focusin', e => {
-  if (navToggle.ariaExpanded === 'true' && !e.target.closest('.site-nav,.nav-toggle')) setNavigation(false);
-});
-compact.addEventListener('change', () => setNavigation(false));
 
 // Jump within the fixed workspace on narrow screens, without scrolling the page.
 const gallery = $('#gallery');
@@ -560,11 +546,6 @@ document.addEventListener('keydown', event => {
     event.preventDefault();
     search.focus();
     search.select();
-    return;
-  }
-  if (event.key === 'Escape' && navToggle.ariaExpanded === 'true') {
-    setNavigation(false);
-    navToggle.focus({preventScroll:true});
     return;
   }
   if (event.key === 'Escape' && !$('#library').hidden) {
