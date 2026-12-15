@@ -66,12 +66,12 @@
 .mini-bar i { width:.42em; height:.42em; border-radius:50%; background:#dcd8d1; }
 .mini-bar span { margin:0 auto; translate:-.55em 0; padding:.12em 1.7em; border-radius:2em; background:#fff; box-shadow:0 0 0 1px #0000000c; font-size:.66em; color:#8b877f; }
 .mini-hero {
-  display:flex; flex-direction:column; align-items:flex-start; padding:.85em 1.15em 1em; color:#fffaf0;
-  background:linear-gradient(90deg,#0b1a10cc,#0b1a1070 52%,#0b1a1000 80%),#29452b var(--coast) center 62% / cover;
+  display:flex; flex-direction:column; align-items:flex-start; padding:.85em 1.15em 1em; color:var(--orbit-ink);
+  background:var(--orbit-paper) var(--joint) right center / 46% 100% no-repeat;
 }
 .mini-hero .orbit { font-size:.78em; font-weight:600; }
-.mini-hero>b { font:500 1.62em/1.02 Newsreader,Georgia,serif; letter-spacing:-.02em; margin:.4em 0 .6em; }
-.mini-cta { display:flex; align-items:center; gap:.45em; padding:.5em .9em; border-radius:2em; background:#fffaf0; color:#132e39; font-size:.72em; font-weight:600; }
+.mini-hero>b { font:550 1.53em/1.04 var(--font); letter-spacing:-.02em; margin:.4em 0 .6em; }
+.mini-cta { display:flex; align-items:center; gap:.45em; padding:.5em .9em; border-radius:.4em; background:var(--orbit); color:white; font-size:.72em; font-weight:600; }
 .mini-cta svg { width:1em; height:1em; }
 .mini-cursor { position:absolute; width:1.5em; top:2.1em; left:31%; filter:drop-shadow(0 1px 1px #0000004d) drop-shadow(0 4px 5px #00000024); }
 
@@ -92,22 +92,20 @@
 .lab-answer b svg { color:var(--brand); font-size:1.15em; }
 .mini-cites { display:flex; align-items:center; gap:.4em; padding-top:.68em; border-top:1px solid #0000000d; font-size:.84em; color:#6c707a; }
 .mini-cites>span:not(:last-child) { padding:.28em .68em; border-radius:2em; background:#f3f3f6; }
-.mini-cites .orbit { color:#1f4d36; background:#e6f0e9; font-weight:600; }
+.mini-cites .orbit { color:var(--orbit); background:#edf0ff; font-weight:600; }
 
-/* Paid ads: three creatives in one campaign, each a small travel poster, with its cost per signup.
+/* Paid ads: three creatives in one campaign, with its cost per signup.
    Sizes inside a creative follow its own width, so it reads the same in the card and the dialog. */
 .ad-deck { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:2%; font-size:.96em; }
 .ad-deck>span,.ad-deck>button { display:block; padding:.35em; text-align:left; background:white; border-radius:.94em; }
 .ad-print { container-type:inline-size; display:flex; flex-direction:column; position:relative; aspect-ratio:.72; overflow:hidden; border-radius:.62em; background:var(--ad-band); color:var(--ad-ink); }
 .ad-art { flex:1; background:var(--ad-art) center / cover; }
 .ad-copy { display:flex; flex-direction:column; justify-content:space-between; height:43%; flex:none; padding:8.5cqw 9cqw 8cqw; }
-.ad-copy>b { font:500 13.2cqw/1 Newsreader,Georgia,serif; letter-spacing:-.022em; max-width:5.5em; text-wrap:balance; }
-/* Newsreader leaves a gap between a closing letter and the question mark. */
-.ad-copy i { font-style:normal; margin-left:-.08em; }
+.ad-copy>b { font:550 12cqw/1.02 var(--font); letter-spacing:-.022em; max-width:5.5em; text-wrap:balance; }
 .ad-print .ad-copy .orbit { font-size:8.4cqw; font-weight:600; gap:.3em; opacity:.88; }
-.print-0 { --ad-art:var(--cablecar); --ad-band:#173d30; --ad-ink:#f6ecd8; }
-.print-1 { --ad-art:url(assets/ad-flight.webp); --ad-band:#f7eedb; --ad-ink:#16352a; }
-.print-2 { --ad-art:var(--lighthouse); --ad-band:#1c2d47; --ad-ink:#fbe6cf; }
+.print-0 { --ad-art:var(--ascent); --ad-band:var(--orbit); --ad-ink:white; }
+.print-1 { --ad-art:var(--layers); --ad-band:#dde4ff; --ad-ink:var(--orbit-ink); }
+.print-2 { --ad-art:var(--climb); --ad-band:#171e44; --ad-ink:#f1f4ff; }
 .price-tag { display:flex; align-items:center; justify-content:center; gap:.25em; padding:.68em 0 .4em; font-weight:550; font-size:.95em; }
 .price-tag svg { width:1.1em; height:1.1em; }
 .mini-scene .ad-deck { width:90%; align-self:center; gap:3.5%; margin-top:-1.7em; }
@@ -195,7 +193,7 @@
 .lab-link,.lab-site button { color:var(--link); font-weight:550; }
 .lab-link { margin-top:14px; padding:6px 0; }
 .lab-link:hover,.lab-site button:hover { text-decoration:underline; }
-.lab-site section { background:#f9f1de var(--flight) center 48% / cover; color:#173328; padding:23px 26px; min-height:193px; }
+.lab-site section { background:var(--orbit-paper) var(--layers) right -3% center / 39% no-repeat; color:var(--orbit-ink); padding:23px 26px; min-height:193px; }
 .lab-site strong { display:block; width:63%; font-size:26px; font-weight:600; line-height:1.1; text-wrap:balance; }
 .lab-site p { width:52%; font-size:13px; line-height:1.36; margin:10px 0 14px; color:inherit; }
 .lab-site section>span,.lab-mail>span { display:inline-flex; align-items:center; gap:8px; background:var(--orbit); color:white; border-radius:22px; font-size:12px; padding:7px 14px; max-width:100%; }
@@ -257,7 +255,7 @@
   .lab-pair { grid-template-columns:1fr; gap:0; }
   .lab-field :is(input,textarea),.lab-scroll select { font-size:16px; }
   .lab-site>div>span+span { display:none; }
-  .lab-site section { padding:18px 16px; min-height:176px; background-position:57% center; }
+  .lab-site section { padding:18px 16px; min-height:176px; background-position:right -2% center; }
   .lab-site strong { font-size:21px; width:65%; }
   .lab-site p { font-size:12px; width:57%; }
   .lab-row { grid-template-columns:1fr 16px; gap:5px; padding:14px; }

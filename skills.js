@@ -36,8 +36,7 @@ const openSkill = (() => {
     const line = smooth(xs.map((x,n)=>[x,ys[n]]));
     return `<svg class="trial-line" viewBox="0 0 120 44" aria-hidden="true"><defs><linearGradient id="trial-fill-${i}" x2="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".24"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs><path d="${line} V44H0Z" fill="url(#trial-fill-${i})"/><path d="${line}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="120" cy="${ys[10]}" r="3.2" fill="#fff" stroke="currentColor" stroke-width="1.8"/></svg>`;
   };
-  // Each creative is a small travel poster: a painting over a title block in the campaign's colours.
-  const creative = i => `<span class="ad-print print-${i}"><span class="ad-art"></span><span class="ad-copy"><b>${ads[i][0].replace(/\?$/,'<i>?</i>')}</b>${orbit}</span></span>`;
+  const creative = i => `<span class="ad-print print-${i}"><span class="ad-art"></span><span class="ad-copy"><b>${ads[i][0]}</b>${orbit}</span></span>`;
   const best = Math.min(...ads.map(ad=>ad[1]));
   const adSet = (active = null) => ads.map((ad,i)=>{
     const top = active===null && ad[1]===best;

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320">
+<defs>
+<pattern id="print" patternUnits="userSpaceOnUse" width="7" height="7"><path fill="#ffffff" d="M2 2h2v2H2z"/></pattern>
+<pattern id="fine" patternUnits="userSpaceOnUse" width="5" height="5"><path fill="none" d="M-1 1 1 -1M0 5 5 0M4 6 6 4" stroke="#ffffff" stroke-width="1.3"/></pattern>
+</defs>
+<path fill="url(#print)" d="M2 137 139 0H286L0 286Z"/>
+<path fill="#6786ff" d="M40 320 320 40V160L160 320Z"/>
+<path fill="url(#fine)" d="M185 320 320 185V320Z"/>
+<path fill="#ffffff" d="M42 120 128 34H282V188L196 274V175L51 320H-52L148 120Z"/>
+</svg>

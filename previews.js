@@ -38,9 +38,6 @@ const previews = (() => {
       <span class="initials">${['SK','JM','AL'][i]}</span><span>${['Today','Tue','Fri'][i]}</span>
     </${interactive?'button':'div'}>`).join('');
   }
-  // Orbit is rendered at several independent widths, from a Gallery tile to a full browser.
-  const orbitWordmark = `<span class="orbit"><svg viewBox="0 0 32 32" aria-hidden="true">
-    <circle cx="16" cy="16" r="11.3" stroke-width="3.2"/><ellipse cx="16" cy="16" rx="17" ry="5.6" transform="rotate(-40 16 16)" stroke-width="2.3"/></svg>Orbit</span>`;
   const customerMarks = [
     ['Fjord', '<path d="M1 23 12 2h6L7 23Zm9 0L20 4l4 8-6 11Z"/>'],
     ['Morrow', '<path d="M1 12a11 11 0 0 1 22 0H1Zm0 2h22v2H1zm2 4h18v2H3zm4 4h10v1H7z"/>'],
@@ -85,8 +82,8 @@ const previews = (() => {
       <div class="or-tour-canvas"><div class="or-sheet">${views[s.step]}</div></div>`;
   }
   function orbitPage(s,option,v){
-    return `<div class="page-art ${s.before?'before-art':'launch-art'}">
-        <div class="orbit-nav">${orbitWordmark}
+    return `<div class="page-art ${s.before?'before-art':'launch-art'}" data-orbit-variant="${option}">
+        <div class="orbit-nav">${orbit}
           <button data-pv="product">Product</button><button data-pv="templates">Templates</button><button data-pv="pricing">Pricing</button>
           <button data-pv="app">Open app ${icon('arrow')}</button>
         </div>
@@ -120,7 +117,7 @@ const previews = (() => {
             <button data-pv="team">Try Team ${icon('arrow')}</button></div>
         </div>
       </div>
-      <div class="pv-end">${orbitWordmark}<button data-pv="top">Back to top ${icon('arrow')}</button></div>`;
+      <div class="pv-end">${orbit}<button data-pv="top">Back to top ${icon('arrow')}</button></div>`;
   }
 
   function webpage(el,s) {

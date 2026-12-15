@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320">
+<defs>
+<pattern id="hatch" patternUnits="userSpaceOnUse" width="6" height="6"><path fill="none" d="M-1 1 1 -1M0 6 6 0M5 7 7 5" stroke="#2045ef" stroke-width="1.55"/></pattern>
+</defs>
+<g transform="translate(0 128)">
+<path fill="none" d="M4 86 160 8 316 86M4 102l156 78 156-78M4 26l156 78 156-78M4 164l156-78 156 78" stroke="#9aaff7" stroke-width="1" stroke-dasharray="3 5"/>
+<path fill="none" d="M12 89v10m-5-5h10M308 89v10m-5-5h10M160 170v12m-6-6h12" stroke="#2045ef" stroke-width="1.5"/>
+</g>
+<path fill="none" d="M292 80v145M180 31v139M28 234v12M140 304v6" stroke="#6786ff" stroke-width="1.4" stroke-dasharray="3 5"/>
+<path fill="#102ab2" d="M260 97L148 41L148 59L260 115Z"/>
+<path fill="#101f60" d="M292 81L260 97L260 115L292 99Z"/>
+<path fill="#2045ef" d="M180 25L292 81L260 97L148 41Z"/>
+<path fill="#6786ff" d="M220 160L108 104L108 122L220 178Z"/>
+<path fill="#2045ef" d="M252 144L220 160L220 178L252 162Z"/>
+<path fill="#b7c8ff" d="M140 88L252 144L220 160L108 104Z"/>
+<path fill="url(#hatch)" d="M140 88L252 144L220 160L108 104Z"/>
+<path fill="#102ab2" d="M180 223L68 167L68 185L180 241Z"/>
+<path fill="#101f60" d="M212 207L180 223L180 241L212 225Z"/>
+<path fill="#6786ff" d="M100 151L212 207L180 223L68 167Z"/>
+<path fill="#081446" d="M140 286L28 230L28 248L140 304Z"/>
+<path fill="#102ab2" d="M172 270L140 286L140 304L172 288Z"/>
+<path fill="#101f60" d="M60 214L172 270L140 286L28 230Z"/>
+<g transform="matrix(1 .5 -1 .5 220 61)">
+<path fill="none" d="M-35 0h70M26 -9l9 9-9 9" stroke="#ffffff" stroke-width="3"/>
+</g>
+<g transform="matrix(1 .5 -1 .5 100 250)">
+<path fill="none" d="M-43 0h11m6 0h11m6 0h11" stroke="#b7c8ff" stroke-width="3"/>
+</g>
+</svg>

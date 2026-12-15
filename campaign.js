@@ -79,6 +79,7 @@
     if (index === activeAudience) return;
     activeAudience = index;
     const c = campaigns[index];
+    getAll('.outputs .preview').forEach(card => card.dataset.orbitVariant = index);
     const [name,,description,action] = flows.page.options[index];
     find('.brief span').textContent = c.brief;
     find('.brief').setAttribute('aria-label',name + '. ' + c.brief + ' Change audience.');

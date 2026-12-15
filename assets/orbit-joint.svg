@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320">
+<g transform="translate(0 124)">
+<path fill="none" d="M4 86 160 8 316 86M4 102l156 78 156-78M4 26l156 78 156-78M4 164l156-78 156 78" stroke="#9aaff7" stroke-width="1" stroke-dasharray="3 5"/>
+<path fill="none" d="M12 89v10m-5-5h10M308 89v10m-5-5h10M160 170v12m-6-6h12" stroke="#2045ef" stroke-width="1.5"/>
+</g>
+<path fill="#102ab2" d="M212 56L171 76.5L171 142.5L212 122Z"/>
+<path fill="#102ab2" d="M201 91.5L157 113.5L157 179.5L201 157.5Z"/>
+<path fill="#6786ff" d="M84 120L22 89L22 155L84 186Z"/>
+<path fill="#6786ff" d="M157 113.5L127 98.5L127 164.5L157 179.5Z"/>
+<path fill="#102ab2" d="M127 98.5L84 120L84 186L127 164.5Z"/>
+<path fill="#b7c8ff" d="M150 25L212 56L171 76.5L201 91.5L157 113.5L127 98.5L84 120L22 89Z"/>
+<path fill="#102ab2" d="M225 130.5L194 115L194 195L225 210.5Z"/>
+<path fill="#101f60" d="M298 129L170 193L170 273L298 209Z"/>
+<path fill="#102ab2" d="M170 193L104 160L104 240L170 273Z"/>
+<path fill="#2045ef" d="M232 96L298 129L170 193L104 160L144 140L175 155.5L225 130.5L194 115Z"/>
+<g transform="matrix(1 .5 -1 .5 261 129.5)">
+<path fill="none" d="M-10 0h20M0 -10v20" stroke="#ffffff" stroke-width="3"/>
+</g>
+</svg>

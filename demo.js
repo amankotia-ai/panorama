@@ -4,7 +4,7 @@ const all = selector => [...document.querySelectorAll(selector)];
 const arrow = '<svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg>';
 const check = '<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10 4 4 8-9"/></svg>';
 const edit = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m3 13 10-10a2 2 0 0 1 3 3L6 16l-4 1 1-4ZM11 5l3 3"/></svg>';
-const orbit = '<span class="orbit"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><ellipse cx="12" cy="12" rx="12" ry="4" transform="rotate(-40 12 12)"/></svg>Orbit</span>';
+const orbit = '<span class="orbit"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#orbit"/></svg>Orbit</span>';
 const flows = {
   page: {
     name: 'Launch page', label: 'Audience', field: 'Headline', body: 'Supporting copy', question: 'Who should we write for?',
@@ -797,7 +797,7 @@ function approvalExample() {
   const action = {edit:'Continue editing',review:'Review draft',confirm:'Continue review',done:'View approval'}[draft.stage];
   return `<div class="proof-stack"><div class="proof-card approval-card">
     <div class="proof-top">${orbit}<span class="proof-status" data-approved="${approved}">${approved?'Approved':draft.stage==='edit'?'Editing':'Needs review'}</span></div>
-    <div class="proof-flight"><strong>${title}</strong></div>
+    <div class="proof-art" data-orbit-variant="${draft.option}"><strong>${title}</strong></div>
     <div class="proof-info"><strong>Product launch page</strong><p>${body}</p></div>
     <div class="proof-foot"><span>orbit.app/launch</span><button class="primary" data-proof="page">${action} ${arrow}</button></div>
   </div></div>`;

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320">
+<defs>
+<pattern id="fine" patternUnits="userSpaceOnUse" width="5" height="5"><path fill="none" d="M-1 1 1 -1M0 5 5 0M4 6 6 4" stroke="#ffffff" stroke-width="1.3"/></pattern>
+</defs>
+<path fill="url(#fine)" d="M32 82 114 0H264L107 157 32 232Z"/>
+<path fill="#6786ff" d="M320 148 148 320H76L320 76Z"/>
+<path fill="#edf2ff" d="M26 174 155 45h135l-88 88h-46L26 263Z"/>
+<path fill="#b7c8ff" d="M64 290l90-90h44l122-122v90L198 290Z"/>
+</svg>
