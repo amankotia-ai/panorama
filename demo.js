@@ -8,9 +8,9 @@ const orbit = '<span class="orbit"><svg viewBox="0 0 24 24" aria-hidden="true"><
 const flows = {
   page: {
     name: 'Launch page', label: 'Audience', field: 'Headline', body: 'Supporting copy', question: 'Who should we write for?',
-    reason: 'Marketing teams started 62 of Orbit’s last 100 trials. This draft shows how they can plan a campaign and review creative together.',
+    reason: 'Marketing teams started 62% of Orbit’s September trials. This draft shows how they can plan a campaign and review creative together.',
     alternatives: ['Agencies need clients to sign off on work. This draft shows how to collect feedback in one place.', 'Solo founders handle every step themselves. This draft shows how to keep track of tasks and deadlines.'],
-    source: 'Trial signups by team type', evidence: 'Orbit signup survey · Last 100 trials',
+    source: 'Trial signups by team type', evidence: 'Orbit signup survey · 400 September trials',
     metrics: [['Marketing teams',62],['Agencies',24],['Solo founders',14]],
     options: [
       ['Marketing teams', 'One home for every launch.', 'Plan campaigns, review creative, and keep your marketing team in sync.', 'Start a free trial'],
@@ -110,6 +110,7 @@ function editor() {
 function decision(done) {
   const f = flow();
   const d = state();
+  const finish = proofReview.open ? (current === 'page' ? 'See results' : 'Finish') : 'Gallery';
   const item = f.options[d.option];
   const slots = ['Tomorrow at 9 AM', 'Tomorrow at 2 PM', 'In two days at 9 AM'];
   return `<div class="panel-body"><h3>${done ? f.done : f.confirm}</h3>
@@ -122,7 +123,7 @@ function decision(done) {
     </dl>
     ${done ? '' : '<small class="safe">Demo only. Nothing will be published or sent.</small>'}
     </div>
-    ${done ? `<div class="controls"><button data-do="review">Reopen draft</button><button class="primary" data-do="gallery">Gallery ${arrow}</button></div>`
+    ${done ? `<div class="controls"><button data-do="review">Reopen draft</button><button class="primary" data-do="gallery">${finish} ${arrow}</button></div>`
             : `<div class="controls"><button data-do="review">Back</button><button class="primary" data-do="done">${check} ${f.action}</button></div>`}`;
 }
 
@@ -185,7 +186,16 @@ $('#panel').onclick = event => {
   }
   const action = button.dataset.do;
   if (!action) return;
-  if (action === 'gallery') return showGallery();
+  if (action === 'gallery') {
+    if (!proofReview.open) return showGallery();
+    const results = current === 'page';
+    proofReview.close(results ? 'results' : '');
+    if (results) {
+      $('#measurement').scrollIntoView({block:'start'});
+      $('#results').focus({preventScroll:true});
+    }
+    return;
+  }
   if (state().stage === 'edit') state().pending = null;
   state().stage = action;
   render(true);
@@ -231,7 +241,10 @@ audienceButtons.innerHTML = flows.page.metrics.map(([name,share],i) =>
 $('#audience-reason').innerHTML = flows.page.plan.map(text=>`<p>${text}</p>`).join('');
 
 function setup() {
-  if (principleStage.dataset.active==='approval') principleStage.innerHTML=approvalExample();
+  if (principleStage.dataset.active === 'context') principleStage.innerHTML = contextExample();
+  if (principleStage.dataset.active === 'approval' && !proofReview.open) {
+    principleStage.innerHTML = approvalExample();
+  }
   const page = drafts.page;
   const [label,...suggestion] = flows.page.options[audience];
   const values = page.copies[audience] || suggestion;
@@ -239,9 +252,14 @@ function setup() {
   all('#audience-reason p').forEach((p,i)=>p.setAttribute('aria-hidden',String(i!==audience)));
   previews.render(audiencePreview,'page',values,false,audience);
   const action = page.stage==='edit' ? 'Resume editing' : page.stage==='done' ? 'Reopen for review' : 'Open in Gallery';
-  $('#plan .agent span').textContent = page.stage==='edit' ? 'Editing in Gallery' : page.stage==='done' && page.option===audience ? 'Approved' : 'Ready for review';
   $('#draft-for').textContent=page.stage==='edit' ? 'Unsaved edits in Gallery' : 'Draft for '+label.toLowerCase();
-  $('#use-plan').innerHTML=action+' '+arrow;
+  $('#use-plan').textContent = action;
+  // Preserve an unfinished edit or an existing approval until the user reopens it.
+  const locked = page.stage === 'edit' || (page.stage !== 'review' && audience !== page.option);
+  $('#apply-campaign').hidden = locked;
+  $('#draft-for').classList.toggle('sr-only',!locked);
+  if (locked && page.stage !== 'edit') $('#draft-for').textContent = 'Reopen the page to change audiences.';
+  document.dispatchEvent(new CustomEvent('orbit:audience', {detail:page.option}));
 }
 audiencePreview.addEventListener('click', e => {
   const version=e.target.closest('[data-version]')?.dataset.version;
@@ -260,11 +278,30 @@ audienceButtons.onclick = e => {
   setup();
   announce(flows.page.plan[audience]+' '+audiencePreview.querySelector('h3').textContent);
 };
+function compareAudiences() {
+  audience = drafts.page.option;
+  setup();
+  $('#how').showModal();
+}
+$('#choose-audience').onclick = compareAudiences;
+$('#execution .brief').onclick = compareAudiences;
+$('#apply-campaign').onclick = () => {
+  $('#how').close();
+  drafts.page.option = audience;
+  setup();
+  if (!$('.workspace').hidden && current === 'page') render();
+  else if (!$('#gallery').hidden && $('#library').hidden) showGallery(false);
+  $('#execution .brief').focus({preventScroll:true});
+  $('#execution').scrollIntoView({block:'start'});
+  announce('Campaign for ' + flows.page.options[audience][0] + '. All three drafts updated.');
+};
 $('#use-plan').onclick = () => {
+  $('#how').close();
   const page = drafts.page;
   if (page.stage==='edit') {
     audience = page.option;
-    return openReview('page');
+    openReview('page');
+    return $('#demo').scrollIntoView({block:'start'});
   }
   page.option = audience;
   page.stage = 'review';
@@ -328,8 +365,8 @@ const collections = [
     {title:'Editorial calendar', headline:'Orbit Journal this week', text:'Monday — Brief writing. Wednesday — Roadmap rhythm. Friday — Launch retrospectives.', example:'editorial'}
   ] }
 ];
-const inventory = collections.flatMap(group => group.entries.map(entry => ({
-  group, ...(Array.isArray(entry) ? {title:entry[0], headline:entry[1], text:entry[2]} : entry)
+const inventory = collections.flatMap(group => group.entries.map((entry, index) => ({
+  group, index, ...(Array.isArray(entry) ? {title:entry[0], headline:entry[1], text:entry[2]} : entry)
 })));
 const reviews = inventory.filter(item => item.key);
 const queue = () => reviews.filter(item => drafts[item.key].stage !== 'done');
@@ -341,8 +378,8 @@ const thumbs = new ResizeObserver(entries => {
     target.firstElementChild.style.transform = 'scale(' + contentRect.width / 340 + ')';
   }
 });
-function thumbnail(group) {
-  return `<span class="thumb fit" aria-hidden="true">${$('#art-' + group.id).innerHTML}</span>`;
+function thumbnail(group, index = 0) {
+  return `<span class="thumb fit" data-cover="${index % 3}" aria-hidden="true">${$('#art-' + group.id).innerHTML}</span>`;
 }
 function fitArt(root) {
   root.querySelectorAll('.thumb').forEach(t => thumbs.observe(t));
@@ -354,29 +391,35 @@ $('#categories').innerHTML = collections.map(group => `
     ${chevron}
   </button>`).join('');
 fitArt($('#categories'));
-$('#inventory').textContent = `${inventory.length} pieces across ${collections.length} collections`;
+$('#inventory').textContent = `${inventory.length} pieces`;
 
 const compact = matchMedia('(max-width:820px)');
 const reducedMotion = matchMedia('(prefers-reduced-motion:reduce)');
 
-// Jump within the fixed workspace on narrow screens, without scrolling the page.
+// A swipe over the initial demo should continue down the landing page.
+// Collections has its own view on small screens, behind the toolbar button.
 const gallery = $('#gallery');
 const jump = $('#jump-collections');
-function updateJump() {
-  if (!compact.matches || jump.hidden) return;
-  const atCollections = gallery.scrollTop > 0 && gallery.scrollTop >= (gallery.scrollHeight - gallery.clientHeight) / 2;
-  if (jump.classList.contains('to-review') !== atCollections) {
-    jump.classList.toggle('to-review', atCollections);
-    jump.firstElementChild.textContent = atCollections ? 'Back to top' : 'Collections';
-  }
+function setCollections(open) {
+  gallery.classList.toggle('show-collections', open);
+  jump.classList.toggle('to-review', open);
+  jump.firstElementChild.textContent = open ? 'Drafts' : 'Collections';
+  jump.setAttribute('aria-expanded', String(open));
+  if (open) gallery.scrollTop = 0;
 }
-gallery.addEventListener('scroll', updateJump, {passive:true});
-new ResizeObserver(updateJump).observe(gallery);
 jump.onclick = () => {
-  const back = jump.classList.contains('to-review');
-  $(back ? '#queue-title' : '#collection-heading').focus({preventScroll:true});
-  gallery.scrollTo({top:back ? 0 : gallery.scrollHeight, behavior:reducedMotion.matches ? 'instant' : 'smooth'});
+  const open = !gallery.classList.contains('show-collections');
+  setCollections(open);
+  gallery.scrollTop = 0;
+  $(open ? '#collection-heading' : '#queue-title').focus({preventScroll:true});
 };
+compact.addEventListener('change',() => setCollections(false));
+const demoWindow = $('#demo');
+function exploreDemo() { demoWindow.classList.add('exploring'); }
+demoWindow.addEventListener('click', exploreDemo);
+demoWindow.addEventListener('focusin', exploreDemo);
+all('a[href="#demo"]').forEach(link => link.addEventListener('click',exploreDemo));
+if (location.hash === '#demo') exploreDemo();
 
 const viewButtons = all('.view-switch button');
 for (const button of viewButtons) {
@@ -389,6 +432,7 @@ for (const button of viewButtons) {
 }
 
 function setView(view, name = '') {
+  setCollections(false);
   const selected = view === 'review' ? current : 'gallery';
   const from = viewButtons.find(b => b.getAttribute('aria-pressed') === 'true');
   const to = viewButtons.find(b => b.dataset.view === selected);
@@ -426,7 +470,6 @@ function showGallery(focus = true) {
   const entering = $('.featured').hidden || $('#gallery').hidden;
   setView('gallery');
   if (entering) gallery.scrollTop = 0;
-  updateJump();
   const pending = queue();
   if (!pending.some(item => item.key === current)) current = pending[0]?.key || 'page';
   const index = pending.findIndex(item => item.key === current);
@@ -455,7 +498,6 @@ function showGallery(focus = true) {
     $('#next').disabled = index === pending.length - 1;
     preview(saved(current), false, $('#stage'));
     $('#feature-title').textContent = item.title;
-    $('#feature-meta').textContent = `${item.type}  ·  ${item.context}  ·  ${state().stage === 'edit' ? 'Editing' : 'Updated today'}`;
     $('#feature-description').textContent = item.description;
     $('#review-piece').innerHTML = (state().stage === 'edit' ? 'Continue editing' : item.action) + arrow;
     $('#browse').textContent = `View all ${item.group.entries.length} ${item.group.name.toLowerCase()}`;
@@ -495,7 +537,7 @@ $('#categories').onclick = e => {
   if (row) showLibrary(collections.find(group => group.id === row.dataset.group));
 };
 
-function showLibrary(group = null) {
+function showLibrary(group = null, focus = true) {
   if (group) search.value = '';
   const query = search.value.trim().toLowerCase();
   if (!query && !group) return showGallery(false);
@@ -519,11 +561,11 @@ function showLibrary(group = null) {
   list.querySelectorAll('.thumb').forEach(t => thumbs.unobserve(t));
   list.innerHTML = items.map(item => {
     const draft = drafts[item.key];
-    const status = draft ? ({edit:'Editing', done:item.key === 'post' ? 'Scheduled' : 'Approved'})[draft.stage] || 'Ready for review' : 'View';
+    const status = draft ? ({edit:'Editing', done:item.key === 'post' ? 'Scheduled' : 'Approved'})[draft.stage] || 'Ready for review' : '';
     const label = draft ? saved(item.key)[0] : item.headline || item.group.name;
     return `<button class="library-row" data-item="${inventory.indexOf(item)}">
-      ${thumbnail(item.group)}<span class="row-info"><b>${item.title}</b><span>${escapeHTML(label)}</span></span>
-      <small>${status}</small>${chevron}</button>`;
+      ${thumbnail(item.group, item.index)}<span class="row-info"><b>${item.title}</b><span>${escapeHTML(label)}</span></span>
+      ${draft ? `<small data-stage="${draft.stage}">${status}</small>` : ''}${chevron}</button>`;
   }).join('') || `<div class="no-results">${previews.icon('search')}
       <h3>No matches for “${escapeHTML(search.value.trim().slice(0,48))}”</h3>
       <p>Try a title, a topic, or a collection like “Emails”.</p>
@@ -535,7 +577,7 @@ function showLibrary(group = null) {
     title.dataset.long = String(title.textContent.length > 30);
   });
   fitArt(list);
-  if (group) focusView('#library-title');
+  if (group && focus) focusView('#library-title');
   else announce($('#result-count').textContent + ' found');
 }
 search.oninput = () => showLibrary();
@@ -620,12 +662,12 @@ function editorialAgenda() {
 
 const examples = {
   goal: {
-    title: 'Get 250 people to try Orbit',
-    content: () => `<p class="example-meta">Orbit · Trial signups</p>
-      <div class="goal-metric"><strong>161</strong> of 250 trials <span>64% complete</span></div><progress value="161" max="250" aria-label="Trial signups"></progress>
-      <p>Orbit needs 89 more trials in three weeks. Last week, 38 people started a trial.</p>
+    title: 'Get 250 trials from the team page',
+    content: () => `<p class="example-meta">Orbit · Team page · Oct 1–14</p>
+      <div class="goal-metric"><strong>240</strong> of 250 trials <span>96% complete</span></div><progress value="240" max="250" aria-label="Trial signups"></progress>
+      <p>The team page brought in 240 trials from 5,000 visitors, 80 more than the original page. Orbit needs 10 more to hit its October goal.</p>
       <h3>What to measure next</h3>
-      <p>Track how many visitors from X start a trial on the launch page. Then check how many create their first project after the welcome email.</p>
+      <p>Offer a ready-made launch plan when people start a trial. Compare signup rates, then check how many new users create a project.</p>
       <small>These are sample numbers. Approving a draft doesn’t change the trial count.</small>
       <button class="event" data-open="page"><b>Review the launch page ${arrow}</b></button>`
   },
@@ -639,7 +681,7 @@ const examples = {
   research: {
     title: 'The launch landscape',
     content: () => `<p class="example-meta">Orbit research · Sample findings</p>
-      <h3>Who is signing up?</h3><p>Of Orbit’s last 100 trials, 62 came from marketing teams, 24 from agencies, and 14 from solo founders. Start with a campaign planning page for marketing teams.</p>
+      <h3>Who is signing up?</h3><p>Of Orbit’s 400 September trials, 248 came from marketing teams, 96 from agencies, and 56 from solo founders. Start with a campaign planning page for marketing teams.</p>
       <small>Source · Orbit signup survey</small>
       <h3>Where do people get stuck?</h3><p>91 people opened Orbit on their first day, but only 38 created a project. Test a welcome email with one action and measure project creation.</p>
       <small>Source · Orbit first-day product analytics</small>
@@ -685,7 +727,54 @@ dialog.onclick = e => {
     if (dialog.dataset.kind === 'skill') $('#demo').scrollIntoView({block:'start'});
   }
 };
-// Each principle illustrates the same Orbit launch. Only the Gallery can approve drafts.
+// Borrow the Gallery editor in a dialog so reviewing a draft keeps the reader
+// in the campaign. The editor keeps all its input, preview and approval state.
+const proofReview = $('#proof-review');
+const workspace = $('.workspace');
+let previousView;
+function reviewHere(key) {
+  previousView = {
+    key:current, reviewing:!workspace.hidden, library:!$('#library').hidden,
+    group:collections.find(group => group.id === $('.collection[aria-current]')?.dataset.group),
+    trigger:document.activeElement, scroll:gallery.scrollTop, collections:gallery.classList.contains('show-collections')
+  };
+  proofReview.returnValue = '';
+  current = key;
+  $('#proof-title').textContent = 'Orbit · ' + flow().name + ' · Demo';
+  proofReview.append(workspace);
+  workspace.hidden = false;
+  proofReview.showModal();
+  syncPlayback();
+  render();
+}
+proofReview.addEventListener('close', () => {
+  if (!previousView) return;
+  const {key, reviewing, library, group, trigger, scroll, collections:wasBrowsing} = previousView;
+  previousView = null;
+  $('#demo .goal').before(workspace);
+  current = key;
+  if (reviewing) {
+    setView('review',flow().name);
+    render();
+  } else {
+    const query = search.value;
+    showGallery(false);
+    if (library) {
+      search.value = query;
+      showLibrary(group, false);
+    }
+    if (wasBrowsing && compact.matches) setCollections(true);
+    gallery.scrollTop = scroll;
+    setup();
+  }
+  if (!proofReview.returnValue) {
+    const origin = trigger?.isConnected ? trigger : $('#principle-stage [data-proof="page"]');
+    origin?.focus({preventScroll:true});
+  }
+  syncPlayback();
+});
+
+// Each principle illustrates the same Orbit launch.
 const principleStage = $('#principle-stage');
 const principleButtons = all('[data-principle]');
 const playback = $('#principle-playback');
@@ -717,10 +806,10 @@ function contextExample() {
   return `<div class="proof-sources">
     ${proofRow('context','orbit.app','Website')}
     ${proofRow('code','orbit-web','Repository')}
-    ${proofRow('data','Last 100 trials','Signup survey')}
+    ${proofRow('data','400 trials','September')}
     <div class="proof-card">${proofLabel('data','Audience insight')}
-      <strong>62% of trials came from marketing teams.</strong>
-      <p>Lead with the work they do every day, from planning campaigns to reviewing creative.</p>
+      <strong>${flows.page.metrics[drafts.page.option][1]}% of trials came from ${flows.page.options[drafts.page.option][0].toLowerCase()}.</strong>
+      <p>${flows.page.plan[drafts.page.option]}</p>
       ${proofLink('research','See the research')}
     </div></div>`;
 }
@@ -736,10 +825,10 @@ function checkExample() {
   </div>`;
 }
 function goalExample() {
-  return `<div class="proof-card">${proofLabel('goal','Orbit’s launch goal')}
-    <div class="proof-total"><strong>161</strong> of 250 trials</div>
-    <progress value="161" max="250" aria-label="Trials started"></progress>
-    <div class="proof-pair"><div><b>38</b>New trials last week</div><div><b>89</b>Trials to go</div></div>
+  return `<div class="proof-card">${proofLabel('goal','October · Team page goal')}
+    <div class="proof-total"><strong>240</strong> of 250 trials</div>
+    <progress value="240" max="250" aria-label="Trials started"></progress>
+    <div class="proof-pair"><div><b>137</b>Trials in week two</div><div><b>10</b>Trials to go</div></div>
     ${proofLink('goal','View goal details')}
   </div>`;
 }
@@ -751,7 +840,7 @@ let progress;
 function syncPlayback() {
   playback.dataset.paused = String(!autoAdvance);
   playback.setAttribute('aria-label', autoAdvance ? 'Pause automatic switching' : 'Start automatic switching');
-  const busy = principleStage.matches(':focus-within, :has(button:hover)') || dialog.open;
+  const busy = principleStage.matches(':focus-within, :has(button:hover)') || !!document.querySelector('dialog[open]');
   if (autoAdvance && principlesVisible && !document.hidden && !busy) progress.play();
   else progress.pause();
 }
@@ -777,8 +866,13 @@ function selectPrinciple(button) {
   };
   syncPlayback();
 }
+// Hold the chosen example until the visitor explicitly resumes playback.
+function choosePrinciple(button) {
+  autoAdvance = false;
+  selectPrinciple(button);
+}
 for (const button of principleButtons) {
-  button.onclick = () => selectPrinciple(button);
+  button.onclick = () => choosePrinciple(button);
   button.onkeydown = e => {
     const i = principleButtons.indexOf(button);
     const n = principleButtons.length;
@@ -786,7 +880,7 @@ for (const button of principleButtons) {
     if (next === undefined) return;
     e.preventDefault();
     principleButtons[next].focus({preventScroll:true});
-    selectPrinciple(principleButtons[next]);
+    choosePrinciple(principleButtons[next]);
   };
 }
 playback.onclick = () => {
@@ -805,13 +899,13 @@ document.addEventListener('visibilitychange', syncPlayback);
 for (const event of ['focusin','focusout','pointerover','pointerout']) {
   principleStage.addEventListener(event, () => requestAnimationFrame(syncPlayback));
 }
-dialog.addEventListener('close', syncPlayback);
+all('dialog').forEach(modal => modal.addEventListener('close', syncPlayback));
 principleStage.onclick = e => {
   const button=e.target.closest('[data-proof]');
   if(!button) return;
   const key=button.dataset.proof;
   if(key==='page') {
-    openReview('page');
+    reviewHere('page');
   } else if(key==='checks') {
     const row=principleStage.querySelector('.proof-checks .proof-row:last-child');
     const failed=row.classList.toggle('failed');

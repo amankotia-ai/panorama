@@ -67,7 +67,7 @@
 .mini-bar span { margin:0 auto; translate:-.55em 0; padding:.12em 1.7em; border-radius:2em; background:#fff; box-shadow:0 0 0 1px #0000000c; font-size:.66em; color:#8b877f; }
 .mini-hero {
   display:flex; flex-direction:column; align-items:flex-start; padding:.85em 1.15em 1em; color:#fffaf0;
-  background:linear-gradient(90deg,#0b1a10cc,#0b1a1070 52%,#0b1a1000 80%),#29452b url(assets/orbit-coast.webp) center 62% / cover;
+  background:linear-gradient(90deg,#0b1a10cc,#0b1a1070 52%,#0b1a1000 80%),#29452b var(--coast) center 62% / cover;
 }
 .mini-hero .orbit { font-size:.78em; font-weight:600; }
 .mini-hero>b { font:500 1.62em/1.02 Newsreader,Georgia,serif; letter-spacing:-.02em; margin:.4em 0 .6em; }
@@ -105,9 +105,9 @@
 /* Newsreader leaves a gap between a closing letter and the question mark. */
 .ad-copy i { font-style:normal; margin-left:-.08em; }
 .ad-print .ad-copy .orbit { font-size:8.4cqw; font-weight:600; gap:.3em; opacity:.88; }
-.print-0 { --ad-art:url(assets/ad-cablecar.webp); --ad-band:#173d30; --ad-ink:#f6ecd8; }
+.print-0 { --ad-art:var(--cablecar); --ad-band:#173d30; --ad-ink:#f6ecd8; }
 .print-1 { --ad-art:url(assets/ad-flight.webp); --ad-band:#f7eedb; --ad-ink:#16352a; }
-.print-2 { --ad-art:url(assets/ad-lighthouse.webp); --ad-band:#1c2d47; --ad-ink:#fbe6cf; }
+.print-2 { --ad-art:var(--lighthouse); --ad-band:#1c2d47; --ad-ink:#fbe6cf; }
 .price-tag { display:flex; align-items:center; justify-content:center; gap:.25em; padding:.68em 0 .4em; font-weight:550; font-size:.95em; }
 .price-tag svg { width:1.1em; height:1.1em; }
 .mini-scene .ad-deck { width:90%; align-self:center; gap:3.5%; margin-top:-1.7em; }
@@ -282,4 +282,20 @@
   #example[data-kind=skill]>.eyebrow { font-size:9px; }
   .lab-switch :is(.in-logo,svg) { display:none; }
   .lab-budget output { font-size:12px; }
+}
+
+.compact-name { display:none; }
+@media(max-width:640px) {
+  #skill-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px 14px; }
+  .skill-art { height:auto; aspect-ratio:1.42; border-radius:12px; }
+  .mini-scene { font-size:3.55cqw; }
+  .skill-heading { font-size:16px; margin:11px 0 4px; line-height:1.3; }
+  .skill-heading svg { width:15px; }
+  .skill-description { font-size:14px; line-height:1.4; text-wrap:pretty; }
+  .skill-card .full-name { display:none; }
+  .compact-name { display:inline; }
+}
+@media(max-width:365px) {
+  .skill-heading { font-size:14px; }
+  .skill-description { font-size:13px; }
 }

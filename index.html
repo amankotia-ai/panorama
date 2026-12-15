@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Panorama | Your AI marketing team</title>
-<meta name="description" content="Panorama learns about your business, plans campaigns around your goals, and prepares website updates, articles, ads, and emails for you to review.">
+<meta name="description" content="Panorama finds opportunities in your customer data, builds campaigns across web, social, email, and ads, and measures what brings in customers.">
 <meta property="og:title" content="Panorama | Your AI marketing team">
-<meta property="og:description" content="Panorama learns about your business, plans campaigns around your goals, and prepares website updates, articles, ads, and emails for you to review.">
+<meta property="og:description" content="Panorama finds opportunities in your customer data, builds campaigns across web, social, email, and ads, and measures what brings in customers.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#434a79">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='5 40 230 160'%3E%3Cpath d='M43.5 62C43.5 62 65 75 120 75C175 75 220 55 220 55L197 173C197 173 175 165 120 165C65 165 20 185 20 185L43.5 62Z' fill='%23434A79' stroke='%23434A79' stroke-width='20' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -29,6 +29,7 @@
     --hover: rgba(0, 0, 0, 0.045);
     /* Panorama's brand colour: the deepest blue of the hero's dusk gradient. */
     --brand: #434a79;
+    --mark-tint: brightness(0) saturate(100%) invert(28%) sepia(13%) saturate(1791%) hue-rotate(194deg) brightness(93%) contrast(87%);
     --brand-hover: #383e69;
     --brand-press: #2d3258;
     --link: var(--brand);
@@ -147,57 +148,6 @@
 
   .fit { position: relative; overflow: hidden; }
   .fit > * { transform-origin: 0 0; }
-  /* ---------- collection art (one 340 x 266 canvas, scaled wherever it appears) ---------- */
-
-  .art { position: relative; width: 340px; height: 266px; overflow: hidden; background: #fff; color: #1c2420; font-family: var(--font); }
-  .art .serif { font-family: var(--serif); font-weight: 400; letter-spacing: -0.01em; }
-  .bar { position: absolute; height: 6px; border-radius: 3px; background: #e4e1da; }
-
-  /* web page */
-  .a-web { background: #fbfaf7; }
-  .a-web .brand { position: absolute; left: 18px; top: 14px; font-size: 14px; font-weight: 600; letter-spacing: -0.02em; }
-  .a-web .pill { position: absolute; right: 18px; top: 13px; width: 52px; height: 16px; border-radius: 4px; background: var(--orbit); }
-  .a-web h5 { position: absolute; left: 18px; top: 52px; width: 170px; margin: 0; font-size: 29px; line-height: 1; font-weight: 600; letter-spacing: -0.04em; }
-  .a-web .cta { position: absolute; left: 18px; top: 178px; width: 74px; height: 22px; border-radius: 5px; background: var(--orbit); }
-  /* campaign */
-  .a-campaign { background:#123e32; color:#fff9e8; }
-  .a-campaign .brand { display:block; padding:20px; font-size:16px; font-weight:600; }
-  .a-campaign h5 { position:absolute; left:20px; top:85px; width:159px; margin:0; line-height:1.06; font-weight:550; letter-spacing:-.04em; }
-  .a-campaign::before { position:absolute; content:""; width:310px; height:235px; top:10px; left:128px; border:1.5px solid #c3e2bf66; border-radius:50%; transform:rotate(-32deg); }
-  .a-campaign .mini-tasks { position:absolute; right:17px; top:68px; width:133px; transform:rotate(-6deg); }
-  .mini-tasks i { display:block; border-radius:7px; background:#fffef9; height:34px; margin:6px 0; padding:14px 12px; }
-  .mini-tasks i:nth-child(2) { background:#e5f4be; transform:translateX(8px); }
-  .mini-tasks i:after { content:""; display:block; width:70px; height:6px; border-radius:8px; background:#85978f; }
-
-  /* article */
-  .a-article h5 { position: absolute; left: 18px; top: 16px; margin: 0; font-size: 25px; line-height: 1.08; }
-  .a-article .photo { position: absolute; left: 18px; right: 18px; top: 92px; height: 156px; border-radius: 4px; overflow: hidden; background: linear-gradient(180deg, #e7ecef 0%, #eef0ee 100%); }
-  .a-article .wall { position: absolute; right: 0; top: 18px; bottom: 0; width: 58%; background: linear-gradient(100deg, #f3eee6 0%, #e2dbd0 100%); clip-path: polygon(14% 0, 100% 10%, 100% 100%, 0 100%); }
-  .a-article .tree { position: absolute; left: 22px; bottom: -6px; width: 92px; height: 120px; border-radius: 46px 46px 8px 8px; background: radial-gradient(60% 50% at 40% 35%, #6c8a62 0%, #48613f 70%, #3b5234 100%); }
-  .a-article .trunk { position: absolute; left: 64px; bottom: 0; width: 6px; height: 30px; background: #5a4a3a; }
-
-  /* email */
-  .a-email { background: #f2f0ec; }
-  .a-email .mail { position: absolute; left: 30px; right: 30px; top: 18px; bottom: 0; border-radius: 6px 6px 0 0; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.06); overflow: hidden; }
-  .a-email .brand { position: absolute; left: 18px; top: 14px; font-size: 11px; font-weight: 600; }
-  .a-email h5 { position: absolute; left: 18px; top: 38px; margin: 0; width: 200px; font-size: 18px; line-height: 1.12; font-weight: 500; letter-spacing: -0.02em; }
-  .a-email .hill { position: absolute; left: 0; right: 0; bottom: 0; height: 120px; background: linear-gradient(140deg, #d6e4d4 0%, #86a98b 70%, #5f8766 100%); clip-path: polygon(0 62%, 30% 18%, 52% 52%, 78% 6%, 100% 34%, 100% 100%, 0 100%); }
-
-  /* research */
-  .a-research h5 { position: absolute; left: 18px; top: 16px; margin: 0; font-size: 16px; font-weight: 600; letter-spacing: -0.015em; }
-  .a-research .note { position: absolute; left: 18px; top: 38px; font-size: 9.5px; color: #8a877f; }
-  .a-research svg { position: absolute; left: 18px; top: 62px; }
-
-  /* calendar */
-  .a-cal h5 { position: absolute; left: 16px; top: 13px; margin: 0; font-size: 14px; font-weight: 600; letter-spacing: -0.01em; }
-  .a-cal .grid { position: absolute; left: 12px; right: 12px; top: 40px; display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
-  .a-cal .grid i { font-style: normal; height: 38px; padding: 3px 4px; border-radius: 3px; background: #f6f5f2; font-size: 8px; color: #8a877f; position: relative; }
-  .a-cal .grid i.h { height: 12px; background: none; padding: 0 4px; font-size: 7.5px; font-weight: 500; }
-  .a-cal .grid i.x { background: none; }
-  .a-cal .grid b { position: absolute; left: 3px; right: 3px; bottom: 4px; height: 9px; border-radius: 2px; background: #dcead7; }
-  .a-cal .grid b.am { background: #f1e2c0; }
-  .a-cal .grid b.bl { background: #dbe6f2; }
-
   /* ---------- sections ---------- */
 
   section.block { margin-top: var(--section-gap); scroll-margin-top: 56px; }
@@ -218,8 +168,7 @@
   .closing-actions { margin-top: 30px; }
   /* The brand sits above the closing invitation, in the hero's deepest blue. */
   .closing-logo { position: relative; display: block; width: fit-content; margin: 0 auto 34px; }
-  .closing-logo::before { content: ""; position: absolute; inset: 0; background: var(--brand); -webkit-mask: url(assets/panorama-mark.png) center / contain no-repeat; mask: url(assets/panorama-mark.png) center / contain no-repeat; }
-  .closing-logo img { display: block; height: 96px; width: auto; opacity: 0; }
+  .closing-logo img { display: block; height: 96px; width: auto; filter: var(--mark-tint); }
 
   @media (max-width: 600px) {
     section.block { scroll-margin-top: 32px; }
@@ -231,54 +180,54 @@
 <link rel="stylesheet" href="demo.css">
 <link rel="stylesheet" href="previews.css">
 <link rel="stylesheet" href="skills.css">
+<link rel="stylesheet" href="campaign.css">
+<link rel="stylesheet" href="landing.css">
 <script src="previews.js" defer></script>
 <script src="demo.js" defer></script>
 <script src="skills.js" defer></script>
+<script src="campaign.js" defer></script>
+<script src="landing.js" defer></script>
 </head>
 <body>
 
 <!-- One drawing of each collection's artwork; the page clones it into every slot that shows it. -->
 <template id="art-web">
   <div class="art a-web">
-    <span class="brand">Orbit</span><span class="pill"></span>
-    <i class="bar" style="left:96px;top:19px;width:24px"></i><i class="bar" style="left:128px;top:19px;width:28px"></i><i class="bar" style="left:164px;top:19px;width:22px"></i>
-    <h5>Make room for great work.</h5>
-    <i class="bar" style="left:18px;top:150px;width:150px"></i><i class="bar" style="left:18px;top:161px;width:110px"></i>
-    <span class="cta"></span>
+    <b>Orbit</b>
+    <h5>One home for every launch.</h5>
+    <span>Start a free trial →</span>
   </div>
 </template>
 <template id="art-campaign">
   <div class="art a-campaign">
-    <span class="brand">Orbit</span>
-    <h5>A little less friction.</h5>
-    <span class="mini-tasks"><i></i><i></i><i></i></span>
+    <div class="print-0"></div>
+    <div class="print-2"></div>
+    <div class="print-1"><h5>Launch with a clear plan.</h5></div>
   </div>
 </template>
 <template id="art-article">
   <div class="art a-article">
-    <h5 class="serif">The art of<br>a quieter launch</h5>
-    <div class="photo"><span class="wall"></span><span class="tree"></span><span class="trunk"></span></div>
+    <h5>The art of a quieter launch</h5>
   </div>
 </template>
 <template id="art-email">
   <div class="art a-email">
-    <div class="mail">
-      <span class="brand">Orbit</span>
-      <h5>Meet your next chapter.</h5>
-      <i class="bar" style="left:18px;top:88px;width:150px"></i><i class="bar" style="left:18px;top:99px;width:120px"></i>
-      <span class="hill"></span>
+    <div class="letter">
+      <b>Orbit</b>
+      <h5>Let’s start your first project.</h5>
+      <span></span>
     </div>
   </div>
 </template>
 <template id="art-research">
   <div class="art a-research">
     <h5>The launch landscape</h5>
-    <span class="note">Orbit audience and channel research</span>
-    <svg width="304" height="180" viewBox="0 0 304 180" aria-hidden="true">
-      <g stroke="#efede8" stroke-width="1"><path d="M0 20H304M0 60H304M0 100H304M0 140H304"/></g>
-      <path d="M0 132 L28 124 L56 128 L84 110 L112 114 L140 96 L168 100 L196 78 L224 84 L252 60 L280 52 L304 38" fill="none" stroke="#4e8a5a" stroke-width="2.2" stroke-linejoin="round"/>
-      <path d="M0 116 L28 118 L56 110 L84 114 L112 104 L140 108 L168 98 L196 102 L224 96 L252 98 L280 92 L304 94" fill="none" stroke="#b9b5ab" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round"/>
-      <g fill="#a3a099" font-size="9" font-family="-apple-system, BlinkMacSystemFont, Geist, sans-serif"><text x="0" y="168">Oct</text><text x="96" y="168">Jan</text><text x="196" y="168">Apr</text><text x="282" y="168">Jul</text></g>
+    <svg viewBox="0 0 292 164">
+      <path d="M0 14H292M0 57H292M0 100H292M0 143H292" stroke="#dde6dd" stroke-width="2"/>
+      <path d="M0 128L25 114L50 116L80 87L105 94L132 70L160 75L186 44L212 56L240 48L261 21L284 13V143H0Z" fill="#deede6"/>
+      <path d="M0 128L25 114L50 116L80 87L105 94L132 70L160 75L186 44L212 56L240 48L261 21L284 13" fill="none" stroke="#32745a" stroke-width="7" stroke-linejoin="round"/>
+      <circle cx="284" cy="13" r="8" fill="#32745a"/>
+      <path d="M0 100L38 106L68 92L105 105L132 97L160 111L186 88L212 93L244 79L284 87" stroke="#939d99" stroke-width="4" stroke-dasharray="9 7" fill="none"/>
     </svg>
   </div>
 </template>
@@ -315,14 +264,24 @@
 <header class="site-head">
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Panorama home"><img src="assets/panorama-logo.png" alt="Panorama" width="97" height="22"></a>
-    <a class="demo-link primary" href="#demo">Try the demo <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M8 2v12m-5-5 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg></a>
+    <nav class="campaign-nav" aria-label="Main menu" id="main-nav">
+      <a href="#demo">Try the demo</a>
+      <a href="#channels">Channels</a>
+      <a href="#intelligence">How it works</a>
+      <a href="#skills">Skills</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <button class="demo-link primary" data-start aria-haspopup="dialog">Plan a campaign <svg aria-hidden="true" class="ui-icon"><use href="#arrow"/></svg></button>
+    <button id="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="main-nav">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 7h16M2 13h16"/><path d="M4 4l12 12M16 4 4 16"/></svg>
+    </button>
   </div>
 </header>
 
 <main id="top">
   <div class="intro wrap">
     <h1>An AI marketing team <em>that knows your business.</em></h1>
-    <p>Panorama uses your website and analytics to plan campaigns around your goals. It drafts the pages, articles, ads, and emails for you to review.</p>
+    <p>Panorama finds your best audience, builds campaigns you can approve, and shows you which pages, emails, and ads bring in customers.</p>
   </div>
   <section id="demo" class="wrap" aria-label="Interactive Panorama demo">
     <div class="demo-notch">
@@ -335,10 +294,9 @@
     </div>
     <div class="studio" aria-label="Orbit workspace" role="region">
       <div class="studio-bar">
-        <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span class="app-name">Orbit</span>
-        <strong id="gallery-label">Gallery</strong>
-        <button id="jump-collections" aria-controls="gallery"><span>Collections</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14m-5-5 5 5 5-5"/></svg></button>
+        <span class="app-name"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#orbit"/></svg>Orbit</span>
+        <strong id="gallery-label">Sample workspace</strong>
+        <button id="jump-collections" aria-controls="collection-panel"><span>Collections</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14m-5-5 5 5 5-5"/></svg></button>
         <button id="go-home" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12 4-6 6 6 6"/></svg> Gallery</button>
         <span id="piece" tabindex="-1" hidden></span>
         <label class="search">
@@ -361,7 +319,6 @@
             <div id="stage" aria-label="Interactive draft preview" role="region"></div>
             <div class="caption">
               <h3 id="feature-title"></h3>
-              <p id="feature-meta"></p>
               <p id="feature-description"></p>
               <div class="actions"><button id="review-piece" class="primary"></button><button class="text-link" id="browse"></button></div>
             </div>
@@ -377,9 +334,11 @@
           <div class="queue-bar"><h2 id="library-title" tabindex="-1"></h2><span id="result-count"></span></div>
           <div id="items" tabindex="-1"></div>
         </section>
-        <section class="collections" aria-labelledby="collection-heading">
-          <h2 id="collection-heading" tabindex="-1">Collections</h2>
-          <p id="inventory"></p>
+        <section class="collections" id="collection-panel" aria-labelledby="collection-heading">
+          <div class="collection-header">
+            <h2 id="collection-heading" tabindex="-1">Collections</h2>
+            <p id="inventory"></p>
+          </div>
           <div id="categories"></div>
         </section>
       </div>
@@ -394,102 +353,193 @@
         </div>
       </div>
       <button class="goal" data-example="goal">
-        <span><small>Current goal</small>Launch Orbit</span>
-        <span>161 of 250 trials</span>
-        <progress value="161" max="250" aria-label="Trials"></progress>
+        <span><small>October goal</small>Team page trials</span>
+        <span>240 of 250 trials</span>
+        <progress value="240" max="250" aria-label="Trials"></progress>
         <span>View goal ↗</span>
       </button>
     </div>
     <div role="status" class="sr-only" id="announcement"></div>
   </section>
-  <section class="block" id="skills" aria-labelledby="skills-title">
-    <div class="wrap">
-      <div class="sec-intro">
-        <h2 id="skills-title">From first discovery <em>to repeat business.</em></h2>
-        <p>Get discovered in AI search, personalize every visit, and turn more of your marketing spend into revenue.</p>
-      </div>
-      <div id="skill-grid"></div>
-    </div>
-  </section>
-  <section class="block" id="how" aria-labelledby="how-title">
-    <div class="wrap how-layout">
-      <div class="sec-intro">
-        <h2 id="how-title">From insight <em>to first draft.</em></h2>
-        <p>See how Panorama uses signup data to write a landing page for a specific audience.</p>
-      </div>
 
-      <div class="setup" role="region" aria-label="Panorama landing page review">
-        <div class="review-bar">
-          <strong>Orbit</strong><span aria-hidden="true">/</span>Launch page
-          <button id="restart-plan" class="icon-action" aria-label="Reset audience and preview" title="Reset audience and preview">
-            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 9a6.5 6.5 0 1 1 1.7 5.4M3.5 4v5h5"/></svg>
-          </button>
-        </div>
-        <div class="page-skeleton" aria-hidden="true">
-          <div class="ghost-nav"><i></i><i></i><i></i><i></i></div>
-          <div class="ghost-copy"><i></i><i></i><i></i><i></i></div>
-          <div class="ghost-banner"></div>
-          <div class="ghost-columns"><i></i><i></i><i></i></div>
-        </div>
-        <div id="plan">
-          <div class="agent">
-            <svg viewBox="5 40 230 160" width="22" height="16" aria-hidden="true"><path d="M43.5 62S65 75 120 75 220 55 220 55L197 173S175 165 120 165 20 185 20 185Z" fill="#434a79" stroke="#434a79" stroke-width="20" stroke-linejoin="round"/></svg>
-            Panorama <span>Ready for review</span>
-          </div>
-          <div class="audience-data">
-            <h3>Who should we write for?</h3>
-            <p>Orbit’s last 100 trial signups</p>
-            <div id="audiences" role="group" aria-label="Choose an audience for the landing page"></div>
-            <div id="audience-reason"></div>
-          </div>
-          <div id="audience-preview" role="region" aria-label="Compare Orbit’s current landing page and draft"></div>
-          <div class="plan-footer">
-            <span id="draft-for"></span>
-            <button class="primary" id="use-plan"></button>
-          </div>
-        </div>
+  <section id="channels" aria-labelledby="channel-title">
+    <h2 id="channel-title">Explore by channel</h2>
+    <div class="wrap channel-grid">
+      <div class="channel-group">
+        <h3>Search &amp; AI</h3>
+        <button data-lab="personalization" data-item="0" title="Preview a page for Google visitors" aria-haspopup="dialog" aria-label="Google — Preview a page for Google visitors"><span class="channel-icon"><svg aria-hidden="true" class="ui-icon brand-google"><use href="#brand-google"/></svg></span>Google</button>
+        <button data-lab="aeo" data-item="0" title="Compare ChatGPT answers" aria-haspopup="dialog" aria-label="ChatGPT — Compare ChatGPT answers"><span class="channel-icon"><svg aria-hidden="true" class="ui-icon brand-openai"><use href="#brand-openai"/></svg></span>ChatGPT</button>
+        <button data-lab="aeo" data-item="1" title="Compare Gemini answers" aria-haspopup="dialog" aria-label="Gemini — Compare Gemini answers"><span class="channel-icon"><svg aria-hidden="true" class="ui-icon brand-gemini"><use href="#brand-gemini"/></svg></span>Gemini</button>
       </div>
-
-      <ol class="how-steps" aria-label="How Panorama creates a draft">
-        <li>
-          <h3><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="10" width="4" height="8" rx="1.3"/><rect x="8" y="2" width="4" height="16" rx="1.3"/><rect x="14" y="6" width="4" height="12" rx="1.3"/></svg>Start with your data</h3>
-          <p>Marketing teams started 62 of Orbit’s last 100 trials.</p>
-        </li>
-        <li>
-          <h3><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="7.5" cy="6" r="3.6"/><path d="M1 16c0-3.3 3.2-5 6.5-5s6.5 1.7 6.5 5c0 1-1 1.5-2 1.5H3c-1.3 0-2-.6-2-1.5Zm12-6.5a3.1 3.1 0 1 0-.7-6.1 5.2 5.2 0 0 1-.6 6.1zm.3 1.6c3.1 0 5.3 1.8 5.3 4.3 0 1.2-.8 1.7-3.6 1.7.7-2.5-.4-4.6-2.7-6z"/></svg>Choose an audience</h3>
-          <p>Try agencies or solo founders to see how the message changes.</p>
-        </li>
-        <li>
-          <h3><svg viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M4 2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm6.8 1.9v12.2H16V3.9Z"/></svg>Compare versions</h3>
-          <p>Switch between Current and Draft to compare the headline and copy.</p>
-        </li>
-        <li>
-          <h3><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="m6 10 2.7 2.7L14 7.4" fill="none" stroke="white" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>Review in the Gallery</h3>
-          <p>Edit the draft and approve it when you’re ready to publish.</p>
-        </li>
-      </ol>
+      <div class="channel-group">
+        <h3>Social &amp; email</h3>
+        <button data-draft="post" title="Preview a LinkedIn post" aria-haspopup="dialog" aria-label="LinkedIn — Preview a LinkedIn post"><span class="channel-icon"><svg aria-hidden="true" class="ui-icon linkedin"><use href="#linkedin"/></svg></span>LinkedIn</button>
+        <button data-editable="post" title="Edit an X post" aria-haspopup="dialog" aria-label="X — Edit an X post"><span class="channel-icon"><svg aria-hidden="true" class="ui-icon brand-network-x"><use href="#brand-network-x"/></svg></span>X</button>
+        <button data-lab="retention" data-item="0" title="Build an email sequence" aria-haspopup="dialog" aria-label="Email — Build an email sequence"><span class="channel-icon"><svg aria-hidden="true" class="ui-icon mail"><use href="#mail"/></svg></span>Email</button>
+      </div>
+      <div class="channel-group">
+        <h3>Website &amp; ads</h3>
+        <button data-draft="page" title="Preview a landing page" aria-haspopup="dialog" aria-label="Web pages — Preview a landing page"><span class="channel-icon"><svg aria-hidden="true" class="ui-icon world"><use href="#world"/></svg></span>Web pages</button>
+        <button data-lab="attribution" data-item="0" title="Track revenue from Google Ads" aria-haspopup="dialog" aria-label="Google Ads — Track revenue from Google Ads"><span class="channel-icon"><svg aria-hidden="true" class="ui-icon brand-ads"><use href="#brand-ads"/></svg></span>Google Ads</button>
+        <button data-lab="attribution" data-item="1" title="Track revenue from Meta Ads" aria-haspopup="dialog" aria-label="Meta Ads — Track revenue from Meta Ads"><span class="channel-icon"><svg aria-hidden="true" class="ui-icon brand-meta"><use href="#brand-meta"/></svg></span>Meta Ads</button>
+      </div>
     </div>
   </section>
 
-  <dialog id="viewer" closedby="any" aria-labelledby="viewer-title">
-    <form method="dialog"><h2 id="viewer-title"></h2><button aria-label="Close preview" class="icon-action"><svg viewBox="0 0 20 20"><path d="m5 5 10 10m0-10L5 15"/></svg></button></form>
-    <div id="large-preview"></div>
-  </dialog>
-  <dialog aria-labelledby="example-title" id="example" closedby="any">
-    <form method="dialog"><button class="icon-action" aria-label="Close example"><svg viewBox="0 0 20 20"><path d="m5 5 10 10m0-10L5 15"/></svg></button></form>
-    <p class="eyebrow">Orbit / <span class="example-label">Sample gallery</span><span class="skill-label">Interactive demo · Sample data</span></p>
-    <h2 id="example-title" tabindex="-1"></h2>
-    <div id="example-body"></div>
-  </dialog>
+  <div class="campaign-story">
+    <svg aria-hidden="true" class="definitions" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="brand-google" viewBox="0 0 24 24"><path fill="#4285f4" d="M23.49 12.27c0-.85-.08-1.66-.22-2.45H12v4.64h6.44a5.5 5.5 0 0 1-2.39 3.59v3.01h3.87c2.27-2.09 3.57-5.16 3.57-8.79Z"/><path fill="#34a853" d="M12 24c3.24 0 5.96-1.08 7.92-2.94l-3.87-3.01c-1.07.72-2.43 1.15-4.05 1.15a7.2 7.2 0 0 1-6.78-4.97H1.21v3.11A12 12 0 0 0 12 24Z"/><path fill="#fbbc05" d="M5.22 14.23a7 7 0 0 1 0-4.46V6.66H1.21a12 12 0 0 0 0 10.68Z"/><path fill="#ea4335" d="M12 4.8c1.76 0 3.34.61 4.58 1.79l3.43-3.44A11.5 11.5 0 0 0 12 0 12 12 0 0 0 1.21 6.66l4.01 3.11A7.2 7.2 0 0 1 12 4.8Z"/></symbol>
+      <symbol id="brand-openai" viewBox="0 0 24 24"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></symbol>
+      <symbol id="brand-gemini" viewBox="0 0 24 24"><path fill="#5984ee" d="M12 0C13.5 7.3 16.7 10.5 24 12 16.7 13.5 13.5 16.7 12 24 10.5 16.7 7.3 13.5 0 12 7.3 10.5 10.5 7.3 12 0Z"/></symbol>
+      <symbol id="brand-network-x" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M2 2h6.35l5.01 6.77L19.25 2h2.38l-7.18 8.24L22.6 22h-6.35l-5.44-7.42L4.34 22H1.96l7.76-8.89L2 2Zm3.35 1.8 11.79 16.4h2.12L7.45 3.8Z"/></symbol>
+      <symbol id="brand-ads" viewBox="0 0 24 24"><path stroke="#fbbc04" stroke-width="7.2" stroke-linecap="round" d="M12 4.8 4 19"/><path stroke="#4285f4" stroke-width="7.2" stroke-linecap="round" d="m12 4.8 8 14.2"/><circle cx="4" cy="19" r="3.6" fill="#34a853"/></symbol>
+      <symbol id="brand-meta" viewBox="0 0 24 24"><path d="M6.915 4.03c-1.968 0-3.683 1.28-4.871 3.113C.704 9.208 0 11.883 0 14.449c0 .706.07 1.369.21 1.973a6.624 6.624 0 0 0 .265.86 5.297 5.297 0 0 0 .371.761c.696 1.159 1.818 1.927 3.593 1.927 1.497 0 2.633-.671 3.965-2.444.76-1.012 1.144-1.626 2.663-4.32l.756-1.339.186-.325c.061.1.121.196.183.3l2.152 3.595c.724 1.21 1.665 2.556 2.47 3.314 1.046.987 1.992 1.22 3.06 1.22 1.075 0 1.876-.355 2.455-.843a3.743 3.743 0 0 0 .81-.973c.542-.939.861-2.127.861-3.745 0-2.72-.681-5.357-2.084-7.45-1.282-1.912-2.957-2.93-4.716-2.93-1.047 0-2.088.467-3.053 1.308-.652.57-1.257 1.29-1.82 2.05-.69-.875-1.335-1.547-1.958-2.056-1.182-.966-2.315-1.303-3.454-1.303zm10.16 2.053c1.147 0 2.188.758 2.992 1.999 1.132 1.748 1.647 4.195 1.647 6.4 0 1.548-.368 2.9-1.839 2.9-.58 0-1.027-.23-1.664-1.004-.496-.601-1.343-1.878-2.832-4.358l-.617-1.028a44.908 44.908 0 0 0-1.255-1.98c.07-.109.141-.224.211-.327 1.12-1.667 2.118-2.602 3.358-2.602zm-10.201.553c1.265 0 2.058.791 2.675 1.446.307.327.737.871 1.234 1.579l-1.02 1.566c-.757 1.163-1.882 3.017-2.837 4.338-1.191 1.649-1.81 1.817-2.486 1.817-.524 0-1.038-.237-1.383-.794-.263-.426-.464-1.13-.464-2.046 0-2.221.63-4.535 1.66-6.088.454-.687.964-1.226 1.533-1.533a2.264 2.264 0 0 1 1.088-.285z"/></symbol>
+      <symbol id="arrow" viewBox="0 0 20 20"><path d="M3 10h14m-6-6 6 6-6 6"/></symbol>
+      <symbol id="right" viewBox="0 0 20 20"><path d="m8 5 5 5-5 5"/></symbol>
+      <symbol id="close" viewBox="0 0 20 20"><path d="M4 4l12 12M4 16 16 4"/></symbol>
+      <symbol id="expand" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11"/></symbol>
+      <symbol id="orbit" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><ellipse cx="12" cy="12" rx="12" ry="4" transform="rotate(-40 12 12)"/></symbol>
+      <symbol id="linkedin" viewBox="0 0 24 24"><rect width="24" height="24" rx="3" fill="currentColor" stroke="none"/><path fill="var(--in-letter,white)" stroke="none" d="M4 9h3.4v11H4zm1.7-5.6a2 2 0 1 1 0 4 2 2 0 0 1 0-4M9.8 9H13v1.5a3.95 3.95 0 0 1 3.5-1.8c3.8 0 4.2 2.5 4.2 5.5V20h-3.4v-5.3c0-1.3 0-3-1.9-3s-2.2 1.4-2.2 2.9V20H9.8z"/></symbol>
+      <symbol id="world" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/><ellipse cx="10" cy="10" rx="3.5" ry="8"/><path d="M2 10h16"/></symbol>
+      <symbol id="mail" viewBox="0 0 20 20"><rect x="1.8" y="3.7" width="16.4" height="12.6" rx="2.3"/><path d="m2.4 5 6 4.7q1.6 1.3 3.2 0l6-4.7"/></symbol>
+      <symbol id="analytics" viewBox="0 0 32 32"><rect fill="#f9ab00" x="20.1" y="1" width="8.3" height="30" rx="4.15"/><rect fill="#e37400" x="10.9" y="12.5" width="8.3" height="18.5" rx="4.15"/><circle fill="#e37400" cx="5.95" cy="26.85" r="4.15"/></symbol>
+      <symbol id="hubspot" viewBox="0 0 32 32"><g fill="#ff7047"><circle cx="20.5" cy="17.6" r="8.1"/><circle cx="4.3" cy="6" r="3.4"/><circle cx="20.5" cy="4" r="3.1"/><circle cx="10" cy="28.2" r="2.7"/></g><path stroke="#ff7047" fill="none" stroke-width="2.6" d="M20.5 5v9M5 6l14 10m-8 11 7-7"/><circle cx="20.5" cy="17.6" r="3.6" fill="#fff"/></symbol>
+      <symbol id="intercom" viewBox="0 0 32 32"><rect x="1" y="1" width="30" height="30" rx="7.8" fill="#2066ee"/><path d="M6.8 10v8m4.6-10v12m4.6-13v13.5m4.6-12.5v12m4.6-10v8M6.5 22Q16 29 25.5 22" fill="none" stroke-width="1.9" stroke="white" stroke-linecap="round"/></symbol>
+    </svg>
+
+    <section id="intelligence" aria-labelledby="opportunity">
+      <div class="shell">
+        <div class="story-intro">
+          <h2 id="opportunity">See who’s most likely <em>to sign up.</em></h2>
+          <p>For this sample campaign, Panorama compares site visits, signups, and support chats to find Orbit’s most promising audience.</p>
+        </div>
+        <div class="discovery">
+          <div class="data-sources" role="group" aria-label="Explore the sample data sources">
+            <button data-source="visitors">
+              <svg class="source-logo" aria-hidden="true"><use href="#analytics"/></svg>
+              <span>Google Analytics<small>25,000 visitors</small></span>
+              <svg class="icon"><use href="#right"/></svg>
+            </button>
+            <button data-source="signups">
+              <svg class="source-logo" aria-hidden="true"><use href="#hubspot"/></svg>
+              <span>HubSpot<small>400 trial signups</small></span>
+              <svg class="icon"><use href="#right"/></svg>
+            </button>
+            <button data-source="messages">
+              <svg class="source-logo" aria-hidden="true"><use href="#intercom"/></svg>
+              <span>Intercom<small>86 conversations</small></span>
+              <svg class="icon"><use href="#right"/></svg>
+            </button>
+          </div>
+          <div class="wiring" aria-hidden="true">
+            <svg class="flow-lines" preserveAspectRatio="none" viewBox="0 0 400 200">
+              <path d="M0 9C110 9 104 100 230 100M0 100H400M0 191C110 191 104 100 230 100"/>
+              <g class="junctions"><circle cx="2" cy="9" r="3"/><circle cx="2" cy="100" r="3"/><circle cx="2" cy="191" r="3"/><circle cx="398" cy="100" r="3"/></g>
+            </svg>
+            <svg class="flow-mobile" preserveAspectRatio="none" viewBox="0 0 300 140">
+              <path d="M47 0C47 63 150 26 150 80M253 0C253 63 150 26 150 80M150 0V140"/>
+            </svg>
+            <div class="compass">
+              <svg class="rings" viewBox="-150 -150 300 300">
+                <circle r="142"/><circle r="112"/><circle r="86"/><circle r="64"/>
+                <path class="ticks" d="M-142 0h8M142 0h-8M0-142v8M0 142v-8"/>
+                <circle class="notch" r="3.5" cx="-83.4" cy="-74.75"/>
+                <circle class="notch" r="3" cx="67" cy="53.8"/>
+              </svg>
+              <div class="app-mark"><img src="assets/panorama-mark.png" alt=""></div>
+            </div>
+          </div>
+          <article class="memo">
+            <div class="signature"><img src="assets/panorama-mark.png" alt="">Panorama recommends</div>
+            <h3>Focus on marketing teams.</h3>
+            <div class="bar-row"><span>Share of visitors</span><div><i style="--share:31%"></i></div><b>31%</b></div>
+            <div class="bar-row"><span>Share of trials</span><div><i style="--share:62%"></i></div><b>62%</b></div>
+            <p>Marketing teams sign up at twice the average rate. They want one place to plan a launch together.</p>
+            <button class="story-link" id="choose-audience" aria-haspopup="dialog" aria-controls="how">Compare audiences <svg aria-hidden="true" class="ui-icon"><use href="#arrow"/></svg></button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="execution" aria-labelledby="campaign-title">
+      <div class="shell">
+        <div class="story-intro">
+          <h2 id="campaign-title">One brief, <em>a whole campaign.</em></h2>
+          <p>Change the audience in the brief and see how Panorama adapts the landing page, LinkedIn post, and launch email.</p>
+        </div>
+        <button class="brief" aria-haspopup="dialog" aria-controls="how" title="Change the campaign audience">
+          <img src="assets/panorama-mark.png" alt="">
+          <span>Show teams how to plan a launch together.</span>
+          <svg aria-hidden="true" class="icon down"><use href="#right"/></svg>
+        </button>
+        <div class="fan" aria-hidden="true">
+          <svg preserveAspectRatio="none" viewBox="0 0 1200 76">
+            <path d="M600 0V76M600 0C600 58 192 10 192 76M600 0C600 58 1008 10 1008 76"/>
+          </svg>
+        </div>
+        <div class="draft-switch" role="group" aria-label="Choose a draft to preview">
+          <button aria-pressed="true" aria-controls="page"><svg class="icon" aria-hidden="true"><use href="#world"/></svg>Landing page</button>
+          <button aria-pressed="false" aria-controls="post"><svg class="icon" aria-hidden="true"><use href="#linkedin"/></svg>LinkedIn post</button>
+          <button aria-pressed="false" aria-controls="email"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>Launch email</button>
+        </div>
+        <div class="outputs" data-selected="page">
+          <article class="piece">
+            <div class="piece-title"><svg class="icon"><use href="#world"/></svg>Landing page<button data-review="page" aria-label="Preview landing page" aria-haspopup="dialog"><svg class="icon"><use href="#expand"/></svg></button></div>
+            <div class="preview" id="page">
+              <div class="website">
+                <div class="browser"><i></i><span>orbit.app/launch</span></div>
+                <div class="team-art">
+                  <div class="mini-nav"><span class="orbit-name"><svg class="icon"><use href="#orbit"/></svg> Orbit</span><span>Product　 Pricing　 Log in</span></div>
+                  <h3>One home for<br><em>every launch.</em></h3>
+                  <p>Plan campaigns, review creative, and keep your marketing team in sync.</p>
+                  <span class="orbit-button">Start a free trial <svg class="icon"><use href="#arrow"/></svg></span>
+                </div>
+                <div class="features"><span>Shared briefs</span><span>Task owners</span><span>Approvals</span></div>
+              </div>
+            </div>
+          </article>
+          <article class="piece">
+            <div class="piece-title"><svg class="icon"><use href="#linkedin"/></svg>LinkedIn post<button data-review="post" aria-label="Preview LinkedIn post" aria-haspopup="dialog"><svg class="icon"><use href="#expand"/></svg></button></div>
+            <div class="preview" id="post">
+              <div class="social">
+                <div class="byline"><span class="avatar"><svg class="icon"><use href="#orbit"/></svg></span><div><b>Orbit</b><small>2h · <svg class="icon"><use href="#world"/></svg></small></div><svg class="icon network"><use href="#linkedin"/></svg></div>
+                <p>Brief in a doc, approvals in chat? Give your team one place to plan the launch.</p>
+                <div class="post-art"><strong>One team.<br><em>One plan.</em></strong></div>
+                <div class="post-link">Plan a launch together <span>orbit.app/launch</span></div>
+              </div>
+            </div>
+          </article>
+          <article class="piece">
+            <div class="piece-title"><svg class="icon"><use href="#mail"/></svg>Launch email<button data-review="email" aria-label="Preview launch email" aria-haspopup="dialog"><svg class="icon"><use href="#expand"/></svg></button></div>
+            <div class="preview" id="email">
+              <div class="letter">
+                <div class="mail-header"><span>From</span><b>Orbit</b> &lt;hello@orbit.app&gt;</div>
+                <div class="stationery">
+                  <span class="orbit-name"><svg class="icon"><use href="#orbit"/></svg> Orbit</span>
+                  <div class="stamp"><img src="assets/ad-flight.webp" alt=""><svg viewBox="0 0 80 42" aria-hidden="true"><path d="M1 10C25-3 45 23 79 10M1 17C25 4 45 30 79 17M1 24C25 11 45 37 79 24M1 31C25 18 45 44 79 31"/></svg></div>
+                  <h3>Your next launch,<br><em>all in one place.</em></h3>
+                  <p>Hi Maya,</p><p>Bring the team into one shared plan. Assign owners, review drafts, and see what’s ready to go.</p>
+                  <span class="orbit-button">Plan a launch <svg class="icon"><use href="#arrow"/></svg></span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="results-link"><a href="#principles" class="story-link">Review before publishing <svg class="icon down"><use href="#arrow"/></svg></a></div>
+      </div>
+    </section>
+
+  </div>
+
   <section class="block" id="principles" aria-labelledby="principle-title">
     <div class="wrap principle-layout">
       <div class="sec-intro">
         <h2 id="principle-title">You decide <em>what goes live.</em></h2>
       </div>
-      <div class="principle-picker" role="group" aria-label="Explore Panorama’s principles">
+      <div class="principle-picker" role="group" aria-label="Explore the review process">
         <button data-principle="approval" aria-pressed="true" aria-controls="principle-stage">
           <span class="principle-rail" aria-hidden="true"></span>
-          Review before publishing
+          Edit and approve the draft
           <span class="principle-lede" aria-hidden="false">Compare the draft with your live page. Approve only the changes you want.</span>
         </button>
         <button data-principle="context" aria-pressed="false" aria-controls="principle-stage">
@@ -518,14 +568,190 @@
     </div>
   </section>
 
-  <section class="closing" aria-labelledby="closing-title">
+  <div class="campaign-story">
+    <section id="measurement" aria-labelledby="results">
+      <div class="shell outcomes">
+        <div class="story-intro">
+          <h2 id="results" tabindex="-1"><span>See what worked.</span> <em>Test what’s next.</em></h2>
+          <p>In Orbit’s sample test, each page got 5,000 visitors. The page for marketing teams earned <strong>80 more trials</strong> in two weeks.</p>
+          <div class="recommendation">
+            <div class="signature"><img src="assets/panorama-mark.png" alt="">Panorama recommends</div>
+            <p>Keep the team page. To get the last 10 trials, test a signup offer that includes a ready-made launch plan.</p>
+            <button id="compare" class="story-link" aria-controls="test-panel" aria-expanded="false"><span>Preview the next test</span><svg class="icon"><use href="#arrow"/></svg></button>
+          </div>
+        </div>
+        <div class="report">
+          <div id="performance">
+            <div class="report-line">
+              <h3>Trial signup rate</h3>
+              <span id="test-period">Oct 1–14</span>
+            </div>
+            <div id="trend">
+              <svg id="plot" role="img" aria-label="Cumulative trial signup rates. The team page finished at 4.8% and the original at 3.2%."></svg>
+              <div id="readout" aria-hidden="true">
+                <b>4.8%</b><b>3.2%</b><time hidden></time>
+              </div>
+              <input type="range" id="day" min="1" max="14" value="14" aria-label="Compare signup rates by day">
+            </div>
+            <div class="page-results" role="list" aria-label="Results by landing page">
+              <div class="page-result" role="listitem">
+                <div class="result-image team-image" aria-hidden="true"></div>
+                <div class="result-copy">
+                  <h4>Team page</h4>
+                  <span>4.8% of 5,000 visitors</span>
+                </div>
+                <span class="lift"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg><span>50% lift</span></span>
+                <strong><span>240</span> trials</strong>
+              </div>
+              <div class="page-result original" role="listitem">
+                <div class="result-image original-image" aria-hidden="true"></div>
+                <div class="result-copy">
+                  <h4>Original</h4>
+                  <span>3.2% of 5,000 visitors</span>
+                </div>
+                <strong><span>160</span> trials</strong>
+              </div>
+            </div>
+          </div>
+          <div id="test-panel" hidden>
+            <div class="report-line"><h3>Try a different offer</h3><span>Proposed test</span></div>
+            <div class="test-page" id="proposed"></div>
+            <div class="variant-switch" role="group" aria-label="Preview an offer">
+              <button data-offer="0" aria-pressed="false">A · Free trial</button>
+              <button data-offer="1" aria-pressed="true">B · Launch template</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <dialog id="detail" closedby="any" aria-labelledby="detail-title">
+      <div class="detail-top"><h2 id="detail-title"></h2><form method="dialog"><button aria-label="Close preview" autofocus><svg class="icon"><use href="#close"/></svg></button></form></div>
+      <div id="detail-content"></div>
+      <div class="detail-end"><span id="detail-step"></span><button class="story-link" id="next-detail"><span>Next</span><svg class="icon"><use href="#arrow"/></svg></button></div>
+    </dialog>
+  </div>
+
+  <section class="block" id="skills" aria-labelledby="skills-title">
+    <div class="wrap">
+      <div class="sec-intro">
+        <h2 id="skills-title">From discovery <em>to repeat business.</em></h2>
+        <p>Explore six ways Panorama helps people find your business, become customers, and come back.</p>
+      </div>
+      <div id="skill-grid"></div>
+    </div>
+  </section>
+  <dialog id="how" aria-labelledby="how-title" closedby="any">
+    <div class="tool-header"><strong>Orbit · Compare audiences</strong><button id="restart-plan" class="icon-action" aria-label="Reset audience and preview" title="Reset audience and preview">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 9a6.5 6.5 0 1 1 1.7 5.4M3.5 4v5h5"/></svg>
+          </button><button class="icon-action" type="button" aria-label="Close" data-dismiss><svg aria-hidden="true" class="ui-icon"><use href="#close"/></svg></button></div>
+        <div id="plan">
+          <div class="audience-data">
+            <h3 id="how-title">Who should we write for?</h3>
+            <p>Share of Orbit’s 400 September trials</p>
+            <div id="audiences" role="group" aria-label="Choose an audience for the landing page"></div>
+            <div id="audience-reason"></div>
+          </div>
+          <div id="audience-preview" role="region" aria-label="Compare Orbit’s current landing page and draft"></div>
+          <div class="plan-footer">
+            <span id="draft-for" class="sr-only" role="status"></span>
+            <button id="use-plan"></button>
+            <button class="primary" id="apply-campaign">See campaign <svg class="ui-icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+          </div>
+        </div>
+  </dialog>
+
+  <dialog id="proof-review" aria-labelledby="proof-title" closedby="any">
+    <div class="tool-header"><strong id="proof-title"></strong><button class="icon-action" type="button" aria-label="Close" data-dismiss><svg aria-hidden="true" class="ui-icon"><use href="#close"/></svg></button></div>
+  </dialog>
+
+  <dialog id="viewer" closedby="any" aria-labelledby="viewer-title">
+    <form method="dialog"><h2 id="viewer-title"></h2><button aria-label="Close preview" class="icon-action"><svg viewBox="0 0 20 20"><path d="m5 5 10 10m0-10L5 15"/></svg></button></form>
+    <div id="large-preview"></div>
+  </dialog>
+  <dialog aria-labelledby="example-title" id="example" closedby="any">
+    <form method="dialog"><button class="icon-action" aria-label="Close example"><svg viewBox="0 0 20 20"><path d="m5 5 10 10m0-10L5 15"/></svg></button></form>
+    <p class="eyebrow">Orbit / <span class="example-label">Sample gallery</span><span class="skill-label">Interactive demo · Sample data</span></p>
+    <h2 id="example-title" tabindex="-1"></h2>
+    <div id="example-body"></div>
+  </dialog>
+  <section id="faq" class="block" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="sec-intro">
+        <h2 id="faq-title">Frequently asked <em>questions.</em></h2>
+      </div>
+      <div class="questions">
+        <details>
+          <summary>How does Panorama decide what to work on?<svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3 10h14"/><path d="M10 3v14"/></svg></summary>
+          <p>Start with a goal, like getting more trial signups. Panorama looks at your website, analytics, and customer conversations to find where people drop off or which audiences convert best. You can inspect the sources behind its recommendation.</p>
+        </details>
+        <details>
+          <summary>What can it create from one brief?<svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3 10h14"/><path d="M10 3v14"/></svg></summary>
+          <p>A single brief can become a landing page, social posts, articles, ad creative, and an email sequence. Each version uses the same audience and offer, with copy written for the channel.</p>
+        </details>
+        <details>
+          <summary>Can I see why Panorama chose a particular audience?<svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3 10h14"/><path d="M10 3v14"/></svg></summary>
+          <p>Yes. In the Orbit example, open Google Analytics to see who visited, then HubSpot to see who signed up. Select Compare audiences to see how the campaign changes for agencies or solo founders.</p>
+        </details>
+        <details>
+          <summary>Who approves the work before it goes live?<svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3 10h14"/><path d="M10 3v14"/></svg></summary>
+          <p>You do. Review the draft next to the current page, edit the copy, and approve each change. You can also schedule a post for later. Everything you try on this page stays in the demo.</p>
+        </details>
+        <details>
+          <summary>How does Panorama measure results?<svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3 10h14"/><path d="M10 3v14"/></svg></summary>
+          <p>Panorama connects each campaign to a goal, such as trials or sales. For a page test, it compares the signup rate of each version and suggests what to try next. You can also explore which channels contributed to a purchase.</p>
+        </details>
+        <details>
+          <summary>Can I try this with my own business?<svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3 10h14"/><path d="M10 3v14"/></svg></summary>
+          <p>Use Plan a campaign to turn your product, audience, and goal into a brief you can copy or download. The planner runs in your browser. The interactive workspace uses Orbit, a fictional company, so you can try every step without connecting accounts.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing" id="start" aria-labelledby="closing-title">
     <div class="wrap">
       <a class="logo closing-logo" href="#top" aria-label="Panorama home"><img src="assets/panorama-mark.png" alt="Panorama" width="220" height="150"></a>
-      <h2 id="closing-title">What’s on <em>your list?</em></h2>
-      <div class="closing-actions"><a class="primary" href="#demo">Explore the Gallery <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M10 17V3m-5 5 5-5 5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      <h2 id="closing-title">Plan <em>your next campaign.</em></h2>
+      <p>Choose a goal and get a campaign brief you can use today.</p>
+      <div class="closing-actions"><button class="primary" data-start aria-haspopup="dialog">Create my brief <svg aria-hidden="true" class="ui-icon"><use href="#arrow"/></svg></button></div>
     </div>
   </section>
 </main>
+<footer class="site-foot">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Panorama home"><img src="assets/panorama-logo.png" alt="Panorama" width="97" height="22"></a>
+    <nav aria-label="Footer">
+      <a href="#demo">Demo</a><a href="#channels">Channels</a><a href="#intelligence">How it works</a><a href="#skills">Skills</a><a href="#faq">FAQ</a>
+    </nav>
+    <a class="back-top" href="#top">Back to top <svg aria-hidden="true" class="ui-icon up"><use href="#arrow"/></svg></a>
+  </div>
+</footer>
+
+<dialog id="planner" aria-labelledby="planner-heading" closedby="any">
+  <div class="tool-header"><img src="assets/panorama-mark.png" width="22" alt="Panorama"> Campaign planner <button class="icon-action" type="button" aria-label="Close" data-dismiss><svg aria-hidden="true" class="ui-icon"><use href="#close"/></svg></button></div>
+  <form id="brief-form">
+    <h2 id="planner-heading">Plan a campaign</h2>
+    <label>Business or product<input name="business" required maxlength="60" placeholder="Orbit" autocomplete="organization"></label>
+    <label>Who do you want to reach?<input name="audience" required maxlength="90" placeholder="Marketing teams"></label>
+    <label>What can they do with your product?<input name="benefit" required maxlength="100" placeholder="Plan a launch in one place"></label>
+    <label>What do you want them to do?<select name="goal"><option value="trial">Start a trial</option><option value="demo">Book a demo</option><option value="buy">Make a purchase</option><option value="return">Come back for another purchase</option></select></label>
+    <div class="brief-actions">
+      <button type="button" id="sample-brief">Use an example</button>
+      <button class="primary">Create brief <svg aria-hidden="true" class="ui-icon"><use href="#arrow"/></svg></button>
+    </div>
+    <p class="planner-note">This template uses only your answers. Everything stays in this browser.</p>
+  </form>
+  <div id="brief-output" hidden>
+    <div id="brief-copy" tabindex="-1"></div>
+    <div class="brief-actions">
+      <button id="edit-brief">Edit answers</button>
+      <button id="copy-brief">Copy brief</button>
+      <button id="save-brief" class="primary">Download <svg aria-hidden="true" class="ui-icon down"><use href="#arrow"/></svg></button>
+    </div>
+    <div id="brief-message" role="status"></div>
+  </div>
+</dialog>
 
 </body>
 </html>

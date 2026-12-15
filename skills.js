@@ -46,7 +46,7 @@ const openSkill = (() => {
   }).join('');
   const skills = [
     {
-      key:'personalization', name:'Visitor personalization',
+      key:'personalization', short:'Personalization', caption:'Tailor the page to where visitors came from.', name:'Visitor personalization',
       summary:'Tailor your headline and offer to where visitors came from and whether they’ve been here before.',
       art:`<span class="mini-source">${sources.map((s,i)=>`<span>${sourceIcons[i]}${s}</span>`).join('')}</span>
         <span class="mini-site"><span class="mini-bar"><i></i><i></i><i></i><span>orbit.app</span></span>
@@ -54,7 +54,7 @@ const openSkill = (() => {
         <svg class="mini-cursor" viewBox="0 0 24 26"><path d="M5 2.5v18l4.4-4.2 3 6.8 2.9-1.3-3-6.7h6.2Z" fill="#17181c" stroke="white" stroke-width="1.6" stroke-linejoin="round"/></svg>`
     },
     {
-      key:'aeo', name:'AI search visibility (AEO)',
+      key:'aeo', short:'AI search', caption:'See how AI assistants describe your brand.', name:'AI search visibility (AEO)',
       summary:'Compare your brand with competitors in ChatGPT, Gemini, and Perplexity answers.',
       art:`<span class="mini-prompt">Which tools help plan a launch?</span>
         <span class="mini-answer"><span class="mini-answer-head"><span class="mini-spark">${sparkle}</span><b>AI answer</b><span class="mini-rank">${check} Mentioned first</span></span>
@@ -62,24 +62,24 @@ const openSkill = (() => {
           <span class="mini-cites">${orbit}<span>Linear</span><span>+2 sources</span></span></span>`
     },
     {
-      key:'ads', name:'Paid ads optimization',
+      key:'ads', short:'Paid ads', caption:'Compare the cost per signup across ads.', name:'Paid ads optimization',
       summary:'Compare ad creative, spot wasted spend, and match each campaign to its landing page.',
       art:`<span class="ad-deck">${adSet()}</span>`
     },
     {
-      key:'conversion', name:'Conversion optimization',
+      key:'conversion', short:'A/B testing', caption:'Find the page that gets more signups.', name:'Conversion optimization',
       summary:'Find where visitors drop off and test which changes turn more visits into signups.',
       art:`<span class="mini-tests">${['3.2','4.8'].map((n,i)=>`<span><span class="mini-head"><b>${i?'B':'A'}</b>${i?`<em>${check} Winner</em>`:'<small>Original</small>'}</span><strong>${n}%</strong><span class="mini-metric">Signup rate${i?'<span class="mini-lift">+50%</span>':''}</span>${spark(i)}</span>`).join('')}</span>`
     },
     {
-      key:'attribution', name:'Marketing attribution',
+      key:'attribution', short:'Attribution', caption:'See which channels lead to sales.', name:'Marketing attribution',
       summary:'Trace revenue back to the channels and campaigns that brought in paying customers.',
       art:`<span class="mini-flow"><span class="mini-channels">${channels.map((c,i)=>`<b><i style="--c:${colors[i]}"></i>${c}</b>`).join('')}</span>
         <svg viewBox="0 0 100 120" preserveAspectRatio="none"><defs>${colors.map((c,i)=>`<linearGradient id="flow-${i}"><stop offset="0" stop-color="${c}" stop-opacity=".78"/><stop offset="1" stop-color="${c}" stop-opacity=".3"/></linearGradient>`).join('')}</defs>${[0,1,2].map((i)=>`<path d="M0 ${16+i*44} C45 ${16+i*44} 52 ${[45,62,77][i]} 100 ${[45,62,77][i]}" stroke="url(#flow-${i})" stroke-width="${[22,11,18][i]}" fill="none"/>`).join('')}</svg>
         <span class="mini-revenue"><small>Revenue</small><strong>$12,600</strong><small>42 customers</small></span></span>`
     },
     {
-      key:'retention', name:'Customer retention',
+      key:'retention', short:'Retention', caption:'Write emails that bring customers back.', name:'Customer retention',
       summary:'Bring customers back with welcome emails, timely follow-ups, and win-back campaigns.',
       art:`<span class="mini-sequence">${emails.map(([name,time,subject])=>`<span><i>${envelope}</i><span><small>${name}</small><b>${subject}</b></span><em>${time}</em></span>`).join('')}</span>`
     }
@@ -87,8 +87,8 @@ const openSkill = (() => {
   $('#skill-grid').innerHTML=skills.map(s=>`
     <button class="skill-card" data-skill="${s.key}" aria-haspopup="dialog">
       <span class="skill-art" data-art="${s.key}" aria-hidden="true"><span class="mini-scene">${s.art}</span></span>
-      <span class="skill-heading">${s.name} ${arrow}</span>
-      <span class="skill-description">${s.summary}</span>
+      <span class="skill-heading"><span class="full-name">${s.name}</span><span class="compact-name">${s.short}</span> ${arrow}</span>
+      <span class="skill-description"><span class="full-name">${s.summary}</span><span class="compact-name">${s.caption}</span></span>
     </button>`).join('');
 
   const engines = ['ChatGPT','Gemini','Perplexity'];
@@ -255,9 +255,14 @@ const openSkill = (() => {
     }
     body.querySelector('.skill-action').disabled=fields.some(el=>!el.value.trim());
   }
-  function start(name,fromGallery=false){
+  function start(name,fromGallery=false,item=null){
     key=name;
     s=sessions[key]??=initialState();
+    if(item!==null) {
+      s.i=item;
+      s.step=0;
+      if(key==='personalization') s.compare=false;
+    }
     if(fromGallery && searchDraft){
       s.query=searchDraft.query;
       s.answers[s.query]=searchDraft.answer;
@@ -333,8 +338,14 @@ const openSkill = (() => {
     if(key==='aeo' && s.step){
       if(searchDraft?.query===s.query && searchDraft.answer===s.answers[s.query]){
         dialog.close();
-        openReview('page');
-        $('#demo').scrollIntoView({block:'start'});
+        const goToEditor = () => {
+          openReview('page');
+          $('#demo').scrollIntoView({block:'start'});
+        };
+        if (proofReview.open) {
+          proofReview.addEventListener('close',goToEditor,{once:true});
+          proofReview.close('gallery');
+        } else goToEditor();
         return;
       }
       searchDraft={query:s.query,answer:s.answers[s.query]};
